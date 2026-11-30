@@ -1,5 +1,7 @@
 # Web Attack Forensics
 
+> 🇬🇷 [Ελληνική έκδοση (Greek version)](README_GR.md)
+
 Web applications are an integral part of our daily lives and are used for a wide range of activities, from online shopping to banking and social media. However, their widespread use opens up a large attack surface for bad actors to exploit and gain initial foothold into the system.
 
 In this lab, we will learn about the different types of attacks that are common against web applications, and explore various techniques used to detect these attacks by analyzing web application logs and web application firewall logs, to find the point of attack, and trace the root cause by identifying the vulnerability that was exploited.

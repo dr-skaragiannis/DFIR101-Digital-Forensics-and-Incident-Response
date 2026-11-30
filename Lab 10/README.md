@@ -1,5 +1,7 @@
 # Cracking Passwords
 
+> 🇬🇷 [Ελληνική έκδοση (Greek version)](README_GR.md)
+
 In the world of digital security, passwords play a crucial role in safeguarding sensitive information, much like how doors protect your home from intruders. Passwords provide a way to authenticate users and protect sensitive information from unauthorized access. However, just like a door can be forced open with the right tools and techniques, passwords can be cracked.
 
 As a digital forensic investigator, you may need to use password cracking techniques with permission to access encrypted data, identify suspects, and take other actions. Therefore, in this lab, we will discuss what password cracking is and the different password cracking techniques and tools that can aid us in our investigations.

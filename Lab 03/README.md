@@ -1,5 +1,7 @@
 # Document Analysis and Steganography
 
+> 🇬🇷 [Ελληνική έκδοση (Greek version)](README_GR.md)
+
 Documents are a common way of sending or storing information like messages, reports, videos, or ideas. MS Office documents, Images, and audio files are some commonly used formats in our day-to-day lives. However, beyond what we see written in a word document or hear in an audio file, these documents can also contain hidden messages or malicious code that may execute when we open them. In this lab, we’ll explore some techniques to analyze and examine these documents.
 
 Understanding document-based threats is a critical skill in digital forensics. Attackers frequently abuse legitimate file formats to conceal payloads or exfiltrate data, making it essential to look beyond the visible content. By learning how these files are structured and how data can be hidden inside them, investigators can uncover evidence that would otherwise go unnoticed.

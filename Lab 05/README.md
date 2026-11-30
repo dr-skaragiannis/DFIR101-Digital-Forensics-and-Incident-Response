@@ -1,5 +1,7 @@
 # Network Traffic Forensics
 
+> 🇬🇷 [Ελληνική έκδοση (Greek version)](README_GR.md)
+
 In today's world, networks are a fundamental part of our daily lives that enable us to communicate, access information, and carry out various online activities. However, networks are also a prime target for bad actors who seek to cause harm by exploiting vulnerabilities. From large-scale data breaches to targeted intrusions, network-based attacks remain one of the most common vectors used by threat actors. 
 
 In this lab, we will start with a refresher on the basics of networks, including IP addresses, protocols, and ports. We will explore how these elements work together to facilitate communication between devices. Understanding these foundational concepts is essential, as nearly every network attack leaves traces in the form of packets, connections, and metadata that can be analyzed in a forensic investigation. 

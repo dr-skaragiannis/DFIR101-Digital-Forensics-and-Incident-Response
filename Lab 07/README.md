@@ -1,5 +1,7 @@
 # Malware Analysis
 
+> 🇬🇷 [Ελληνική έκδοση (Greek version)](README_GR.md)
+
 Malware, short for malicious software, is a term used to describe any software that causes harm or damage to a user, computer, network, or device. Malware can take many forms, including viruses, trojans, worms, spyware, adware, and ransomware. 
 
 With the increasing reliance on technology and the internet, malware has become a prevalent threat to individuals and organizations alike, causing financial losses, data breaches, and system damage. As such, malware analysis has become a critical skill in digital forensics to help identify and mitigate these threats.

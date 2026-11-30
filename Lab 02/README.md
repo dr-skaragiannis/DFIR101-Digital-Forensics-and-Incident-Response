@@ -1,5 +1,7 @@
 # Common Windows Artifacts
 
+> 🇬🇷 [Ελληνική έκδοση (Greek version)](README_GR.md)
+
 The windows operating system is composed of a large number of artifacts, including files, directories, logs, registries, browser history, user accounts and other important data which are essential for it to function properly.
 
 In this lab, we’ll explore some such artifacts which are useful while conducting a forensics investigation, we’ll learn where such artifacts are placed, and how we can extract valuable information out of them.

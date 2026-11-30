@@ -1,5 +1,7 @@
 # Disk Image Forensics
 
+> 🇬🇷 [Ελληνική έκδοση (Greek version)](README_GR.md)
+
 Digital storage devices, such as hard drives, solid-state drives, and USB drives, hold vast amounts of data that can be crucial to digital forensics investigations. Disk image forensics is the process of analyzing these devices and their contents to look for useful information during an investigation. 
 
 From deleted files and system artifacts to timestamps and metadata, storage devices can provide a wealth of evidence about user activity, malicious actions, and system state. In many cases, disk forensics is the cornerstone of an investigation, often corroborating evidence found in network captures, memory dumps, or logs. 

@@ -1,5 +1,7 @@
 # Introduction to Digital Forensics
 
+> 🇬🇷 [Ελληνική έκδοση (Greek version)](README_GR.md)
+
 > The application of computer science and investigative procedures for a legal purpose involving the analysis of digital evidence after proper search authority, chain of custody, validation with mathematics, use of validated tools, repeatability, reporting, and possible expert presentation.  
 > 
 > Ken Zatyko

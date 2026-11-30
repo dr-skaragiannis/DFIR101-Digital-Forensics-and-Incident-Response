@@ -21,6 +21,6 @@ This lab series takes learners from core forensic principles through practical e
 
 ## Note on Versions
 
-- [Greek Version (Ελληνική Έκδοση)](GR/README.md)
+- [Greek Version (Ελληνική Έκδοση)](README_GR.md)
 
 Materials are provided for educational purposes. Use appropriate legal authority and ethical guidelines when handling real evidence. The content may be updated over time as tools and techniques evolve.

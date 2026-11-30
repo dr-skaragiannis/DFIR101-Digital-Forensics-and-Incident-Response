@@ -1,5 +1,7 @@
 # Container Forensics
 
+> 🇬🇷 [Ελληνική έκδοση (Greek version)](README_GR.md)
+
 Containers have revolutionized modern software development by allowing us to build and deploy applications in a faster and more reliable way. As a result, containerization has become increasingly popular in recent years. However, like any technology, they are not immune to security risks and vulnerabilities. They can also be used by criminals for malicious purposes such as hosting malware or conducting any other illegal activities.
 
 In this lab, we'll understand the fundamentals of containers, and then we'll explore the tools and techniques we can use to conduct investigations on containerized environments to identify potential security threats and malicious activity.
