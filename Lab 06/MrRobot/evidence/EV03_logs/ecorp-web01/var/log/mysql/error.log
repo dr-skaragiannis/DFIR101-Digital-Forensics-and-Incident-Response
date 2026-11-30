@@ -1,0 +1,13 @@
+150415 00:01:50 [Warning] Too many connections
+150415 00:02:11 [Warning] Aborted connection 3900 to db: 'ecorp_ir' user: 'ecorp_web' host: 'localhost' (Got an error reading communication packets)
+150415 00:02:12 [Warning] Aborted connection 3901 to db: 'ecorp_ir' user: 'ecorp_web' host: 'localhost' (Got an error reading communication packets)
+150415 00:02:13 [Warning] Aborted connection 3902 to db: 'ecorp_ir' user: 'ecorp_web' host: 'localhost' (Got an error reading communication packets)
+150415 00:02:14 [Warning] Aborted connection 3903 to db: 'ecorp_ir' user: 'ecorp_web' host: 'localhost' (Got an error reading communication packets)
+150415 00:02:15 [Warning] Aborted connection 3904 to db: 'ecorp_ir' user: 'ecorp_web' host: 'localhost' (Got an error reading communication packets)
+150415 00:02:16 [Warning] Aborted connection 3905 to db: 'ecorp_ir' user: 'ecorp_web' host: 'localhost' (Got an error reading communication packets)
+150415 00:02:17 [Warning] Aborted connection 3906 to db: 'ecorp_ir' user: 'ecorp_web' host: 'localhost' (Got an error reading communication packets)
+150415 00:02:18 [Warning] Aborted connection 3907 to db: 'ecorp_ir' user: 'ecorp_web' host: 'localhost' (Got an error reading communication packets)
+150415 00:02:19 [Warning] Aborted connection 3908 to db: 'ecorp_ir' user: 'ecorp_web' host: 'localhost' (Got an error reading communication packets)
+150415 00:02:20 [Warning] Aborted connection 3909 to db: 'ecorp_ir' user: 'ecorp_web' host: 'localhost' (Got an error reading communication packets)
+150415 00:02:21 [Warning] Aborted connection 3910 to db: 'ecorp_ir' user: 'ecorp_web' host: 'localhost' (Got an error reading communication packets)
+150415 00:02:22 [Warning] Aborted connection 3911 to db: 'ecorp_ir' user: 'ecorp_web' host: 'localhost' (Got an error reading communication packets)

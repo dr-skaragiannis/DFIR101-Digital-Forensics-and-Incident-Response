@@ -1,0 +1,345 @@
+[
+ {
+  "path": "Windows/System32/config/SYSTEM",
+  "size": 16384,
+  "deleted": false,
+  "c": "2015-03-30T22:04:00",
+  "m": "2015-05-11T23:41:37"
+ },
+ {
+  "path": "Windows/System32/config/SOFTWARE",
+  "size": 16384,
+  "deleted": false,
+  "c": "2015-03-30T22:04:00",
+  "m": "2015-05-11T23:41:37"
+ },
+ {
+  "path": "Users/elliot/NTUSER.DAT",
+  "size": 16384,
+  "deleted": false,
+  "c": "2015-03-30T22:20:00",
+  "m": "2015-05-11T23:41:30"
+ },
+ {
+  "path": "Windows/System32/drivers/etc/hosts",
+  "size": 283,
+  "deleted": false,
+  "c": "2015-03-30T22:04:00",
+  "m": "2015-05-10T22:40:12"
+ },
+ {
+  "path": "Windows/INF/setupapi.dev.log",
+  "size": 1279,
+  "deleted": false,
+  "c": "2015-03-30T22:04:00",
+  "m": "2015-04-26T17:14:12"
+ },
+ {
+  "path": "Users/elliot/Documents/cs30_incident_notes.txt",
+  "size": 721,
+  "deleted": false,
+  "c": "2015-04-15T02:31:00",
+  "m": "2015-04-16T09:12:40"
+ },
+ {
+  "path": "Users/elliot/Documents/cs30_incident_notes_ORIG.txt",
+  "size": 481,
+  "deleted": true,
+  "c": "2015-04-15T02:12:00",
+  "m": "2015-04-15T02:29:10"
+ },
+ {
+  "path": "Users/elliot/Documents/journal_0510.txt",
+  "size": 386,
+  "deleted": false,
+  "c": "2015-05-10T03:02:11",
+  "m": "2015-05-11T23:10:40"
+ },
+ {
+  "path": "Users/elliot/Downloads/ecorp_annual_report_2014.pdf",
+  "size": 2023,
+  "deleted": false,
+  "c": "2015-04-20T22:14:03",
+  "m": "2015-04-20T22:14:03"
+ },
+ {
+  "path": "Users/elliot/Documents/backup/keys.7z",
+  "size": 767,
+  "deleted": false,
+  "c": "2015-05-09T21:07:33",
+  "m": "2015-05-09T21:07:33"
+ },
+ {
+  "path": "Users/elliot/Pictures/Camera Roll/IMG_20150416_231402.jpg",
+  "size": 116936,
+  "deleted": false,
+  "c": "2015-04-16T23:14:02",
+  "m": "2015-04-16T23:14:02"
+ },
+ {
+  "path": "Users/elliot/Pictures/Camera Roll/IMG_20150418_201733.jpg",
+  "size": 336922,
+  "deleted": false,
+  "c": "2015-04-18T20:17:33",
+  "m": "2015-04-18T20:17:33"
+ },
+ {
+  "path": "Users/elliot/Pictures/Camera Roll/IMG_20150419_101120.jpg",
+  "size": 151000,
+  "deleted": false,
+  "c": "2015-04-19T10:11:20",
+  "m": "2015-04-19T10:11:20"
+ },
+ {
+  "path": "Users/elliot/Pictures/Camera Roll/IMG_20150426_213302.jpg",
+  "size": 408414,
+  "deleted": false,
+  "c": "2015-04-26T21:33:02",
+  "m": "2015-04-26T21:33:02"
+ },
+ {
+  "path": "Users/elliot/Pictures/Camera Roll/IMG_20150428_142611.jpg",
+  "size": 159983,
+  "deleted": false,
+  "c": "2015-04-28T14:26:11",
+  "m": "2015-04-28T14:26:11"
+ },
+ {
+  "path": "Users/elliot/Pictures/Camera Roll/IMG_20150503_090144.jpg",
+  "size": 199642,
+  "deleted": false,
+  "c": "2015-05-03T09:01:44",
+  "m": "2015-05-03T09:01:44"
+ },
+ {
+  "path": "Users/elliot/Pictures/Camera Roll/IMG_20150509_225807.jpg",
+  "size": 268629,
+  "deleted": false,
+  "c": "2015-05-09T22:58:07",
+  "m": "2015-05-09T22:58:07"
+ },
+ {
+  "path": "Users/elliot/Pictures/Camera Roll/IMG_20150426_221510.jpg",
+  "size": 74282,
+  "deleted": false,
+  "c": "2015-04-26T22:15:10",
+  "m": "2015-04-26T22:15:10"
+ },
+ {
+  "path": "Users/elliot/Pictures/Camera Roll/IMG_20150428_150212.jpg",
+  "size": 75047,
+  "deleted": false,
+  "c": "2015-04-28T15:02:12",
+  "m": "2015-04-28T15:02:12"
+ },
+ {
+  "path": "Users/elliot/Pictures/fsociety_broadcast_v3.png",
+  "size": 84187,
+  "deleted": false,
+  "c": "2015-05-06T01:20:04",
+  "m": "2015-05-06T01:20:04"
+ },
+ {
+  "path": "Users/elliot/Videos/eps1.4_3xpl0its.wmv",
+  "size": 79398,
+  "deleted": false,
+  "c": "2015-04-28T22:11:03",
+  "m": "2015-04-28T22:11:03"
+ },
+ {
+  "path": "Users/elliot/Videos/desktop.ini",
+  "size": 19,
+  "deleted": false,
+  "c": "2015-03-30T22:21:00",
+  "m": "2015-03-30T22:21:00"
+ },
+ {
+  "path": "$Recycle.Bin/S-1-5-21-1137105526-2015050900-3721183344-1001/desktop.ini",
+  "size": 65,
+  "deleted": false,
+  "c": "2015-03-30T22:21:00",
+  "m": "2015-03-30T22:21:00"
+ },
+ {
+  "path": "$Recycle.Bin/S-1-5-21-1137105526-2015050900-3721183344-1001/$IZ9D0ZR.png",
+  "size": 124,
+  "deleted": false,
+  "c": "2015-05-11T23:14:51",
+  "m": "2015-05-11T23:14:51"
+ },
+ {
+  "path": "$Recycle.Bin/S-1-5-21-1137105526-2015050900-3721183344-1001/$RZ9D0ZR.png",
+  "size": 105252,
+  "deleted": false,
+  "c": "2015-05-07T00:03:40",
+  "m": "2015-05-07T00:03:40"
+ },
+ {
+  "path": "$Recycle.Bin/S-1-5-21-1137105526-2015050900-3721183344-1001/$IT7W3LL.vcf",
+  "size": 118,
+  "deleted": false,
+  "c": "2015-05-11T23:15:20",
+  "m": "2015-05-11T23:15:20"
+ },
+ {
+  "path": "$Recycle.Bin/S-1-5-21-1137105526-2015050900-3721183344-1001/$RT7W3LL.vcf",
+  "size": 285,
+  "deleted": false,
+  "c": "2015-05-03T23:50:02",
+  "m": "2015-05-03T23:50:02"
+ },
+ {
+  "path": "Users/elliot/Downloads/Win32DiskImager-0.9.5/Win32DiskImager.exe.txt",
+  "size": 52,
+  "deleted": false,
+  "c": "2015-04-26T21:20:02",
+  "m": "2015-04-26T21:20:02"
+ },
+ {
+  "path": "Users/elliot/Downloads/2015-02-16-raspbian-wheezy.zip.txt",
+  "size": 125,
+  "deleted": false,
+  "c": "2015-04-26T21:05:40",
+  "m": "2015-04-26T21:05:40"
+ },
+ {
+  "path": "Users/elliot/Downloads/SteelMountain_brochure.pdf",
+  "size": 1940,
+  "deleted": true,
+  "c": "2015-04-22T21:40:02",
+  "m": "2015-04-22T21:40:02"
+ },
+ {
+  "path": "Users/elliot/Desktop/Tor Browser/Browser/firefox.exe.txt",
+  "size": 64,
+  "deleted": false,
+  "c": "2015-04-01T21:02:00",
+  "m": "2015-04-01T21:02:00"
+ },
+ {
+  "path": "Users/elliot/Desktop/krista.ics",
+  "size": 310,
+  "deleted": false,
+  "c": "2015-05-04T20:02:00",
+  "m": "2015-05-04T20:02:00"
+ },
+ {
+  "path": "Users/elliot/AppData/Roaming/Microsoft/Windows/PowerShell/PSReadLine/ConsoleHost_history.txt",
+  "size": 679,
+  "deleted": false,
+  "c": "2015-04-26T21:10:00",
+  "m": "2015-05-11T23:30:02"
+ },
+ {
+  "path": "Users/elliot/AppData/Roaming/HexChat/logs/fsoc/#fsociety.log",
+  "size": 1423,
+  "deleted": false,
+  "c": "2015-04-17T22:00:00",
+  "m": "2015-05-10T01:12:40"
+ },
+ {
+  "path": "Users/elliot/AppData/Roaming/HexChat/logs/fsoc/da_cisco.log",
+  "size": 350,
+  "deleted": false,
+  "c": "2015-05-04T03:10:00",
+  "m": "2015-05-04T03:13:44"
+ },
+ {
+  "path": "Users/elliot/AppData/Roaming/HexChat/servlist.conf",
+  "size": 91,
+  "deleted": false,
+  "c": "2015-04-01T20:00:00",
+  "m": "2015-04-01T20:00:00"
+ },
+ {
+  "path": "Users/elliot/AppData/Roaming/Thunderbird/Profiles/r0b0t5ec.default/Mail/mail.cypherbox.net/Inbox",
+  "size": 4909,
+  "deleted": false,
+  "c": "2015-03-31T10:00:00",
+  "m": "2015-05-10T21:40:03"
+ },
+ {
+  "path": "Users/elliot/AppData/Roaming/Thunderbird/Profiles/r0b0t5ec.default/Mail/mail.cypherbox.net/Sent",
+  "size": 2749,
+  "deleted": false,
+  "c": "2015-03-31T10:00:00",
+  "m": "2015-05-08T23:58:09"
+ },
+ {
+  "path": "Users/elliot/AppData/Roaming/Thunderbird/profiles.ini",
+  "size": 120,
+  "deleted": false,
+  "c": "2015-03-31T10:00:00",
+  "m": "2015-03-31T10:00:00"
+ },
+ {
+  "path": "Users/elliot/AppData/Roaming/Mozilla/Firefox/Profiles/x9fs0c13.default/places.sqlite",
+  "size": 36864,
+  "deleted": false,
+  "c": "2015-03-31T09:00:00",
+  "m": "2015-05-11T23:05:30"
+ },
+ {
+  "path": "Users/elliot/AppData/Roaming/Mozilla/Firefox/Profiles/x9fs0c13.default/cookies.sqlite",
+  "size": 8192,
+  "deleted": false,
+  "c": "2015-03-31T09:00:00",
+  "m": "2015-05-11T23:05:30"
+ },
+ {
+  "path": "Users/elliot/AppData/Roaming/Mozilla/Firefox/Profiles/x9fs0c13.default/formhistory.sqlite",
+  "size": 8192,
+  "deleted": false,
+  "c": "2015-03-31T09:00:00",
+  "m": "2015-05-11T23:05:30"
+ },
+ {
+  "path": "Users/elliot/Desktop/Tor Browser/Browser/TorBrowser/Data/Browser/profile.default/places.sqlite",
+  "size": 36864,
+  "deleted": false,
+  "c": "2015-04-01T21:02:00",
+  "m": "2015-05-09T23:58:10"
+ },
+ {
+  "path": "Users/elliot/AppData/Roaming/Microsoft/Windows/Recent/cs30_incident_notes_ORIG.txt.lnk",
+  "size": 866,
+  "deleted": false,
+  "c": "2015-04-15T02:29:10",
+  "m": "2015-04-15T02:29:10"
+ },
+ {
+  "path": "Users/elliot/AppData/Roaming/Microsoft/Windows/Recent/STLMTN (E).lnk",
+  "size": 129,
+  "deleted": false,
+  "c": "2015-04-27T23:02:52",
+  "m": "2015-04-27T23:02:52"
+ },
+ {
+  "path": "Users/elliot/AppData/Roaming/Microsoft/Windows/Recent/fuxsocy_cfg.exe.lnk",
+  "size": 239,
+  "deleted": false,
+  "c": "2015-05-10T22:12:30",
+  "m": "2015-05-10T22:12:30"
+ },
+ {
+  "path": "Users/elliot/AppData/Roaming/Microsoft/Windows/Recent/keys.7z.lnk",
+  "size": 858,
+  "deleted": false,
+  "c": "2015-05-09T21:07:33",
+  "m": "2015-05-09T21:07:33"
+ },
+ {
+  "path": "Users/elliot/AppData/Roaming/Microsoft/Windows/Recent/eps1.4_3xpl0its.wmv.lnk",
+  "size": 806,
+  "deleted": false,
+  "c": "2015-04-28T22:11:03",
+  "m": "2015-04-28T22:11:03"
+ },
+ {
+  "path": "Users/elliot/AppData/Local/Temp/~s3p10l.tmp",
+  "size": 340,
+  "deleted": false,
+  "c": "2015-04-25T20:30:00",
+  "m": "2015-05-09T21:09:02"
+ }
+]

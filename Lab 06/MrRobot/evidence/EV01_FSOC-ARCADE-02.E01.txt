@@ -1,0 +1,56 @@
+﻿Created By Exterro® FTK® Imager 8.3.1.6 
+
+Case Information: 
+Case Number: FBI-NY-2015-0509
+Evidence Number: EV01
+Unique description: FSOC-ARCADE-02 laptop seized at Coney Island arcade 2015-05-12
+Examiner: FBI Cyber Division - SA D. DiPierro
+Notes: Training scenario FIVE-NINE - fan-made, fictional
+Encrypted Password : N/A
+
+Computer Name: FBI-NY-CYB-WS07
+Windows Edition: Windows 11 Pro
+Windows Version: Microsoft Windows 6.3.22631.6199
+OS build: 6.3.22631
+Processor: [redacted]
+Installed RAM: [redacted]
+
+--------------------------------------------------------------
+
+Information for E:\FBI\FBI-NY-2015-0509\evidence\EV01_FSOC-ARCADE-02:
+
+Physical Evidentiary Item (Source) Information:
+  [Device Info]
+    Source Type: Physical
+  [Drive Geometry]
+    Bytes per Sector: 512
+    Sector Count: 1,048,576
+  [Image]
+    Image Type: Raw (dd)
+    Source data size: 512 MB
+    Sector count:    1048576
+  [Computed Hashes]
+    MD5 Hash:    36f0072d8b0b4386e4b1654031a9a4d0
+    SHA1 Hash:   b00fa6f65929811d36c9f5d14d4da931795215ba
+
+Verification Definitions:
+  Computed hash: The hash calculated of the source media during the creation or verify process
+  Stored verification hash: The hash calculated during image acquisition and stored inside the image
+  Report hash: The hash calculated during image acquisition and stored in the image summary report
+
+Image Information:
+  Acquisition started:   Tue Nov 24 02:01:52 2026 (2026-11-24T00:01:52Z)
+  Acquisition finished:  Tue Nov 24 02:01:53 2026 (2026-11-24T00:01:53Z)
+  Segment list:
+    E:\FBI\FBI-NY-2015-0509\evidence\EV01_FSOC-ARCADE-02.E01
+
+Image Verification Results:
+  Verification started:  Tue Nov 24 02:01:53 2026 (2026-11-24T00:01:53Z)
+  Verification finished: Tue Nov 24 02:01:54 2026 (2026-11-24T00:01:54Z)
+  MD5 - Computed hash:             36f0072d8b0b4386e4b1654031a9a4d0 : verified
+  MD5 - Stored verification hash:  36f0072d8b0b4386e4b1654031a9a4d0 : verified
+  MD5 - Report hash:               36f0072d8b0b4386e4b1654031a9a4d0 : verified
+  SHA1 - Computed hash:            b00fa6f65929811d36c9f5d14d4da931795215ba : verified
+  SHA1 - Stored verification hash: b00fa6f65929811d36c9f5d14d4da931795215ba : verified
+  SHA1 - Report hash:              b00fa6f65929811d36c9f5d14d4da931795215ba : verified
+

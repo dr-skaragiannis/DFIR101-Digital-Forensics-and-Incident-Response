@@ -1,0 +1,192 @@
+Apr 14 16:00:00 ecorp-web01 CRON[4515]: pam_unix(cron:session): session opened for user root by (uid=0)
+Apr 14 17:00:00 ecorp-web01 CRON[4834]: pam_unix(cron:session): session opened for user root by (uid=0)
+Apr 14 18:00:00 ecorp-web01 CRON[6278]: pam_unix(cron:session): session opened for user root by (uid=0)
+Apr 14 19:00:00 ecorp-web01 CRON[4483]: pam_unix(cron:session): session opened for user root by (uid=0)
+Apr 14 20:00:00 ecorp-web01 CRON[5635]: pam_unix(cron:session): session opened for user root by (uid=0)
+Apr 14 21:00:00 ecorp-web01 CRON[2052]: pam_unix(cron:session): session opened for user root by (uid=0)
+Apr 14 22:00:00 ecorp-web01 CRON[8552]: pam_unix(cron:session): session opened for user root by (uid=0)
+Apr 14 23:00:00 ecorp-web01 CRON[8974]: pam_unix(cron:session): session opened for user root by (uid=0)
+Apr 15 00:00:09 ecorp-web01 sshd[15257]: Failed password for invalid user test from 177.95.74.22 port 55708 ssh2
+Apr 15 00:00:18 ecorp-web01 sshd[9969]: Failed password for invalid user admin from 27.77.12.39 port 46282 ssh2
+Apr 15 00:00:20 ecorp-web01 sshd[14506]: Failed password for invalid user ubuntu from 79.220.38.228 port 46117 ssh2
+Apr 15 00:00:25 ecorp-web01 sshd[11968]: Failed password for invalid user oracle from 34.105.237.7 port 31176 ssh2
+Apr 15 00:00:29 ecorp-web01 sshd[9429]: Failed password for root from 159.167.251.218 port 33057 ssh2
+Apr 15 00:00:30 ecorp-web01 sshd[10496]: Failed password for invalid user ubuntu from 65.42.194.112 port 46098 ssh2
+Apr 15 00:00:41 ecorp-web01 sshd[10810]: Failed password for invalid user oracle from 27.77.12.39 port 34286 ssh2
+Apr 15 00:00:42 ecorp-web01 sshd[13790]: Failed password for invalid user test from 217.12.143.237 port 43826 ssh2
+Apr 15 00:00:46 ecorp-web01 sshd[12776]: Failed password for invalid user oracle from 34.105.237.7 port 32722 ssh2
+Apr 15 00:00:51 ecorp-web01 sshd[10646]: Failed password for invalid user postgres from 80.51.152.124 port 43485 ssh2
+Apr 15 00:00:53 ecorp-web01 sshd[9790]: Failed password for invalid user postgres from 58.196.79.62 port 47485 ssh2
+Apr 15 00:01:05 ecorp-web01 sshd[9376]: Failed password for root from 217.12.143.237 port 43116 ssh2
+Apr 15 00:01:06 ecorp-web01 sshd[10680]: Failed password for invalid user postgres from 120.136.231.219 port 59297 ssh2
+Apr 15 00:01:10 ecorp-web01 sshd[10485]: Failed password for invalid user ubuntu from 221.72.232.164 port 59337 ssh2
+Apr 15 00:01:31 ecorp-web01 sshd[14495]: Failed password for invalid user postgres from 111.131.143.150 port 36865 ssh2
+Apr 15 00:02:00 ecorp-web01 sshd[9329]: Failed password for invalid user ubuntu from 76.58.92.254 port 30525 ssh2
+Apr 15 00:02:03 ecorp-web01 sshd[11881]: Failed password for invalid user admin from 80.51.152.124 port 57936 ssh2
+Apr 15 00:02:18 ecorp-web01 sshd[12272]: Failed password for invalid user postgres from 27.77.12.39 port 31694 ssh2
+Apr 15 00:02:35 ecorp-web01 sshd[13344]: Failed password for root from 125.56.220.165 port 37472 ssh2
+Apr 15 00:02:36 ecorp-web01 sshd[12193]: Failed password for invalid user test from 65.42.194.112 port 51762 ssh2
+Apr 15 00:02:44 ecorp-web01 sshd[10773]: Failed password for root from 39.197.47.45 port 53578 ssh2
+Apr 15 00:02:53 ecorp-web01 sshd[15836]: Failed password for invalid user postgres from 137.149.108.29 port 45048 ssh2
+Apr 15 00:02:55 ecorp-web01 sshd[9140]: Failed password for root from 69.182.205.191 port 53184 ssh2
+Apr 15 00:03:03 ecorp-web01 sshd[15531]: Failed password for invalid user test from 159.167.251.218 port 49833 ssh2
+Apr 15 00:03:12 ecorp-web01 sshd[12210]: Failed password for invalid user postgres from 101.224.68.94 port 34461 ssh2
+Apr 15 00:03:13 ecorp-web01 sshd[9182]: Failed password for invalid user ubuntu from 159.167.251.218 port 37910 ssh2
+Apr 15 00:04:49 ecorp-web01 sshd[12299]: Failed password for invalid user postgres from 27.77.12.39 port 56777 ssh2
+Apr 15 00:04:50 ecorp-web01 sshd[14813]: Failed password for invalid user ubuntu from 125.4.154.44 port 53123 ssh2
+Apr 15 00:04:52 ecorp-web01 sshd[11610]: Failed password for root from 79.220.38.228 port 40908 ssh2
+Apr 15 00:04:53 ecorp-web01 sshd[11564]: Failed password for root from 177.95.74.22 port 32728 ssh2
+Apr 15 00:05:01 ecorp-web01 sshd[14607]: Failed password for invalid user postgres from 80.51.152.124 port 31323 ssh2
+Apr 15 00:05:03 ecorp-web01 sshd[13153]: Failed password for invalid user postgres from 38.88.138.119 port 41524 ssh2
+Apr 15 00:05:18 ecorp-web01 sshd[11969]: Failed password for root from 159.167.251.218 port 39084 ssh2
+Apr 15 00:05:23 ecorp-web01 sshd[9379]: Failed password for invalid user postgres from 79.220.38.228 port 52505 ssh2
+Apr 15 00:05:24 ecorp-web01 sshd[14067]: Failed password for invalid user oracle from 159.167.251.218 port 54996 ssh2
+Apr 15 00:05:34 ecorp-web01 sshd[15288]: Failed password for invalid user postgres from 111.131.143.150 port 37859 ssh2
+Apr 15 00:05:35 ecorp-web01 sshd[14120]: Failed password for invalid user ubuntu from 172.214.150.222 port 46021 ssh2
+Apr 15 00:05:44 ecorp-web01 sshd[15344]: Failed password for invalid user test from 125.56.220.165 port 59195 ssh2
+Apr 15 00:05:51 ecorp-web01 sshd[14142]: Failed password for root from 217.12.143.237 port 32714 ssh2
+Apr 15 00:05:54 ecorp-web01 sshd[10155]: Failed password for root from 125.4.154.44 port 34782 ssh2
+Apr 15 00:05:57 ecorp-web01 sshd[15477]: Failed password for root from 27.77.12.39 port 38833 ssh2
+Apr 15 00:06:04 ecorp-web01 sshd[10808]: Failed password for root from 80.51.152.124 port 54789 ssh2
+Apr 15 00:06:09 ecorp-web01 sshd[11455]: Failed password for invalid user ubuntu from 120.136.231.219 port 40992 ssh2
+Apr 15 00:06:19 ecorp-web01 sshd[15808]: Failed password for invalid user oracle from 58.196.79.62 port 44062 ssh2
+Apr 15 00:06:19 ecorp-web01 sshd[9876]: Failed password for invalid user test from 28.42.98.196 port 33924 ssh2
+Apr 15 00:06:30 ecorp-web01 sshd[14166]: Failed password for invalid user admin from 159.167.251.218 port 32294 ssh2
+Apr 15 00:06:33 ecorp-web01 sshd[15076]: Failed password for invalid user admin from 177.95.74.22 port 31044 ssh2
+Apr 15 00:06:37 ecorp-web01 sshd[12122]: Failed password for invalid user postgres from 137.149.108.29 port 57788 ssh2
+Apr 15 00:06:43 ecorp-web01 sshd[14327]: Failed password for invalid user admin from 125.4.154.44 port 39478 ssh2
+Apr 15 00:06:52 ecorp-web01 sshd[10851]: Failed password for root from 159.167.251.218 port 38534 ssh2
+Apr 15 00:06:58 ecorp-web01 sshd[10700]: Failed password for invalid user oracle from 159.167.251.218 port 47107 ssh2
+Apr 15 00:07:09 ecorp-web01 sshd[11206]: Failed password for invalid user postgres from 39.197.47.45 port 43822 ssh2
+Apr 15 00:07:10 ecorp-web01 sshd[12904]: Failed password for invalid user ubuntu from 125.4.154.44 port 49139 ssh2
+Apr 15 00:07:11 ecorp-web01 sshd[12120]: Failed password for invalid user admin from 117.3.194.93 port 59541 ssh2
+Apr 15 00:07:13 ecorp-web01 sshd[14288]: Failed password for invalid user ubuntu from 208.255.24.153 port 32888 ssh2
+Apr 15 00:07:14 ecorp-web01 sshd[14977]: Failed password for invalid user admin from 38.88.138.119 port 58645 ssh2
+Apr 15 00:07:33 ecorp-web01 sshd[11729]: Failed password for invalid user admin from 80.51.152.124 port 59844 ssh2
+Apr 15 00:07:39 ecorp-web01 sshd[12041]: Failed password for root from 137.149.108.29 port 44118 ssh2
+Apr 15 00:07:50 ecorp-web01 sshd[9521]: Failed password for invalid user ubuntu from 137.149.108.29 port 43286 ssh2
+Apr 15 00:07:57 ecorp-web01 sshd[11966]: Failed password for invalid user test from 208.255.24.153 port 44279 ssh2
+Apr 15 00:08:13 ecorp-web01 sshd[12829]: Failed password for invalid user ubuntu from 34.105.237.7 port 43698 ssh2
+Apr 15 00:08:20 ecorp-web01 sshd[9574]: Failed password for invalid user ubuntu from 79.220.38.228 port 43633 ssh2
+Apr 15 00:08:29 ecorp-web01 sshd[12939]: Failed password for invalid user ubuntu from 208.255.24.153 port 58732 ssh2
+Apr 15 00:08:31 ecorp-web01 sshd[14724]: Failed password for invalid user postgres from 111.131.143.150 port 30630 ssh2
+Apr 15 00:08:38 ecorp-web01 sshd[9639]: Failed password for invalid user ubuntu from 125.56.220.165 port 46333 ssh2
+Apr 15 00:08:39 ecorp-web01 sshd[15635]: Failed password for invalid user test from 177.95.74.22 port 35754 ssh2
+Apr 15 00:08:57 ecorp-web01 sshd[12994]: Failed password for invalid user oracle from 117.3.194.93 port 35496 ssh2
+Apr 15 00:09:02 ecorp-web01 sshd[10205]: Failed password for invalid user admin from 39.197.47.45 port 52542 ssh2
+Apr 15 00:09:10 ecorp-web01 sshd[15297]: Failed password for invalid user admin from 137.149.108.29 port 49551 ssh2
+Apr 15 00:09:18 ecorp-web01 sshd[14998]: Failed password for invalid user admin from 101.224.68.94 port 38768 ssh2
+Apr 15 00:09:35 ecorp-web01 sshd[12348]: Failed password for invalid user ubuntu from 208.255.24.153 port 38939 ssh2
+Apr 15 00:09:37 ecorp-web01 sshd[13660]: Failed password for invalid user postgres from 38.88.138.119 port 37161 ssh2
+Apr 15 00:09:38 ecorp-web01 sshd[9358]: Failed password for invalid user test from 38.88.138.119 port 49129 ssh2
+Apr 15 00:09:47 ecorp-web01 sshd[14201]: Failed password for invalid user oracle from 39.197.47.45 port 53560 ssh2
+Apr 15 00:09:57 ecorp-web01 sshd[13776]: Failed password for invalid user oracle from 38.88.138.119 port 55597 ssh2
+Apr 15 00:10:21 ecorp-web01 sshd[11559]: Failed password for invalid user oracle from 39.197.47.45 port 47934 ssh2
+Apr 15 00:10:24 ecorp-web01 sshd[10998]: Failed password for invalid user test from 139.41.193.84 port 31124 ssh2
+Apr 15 00:10:24 ecorp-web01 sshd[9335]: Failed password for root from 76.58.92.254 port 35790 ssh2
+Apr 15 00:10:27 ecorp-web01 sshd[12272]: Failed password for invalid user postgres from 125.4.154.44 port 44422 ssh2
+Apr 15 00:11:02 ecorp-web01 sshd[15667]: Failed password for invalid user postgres from 58.196.79.62 port 53506 ssh2
+Apr 15 00:11:17 ecorp-web01 sshd[14511]: Failed password for invalid user postgres from 117.3.194.93 port 39292 ssh2
+Apr 15 00:11:21 ecorp-web01 sshd[12130]: Failed password for root from 101.224.68.94 port 53168 ssh2
+Apr 15 00:11:51 ecorp-web01 sshd[11905]: Failed password for invalid user test from 177.95.74.22 port 50786 ssh2
+Apr 15 00:11:57 ecorp-web01 sshd[10279]: Failed password for invalid user ubuntu from 217.12.143.237 port 43713 ssh2
+Apr 15 00:12:04 ecorp-web01 sshd[12643]: Failed password for invalid user test from 117.3.194.93 port 54700 ssh2
+Apr 15 00:12:11 ecorp-web01 sshd[11674]: Failed password for root from 177.95.74.22 port 35777 ssh2
+Apr 15 00:12:12 ecorp-web01 sshd[9087]: Failed password for invalid user admin from 125.56.220.165 port 33574 ssh2
+Apr 15 00:12:15 ecorp-web01 sshd[9574]: Failed password for invalid user ubuntu from 101.224.68.94 port 30955 ssh2
+Apr 15 00:12:26 ecorp-web01 sshd[10308]: Failed password for invalid user admin from 27.77.12.39 port 44333 ssh2
+Apr 15 00:13:12 ecorp-web01 sshd[12754]: Failed password for invalid user test from 111.131.143.150 port 43668 ssh2
+Apr 15 00:13:17 ecorp-web01 sshd[10586]: Failed password for invalid user admin from 111.131.143.150 port 47946 ssh2
+Apr 15 00:13:19 ecorp-web01 sshd[15544]: Failed password for invalid user admin from 69.182.205.191 port 41840 ssh2
+Apr 15 00:13:43 ecorp-web01 sshd[12736]: Failed password for invalid user oracle from 69.182.205.191 port 49482 ssh2
+Apr 15 00:14:09 ecorp-web01 sshd[10406]: Failed password for invalid user admin from 208.255.24.153 port 38810 ssh2
+Apr 15 00:14:13 ecorp-web01 sshd[14917]: Failed password for invalid user test from 139.41.193.84 port 48535 ssh2
+Apr 15 00:14:21 ecorp-web01 sshd[12764]: Failed password for invalid user ubuntu from 79.220.38.228 port 50424 ssh2
+Apr 15 00:14:29 ecorp-web01 sshd[10757]: Failed password for invalid user ubuntu from 159.167.251.218 port 52971 ssh2
+Apr 15 00:15:21 ecorp-web01 sshd[13268]: Failed password for invalid user test from 65.42.194.112 port 51486 ssh2
+Apr 15 00:15:54 ecorp-web01 sshd[11923]: Failed password for invalid user postgres from 137.149.108.29 port 33957 ssh2
+Apr 15 00:16:29 ecorp-web01 sshd[12925]: Failed password for invalid user admin from 39.197.47.45 port 59000 ssh2
+Apr 15 00:16:30 ecorp-web01 sshd[15592]: Failed password for invalid user ubuntu from 27.77.12.39 port 40313 ssh2
+Apr 15 00:16:39 ecorp-web01 sshd[15189]: Failed password for invalid user postgres from 34.105.237.7 port 47545 ssh2
+Apr 15 00:16:40 ecorp-web01 sshd[11319]: Failed password for invalid user oracle from 101.224.68.94 port 31465 ssh2
+Apr 15 00:16:48 ecorp-web01 sshd[11160]: Failed password for root from 65.42.194.112 port 32869 ssh2
+Apr 15 00:16:55 ecorp-web01 sshd[12545]: Failed password for root from 217.12.143.237 port 50453 ssh2
+Apr 15 00:17:02 ecorp-web01 sshd[9776]: Failed password for invalid user test from 65.42.194.112 port 59892 ssh2
+Apr 15 00:17:04 ecorp-web01 sshd[12841]: Failed password for invalid user ubuntu from 34.105.237.7 port 54823 ssh2
+Apr 15 00:17:08 ecorp-web01 sshd[9130]: Failed password for root from 172.214.150.222 port 35834 ssh2
+Apr 15 00:17:18 ecorp-web01 sshd[12094]: Failed password for invalid user oracle from 34.105.237.7 port 53403 ssh2
+Apr 15 00:17:19 ecorp-web01 sshd[14200]: Failed password for invalid user oracle from 120.136.231.219 port 45248 ssh2
+Apr 15 00:17:21 ecorp-web01 sshd[12286]: Failed password for root from 28.42.98.196 port 46885 ssh2
+Apr 15 00:17:26 ecorp-web01 sshd[14268]: Failed password for invalid user admin from 177.95.74.22 port 54919 ssh2
+Apr 15 00:17:33 ecorp-web01 sshd[12879]: Failed password for root from 79.220.38.228 port 58583 ssh2
+Apr 15 00:17:53 ecorp-web01 sshd[10898]: Failed password for invalid user postgres from 38.88.138.119 port 43193 ssh2
+Apr 15 00:18:08 ecorp-web01 sshd[10773]: Failed password for invalid user test from 208.255.24.153 port 58554 ssh2
+Apr 15 00:18:21 ecorp-web01 sshd[15860]: Failed password for root from 28.42.98.196 port 57580 ssh2
+Apr 15 00:18:26 ecorp-web01 sshd[14791]: Failed password for root from 137.149.108.29 port 57495 ssh2
+Apr 15 00:18:39 ecorp-web01 sshd[9627]: Failed password for invalid user test from 58.196.79.62 port 57312 ssh2
+Apr 15 00:18:53 ecorp-web01 sshd[13115]: Failed password for invalid user postgres from 221.72.232.164 port 59158 ssh2
+Apr 15 00:18:58 ecorp-web01 sshd[15521]: Failed password for invalid user admin from 79.220.38.228 port 42858 ssh2
+Apr 15 00:19:08 ecorp-web01 sshd[10417]: Failed password for root from 137.149.108.29 port 48401 ssh2
+Apr 15 00:19:47 ecorp-web01 sshd[12878]: Failed password for invalid user ubuntu from 120.136.231.219 port 36618 ssh2
+Apr 15 00:19:50 ecorp-web01 sshd[13021]: Failed password for invalid user ubuntu from 27.77.12.39 port 42216 ssh2
+Apr 15 00:19:50 ecorp-web01 sshd[14370]: Failed password for root from 139.41.193.84 port 58299 ssh2
+Apr 15 00:19:59 ecorp-web01 sshd[11359]: Failed password for invalid user oracle from 69.182.205.191 port 57070 ssh2
+Apr 15 00:20:34 ecorp-web01 sshd[9903]: Failed password for invalid user ubuntu from 39.197.47.45 port 48292 ssh2
+Apr 15 00:20:45 ecorp-web01 sshd[12869]: Failed password for invalid user postgres from 120.136.231.219 port 32153 ssh2
+Apr 15 00:21:08 ecorp-web01 sshd[15968]: Failed password for invalid user test from 159.167.251.218 port 44016 ssh2
+Apr 15 00:21:10 ecorp-web01 sshd[13199]: Failed password for invalid user oracle from 117.3.194.93 port 30309 ssh2
+Apr 15 00:21:34 ecorp-web01 sshd[9627]: Failed password for invalid user test from 39.197.47.45 port 54046 ssh2
+Apr 15 00:21:41 ecorp-web01 sshd[13089]: Failed password for invalid user oracle from 111.131.143.150 port 39892 ssh2
+Apr 15 00:21:43 ecorp-web01 sshd[9422]: Failed password for invalid user postgres from 125.56.220.165 port 58347 ssh2
+Apr 15 00:21:48 ecorp-web01 sshd[12547]: Failed password for invalid user test from 39.197.47.45 port 35518 ssh2
+Apr 15 00:21:52 ecorp-web01 sshd[12986]: Failed password for invalid user admin from 159.167.251.218 port 41106 ssh2
+Apr 15 00:22:08 ecorp-web01 sshd[14365]: Failed password for invalid user admin from 39.197.47.45 port 55956 ssh2
+Apr 15 00:22:11 ecorp-web01 sshd[9894]: Failed password for root from 76.58.92.254 port 55155 ssh2
+Apr 15 00:22:17 ecorp-web01 sshd[9715]: Failed password for invalid user admin from 125.4.154.44 port 38339 ssh2
+Apr 15 00:22:19 ecorp-web01 sshd[13654]: Failed password for root from 58.196.79.62 port 32237 ssh2
+Apr 15 00:22:49 ecorp-web01 sshd[13681]: Failed password for invalid user ubuntu from 208.255.24.153 port 51641 ssh2
+Apr 15 00:22:53 ecorp-web01 sshd[15379]: Failed password for invalid user ubuntu from 34.105.237.7 port 52825 ssh2
+Apr 15 00:23:00 ecorp-web01 sshd[10712]: Failed password for invalid user postgres from 159.167.251.218 port 33527 ssh2
+Apr 15 00:23:02 ecorp-web01 sshd[12186]: Failed password for invalid user admin from 139.41.193.84 port 31473 ssh2
+Apr 15 00:23:02 ecorp-web01 sshd[9483]: Failed password for root from 76.58.92.254 port 54442 ssh2
+Apr 15 00:23:22 ecorp-web01 sshd[14850]: Failed password for root from 137.149.108.29 port 30791 ssh2
+Apr 15 00:23:31 ecorp-web01 sshd[10229]: Failed password for invalid user admin from 172.214.150.222 port 33678 ssh2
+Apr 15 00:23:31 ecorp-web01 sshd[15340]: Failed password for invalid user ubuntu from 34.105.237.7 port 43295 ssh2
+Apr 15 00:23:33 ecorp-web01 sshd[12201]: Failed password for root from 125.4.154.44 port 47732 ssh2
+Apr 15 00:23:37 ecorp-web01 sshd[10365]: Failed password for invalid user postgres from 76.58.92.254 port 48600 ssh2
+Apr 15 00:23:50 ecorp-web01 sshd[14912]: Failed password for invalid user ubuntu from 139.41.193.84 port 42116 ssh2
+Apr 15 00:24:07 ecorp-web01 sshd[15000]: Failed password for invalid user test from 217.12.143.237 port 53924 ssh2
+Apr 15 00:24:11 ecorp-web01 sshd[15556]: Failed password for root from 208.255.24.153 port 53356 ssh2
+Apr 15 00:24:16 ecorp-web01 sshd[12306]: Failed password for root from 79.220.38.228 port 32335 ssh2
+Apr 15 00:24:24 ecorp-web01 sshd[11621]: Failed password for root from 117.3.194.93 port 46698 ssh2
+Apr 15 00:24:25 ecorp-web01 sshd[14100]: Failed password for invalid user postgres from 221.72.232.164 port 49195 ssh2
+Apr 15 00:24:35 ecorp-web01 sshd[15839]: Failed password for invalid user ubuntu from 34.105.237.7 port 57954 ssh2
+Apr 15 00:24:48 ecorp-web01 sshd[15553]: Failed password for invalid user oracle from 101.224.68.94 port 39663 ssh2
+Apr 15 00:24:50 ecorp-web01 sshd[11203]: Failed password for invalid user postgres from 125.56.220.165 port 58998 ssh2
+Apr 15 00:24:51 ecorp-web01 sshd[13603]: Failed password for invalid user test from 208.255.24.153 port 53491 ssh2
+Apr 15 00:24:52 ecorp-web01 sshd[15822]: Failed password for invalid user oracle from 38.88.138.119 port 34791 ssh2
+Apr 15 00:24:59 ecorp-web01 sshd[10374]: Failed password for invalid user admin from 177.95.74.22 port 56339 ssh2
+Apr 15 00:29:51 ecorp-web01 sshd[14402]: Accepted password for deploy from 203.0.113.22 port 51022 ssh2
+Apr 15 00:29:51 ecorp-web01 sshd[14402]: pam_unix(sshd:session): session opened for user deploy by (uid=0)
+Apr 15 00:29:52 ecorp-web01 systemd-logind[1011]: New session 812 of user deploy.
+Apr 15 00:30:40 ecorp-web01 sudo:   deploy : TTY=pts/1 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/id
+Apr 15 00:30:40 ecorp-web01 sudo: pam_unix(sudo:session): session opened for user root by deploy(uid=0)
+Apr 15 00:31:02 ecorp-web01 sudo:   deploy : TTY=pts/1 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/sbin/useradd -m -s /bin/bash -G sudo sysbackup
+Apr 15 00:31:02 ecorp-web01 sudo: pam_unix(sudo:session): session opened for user root by deploy(uid=0)
+Apr 15 00:31:02 ecorp-web01 useradd[14590]: add 'sysbackup' to group 'sudo'
+Apr 15 00:31:02 ecorp-web01 useradd[14590]: new group: name=sysbackup, GID=1003
+Apr 15 00:31:02 ecorp-web01 useradd[14590]: new user: name=sysbackup, UID=1003, GID=1003, home=/home/sysbackup, shell=/bin/bash
+Apr 15 00:31:30 ecorp-web01 sudo:   deploy : TTY=pts/1 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/passwd sysbackup
+Apr 15 00:31:30 ecorp-web01 sudo: pam_unix(sudo:session): session opened for user root by deploy(uid=0)
+Apr 15 00:31:36 ecorp-web01 passwd[14601]: pam_unix(passwd:chauthtok): password changed for sysbackup
+Apr 15 00:32:15 ecorp-web01 sudo:   deploy : TTY=pts/1 ; PWD=/home/deploy ; USER=root ; COMMAND=/bin/mkdir -p /home/sysbackup/.ssh
+Apr 15 00:32:15 ecorp-web01 sudo: pam_unix(sudo:session): session opened for user root by deploy(uid=0)
+Apr 15 00:32:40 ecorp-web01 sudo:   deploy : TTY=pts/1 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/tee -a /home/sysbackup/.ssh/authorized_keys
+Apr 15 00:32:40 ecorp-web01 sudo: pam_unix(sudo:session): session opened for user root by deploy(uid=0)
+Apr 15 00:33:30 ecorp-web01 sudo:   deploy : TTY=pts/1 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/crontab -u root /tmp/.c
+Apr 15 00:33:30 ecorp-web01 sudo: pam_unix(sudo:session): session opened for user root by deploy(uid=0)
+Apr 15 00:35:02 ecorp-web01 sudo:   deploy : TTY=pts/1 ; PWD=/home/deploy ; USER=root ; COMMAND=/bin/rm -f /tmp/.c /tmp/.ca.gz
+Apr 15 00:35:02 ecorp-web01 sudo: pam_unix(sudo:session): session opened for user root by deploy(uid=0)
+Apr 15 00:36:10 ecorp-web01 sshd[14402]: Received disconnect from 203.0.113.22: 11: disconnected by user
+Apr 15 00:36:10 ecorp-web01 sshd[14402]: pam_unix(sshd:session): session closed for user deploy
+Apr 15 00:52:03 ecorp-web01 sshd[15011]: Accepted publickey for sysbackup from 203.0.113.22 port 51188 ssh2: RSA 7e:1c:9a:0f:4b:2d:86:e3:c5:a9:1f:00:d2:b7:e4:c6
