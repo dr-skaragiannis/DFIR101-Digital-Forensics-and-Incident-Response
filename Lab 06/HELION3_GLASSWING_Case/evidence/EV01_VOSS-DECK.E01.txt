@@ -1,0 +1,55 @@
+﻿Created By Exterro® FTK® Imager 8.3.1.6 
+
+Case Information: 
+Case Number: HEL-2031-0314
+Evidence Number: EV01
+Unique description: VOSS-DECK - personal laptop of M. Voss
+Examiner: Arcadia CSIRT - D. Halden
+Notes: Training scenario HELION-3 / GLASSWING fictional
+Encrypted Password : N/A
+
+Computer Name: CSIRT-FORENSIC-01
+Windows Edition: Windows 11 Pro
+Windows Version: Microsoft Windows
+OS build: [removed]
+Processor: [removed]
+Installed RAM: [removed]
+
+--------------------------------------------------------------
+
+Information for E:\CSIRT\HEL-2031-0314\evidence\EV01_VOSS-DECK:
+
+Physical Evidentiary Item (Source) Information:
+  [Device Info]
+    Source Type: Physical
+  [Drive Geometry]
+    Bytes per Sector: 512
+    Sector Count: 1,048,576
+  [Image]
+    Image Type: Raw (dd)
+    Source data size: 512 MB
+    Sector count:    1048576
+  [Computed Hashes]
+    MD5 Hash:    87258ef202d7eeeb647d93e525e8d70c
+    SHA1 Hash:   a8fbe966a771dce145afc111f347998f897e1d81
+
+Verification Definitions:
+  Computed hash: The hash calculated of the source media during the creation or verify process
+  Stored verification hash: The hash calculated during image acquisition and stored inside the image
+  Report hash: The hash calculated during image acquisition and stored in the image summary report
+
+Image Information:
+  Acquisition started:   Tue Nov 24 11:09:22 2026 (2026-11-24T09:09:22Z)
+  Acquisition finished:  Tue Nov 24 11:09:23 2026 (2026-11-24T09:09:23Z)
+  Segment list:
+    E:\CSIRT\HEL-2031-0314\evidence\EV01_VOSS-DECK.E01
+
+Image Verification Results:
+  Verification started:  Tue Nov 24 11:09:23 2026 (2026-11-24T09:09:23Z)
+  Verification finished: Tue Nov 24 11:09:24 2026 (2026-11-24T09:09:24Z)
+  MD5 - Computed hash:             87258ef202d7eeeb647d93e525e8d70c : verified
+  MD5 - Stored verification hash:  87258ef202d7eeeb647d93e525e8d70c : verified
+  MD5 - Report hash:               87258ef202d7eeeb647d93e525e8d70c : verified
+  SHA1 - Computed hash:            a8fbe966a771dce145afc111f347998f897e1d81 : verified
+  SHA1 - Stored verification hash: a8fbe966a771dce145afc111f347998f897e1d81 : verified
+  SHA1 - Report hash:              a8fbe966a771dce145afc111f347998f897e1d81 : verified

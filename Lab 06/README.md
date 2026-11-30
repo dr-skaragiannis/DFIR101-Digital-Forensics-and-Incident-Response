@@ -118,3 +118,7 @@ Utilize the disk image from the section [Analyzing a Disk Image](#analyzing-a-di
 3. Can you determine the parent directory of the file named `$Txf`? You can use either analyzeMFT or MFTECmd to inspect the contents of the `$MFT` file to answer this question.
 4. The `meme.jpeg` image was originally downloaded from a twitter URL. Can you use MFTECmd to determine the original URL? 
 5. Can you analyze the `$Boot` file and determine the volume serial number in raw hexadecimal format?
+
+## Case Study: HELION-3 / GLASSWING
+
+A full disk + memory investigation exercise (FTK Imager, Autopsy, Volatility) with questions and answers in English and Greek: [HELION3_GLASSWING_Case](HELION3_GLASSWING_Case/README.md)
