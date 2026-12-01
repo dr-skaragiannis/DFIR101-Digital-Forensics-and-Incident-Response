@@ -256,6 +256,105 @@ As a comparison, we can refer to the VirusTotal analysis of the widely known Wan
 
 ![virustotal2](files/images/virustotal2.png)
 
+# Extension: Malicious Documents (Mal-Docs) with VirusTotal and Joe Sandbox
+
+Most incidents don't start with an executable but with a **document**: an attached invoice, an application form, a note. The document is usually the first stage (dropper/downloader) that downloads or decrypts the real malware. In this extension we apply the lab's methodology to two real malicious documents from the post [Malicious Documents](https://amr-git-dot.github.io/malware%20analysis/Mal-Docs/) by Amr Ashraf:
+
+| Sample | SHA-256 |
+|---|---|
+| RTF with an Equation Editor exploit | `9681ef910820d553e4cd54286f8893850a3a57a29df7114c6a6b0d89362ff326` |
+| OneNote with an embedded HTA | `a870d31caea7f6925f41b581b98c35b162738034d5d86c0c27c5a8d78404e860` |
+
+The analysis uses **hash lookups only** on [VirusTotal](https://www.virustotal.com/) and [Joe Sandbox Cloud Basic](https://www.joesandbox.com/) (**Results** menu → search). We neither upload nor open any file. The theory (document formats, exploits, sandboxes, pivoting) is in Part Γ of the Unit 07 PDF.
+
+> ⚠️ **Warning:** a malicious document is dangerous **on any computer with Office**, not just in a VM. If you download the samples (e.g. from MalwareBazaar, with a free Auth-Key from [auth.abuse.ch](https://auth.abuse.ch/)), keep them inside the ZIP with password `infected`, change the extension (e.g. `.rtf.bin`) and analyze them only with tools that read bytes, in a Linux VM without Office.
+
+> 🔤 **Terms:**
+> - **OLE object:** an object embedded in an Office document (e.g. an equation, an Excel sheet) that opens with another program.
+> - **Exploit:** code that abuses a vulnerability to run its own code, with no user action beyond opening the file.
+> - **HTA (HTML Application):** an HTML page with script, executed by `mshta.exe` with the rights of a normal program.
+> - **Sandbox:** automated dynamic analysis: the sample runs in a VM while processes, files, registry and network are recorded.
+
+## Sample 1: RTF with an Equation Editor exploit
+
+### Step 1: Detections and tags on VirusTotal
+
+Search VirusTotal for the RTF's SHA-256:
+
+![maldoc vt rtf detection](files/images/vt_rtf_detection.png)
+
+Note three things: the **extension** in the name compared with the file-type icon on the right (the file is not what its name says), the **detection ratio**, and the **tags** under the name, which mention embedded OLE objects, an exploit and CVE vulnerabilities. Read the names the vendors give too: some contain the CVE, one contains the name of the builder that made the document.
+
+### Step 2: Details, history and names
+
+![maldoc vt rtf details](files/images/vt_rtf_details.png)
+
+The **Details** tab gives the hashes (MD5, SHA-1, SHA-256), the similarity hashes (SSDEEP, TLSH), the **Magic** field, which describes the format as `file` sees it, the **History** (when it was created, first seen and submitted) and every **name** it has circulated under.
+
+### Step 3: Relations and Behavior
+
+![maldoc vt rtf relations](files/images/vt_rtf_relations.png)
+
+**Relations** shows what the file talked to when it ran in sandboxes, and which files it wrote. Careful: not everything here is an IOC. Every Windows/Office VM makes its own connections (internet connectivity checks, telemetry), and they show up here with 0 detections. Separate that noise from the attacker's address.
+
+![maldoc vt rtf behavior](files/images/vt_rtf_behavior.png)
+
+**Behavior** aggregates results from several sandboxes and maps the behavior to **MITRE ATT&CK** tactics and techniques (Execution, Stealth, Discovery, etc.).
+
+### Step 4: The Joe Sandbox analysis
+
+In Joe Sandbox, **Results** → search for the SHA-256:
+
+![maldoc joe rtf search](files/images/joe_rtf_search.png)
+
+There is one public analysis, with the same file submitted under a random name: a hash search finds a file whatever it is called. Open the **Full Report**:
+
+![maldoc joe rtf overview](files/images/joe_rtf_overview.png)
+
+The overview gives the verdict, the score, the **Signatures** sorted by severity, and a screenshot of the decoy document as the sandbox saw it. **General Information** (further down) shows which OS and Office version the analysis ran on.
+
+![maldoc joe rtf process tree](files/images/joe_rtf_tree.png)
+
+For documents, the **Process Tree** is the most revealing finding. Follow the chain: which program started the Equation Editor (`EQNEDT32.EXE`), and what did it start in turn? A legitimate document never starts the Equation Editor.
+
+![maldoc joe rtf yara](files/images/joe_rtf_yara.png)
+
+In **Yara Signatures**, check which rules matched the original sample and which matched files written to disk. One of those files has an image extension, but the rules describe something very different.
+
+![maldoc joe rtf behavior graph](files/images/joe_rtf_graph.png)
+
+The **Behavior Graph** shows the whole chain in one diagram and ends in a network connection (the black node): address, port and provider.
+
+> 📚 **The lesson:** the RTF has no macros. It runs code through an **exploit** in the Equation Editor the moment it opens, with no "Enable Content". The strongest detection is not the hash, which changes with every sample, but the parent-child relationship `WINWORD.EXE → EQNEDT32.EXE`, which stays the same.
+
+## Sample 2: OneNote with an embedded HTA
+
+### Step 5: The file on VirusTotal
+
+![maldoc vt onenote detection](files/images/vt_one_detection.png)
+
+Look at the **Popular threat label**, the categories and the family labels: which malware family is the file attributed to?
+
+![maldoc vt onenote relations](files/images/vt_one_relations.png)
+
+**Relations → Bundled Files** shows what the `.one` contains: a script and images. The images are the decoy: an "Open" button placed over the script so the user runs it with a double-click. In the **Details** tab, compare the TrID and Magika fields.
+
+### Step 6: Joe Sandbox and pivoting
+
+![maldoc joe onenote search](files/images/joe_one_search.png)
+
+The `.one` hash is **not** on Joe Sandbox. That doesn't mean the file is benign, only that nobody submitted it publicly. Instead of uploading it, we **pivot** to an IOC from the post: the address `139.99.117.17`, from which the HTA downloads its payload with `curl.exe`.
+
+![maldoc joe pivot search](files/images/joe_one_pivot_search.png)
+
+![maldoc joe pivot report](files/images/joe_one_pivot_report.png)
+
+The IP search finds one analysis. Compare its "URL" with the curl command in the post, and think about whether its verdict is about the C2 or about how the submission was made.
+
+> 💡 **Tip:** static analysis of the same files (in a VM only) uses `rtfobj sample.rtf.bin`, `rtfdump.py -f O sample.rtf.bin` and `rtfdump.py -s 540 -H sample.rtf.bin` for the RTF, and `onedump.py sample.one.bin` for the OneNote file. The HTA is deobfuscated by removing the `5&` sequences (`body.replace(/5&/g, "")`).
+
+> 📚 **VirusTotal or Joe Sandbox?** VirusTotal answers "is it known? when did it appear? under which names? what is it related to?". Joe Sandbox answers "what does it **do** when opened?" with a process tree, behavior graph, dropped files and PCAP. Both free services are **public**: never upload your organization's confidential files.
+
 # Conclusion
 
 In conclusion, we have explored the basics of malware analysis and studied how to conduct static analysis and dynamic analysis using some basic techniques. However, it is important to note that there are a ton of other tools available that could have been used, such as:
@@ -286,3 +385,24 @@ The 4 files that you have to analyze are available at [https://github.com/vonder
 > ![peanalyzer7](files/images/peanalyzer7.png)
 >
 > Its entropy is flat at ~4.3 across the whole file. The data is written in hexadecimal, with 16 possible characters (`0-9a-f`), so its entropy cannot exceed 4 bits per character, even if compressed or encrypted data hides underneath. Hex encoding "hides" high entropy. Read the code to see what happens to that data **before** the `exec` call, and **do not run it** to find out.
+## Extension Exercises: Malicious Documents
+
+Answer using **only hash or IP lookups** on VirusTotal and Joe Sandbox (**Results** → search), and PE Analyzer on `main`. For each answer, note which tab or section of the report you found it in.
+
+- RTF: `9681ef910820d553e4cd54286f8893850a3a57a29df7114c6a6b0d89362ff326`
+- OneNote: `a870d31caea7f6925f41b581b98c35b162738034d5d86c0c27c5a8d78404e860`
+
+1. What is the RTF's MD5, under which file name did it circulate, and what is its real format? When was it first seen "in the wild"?
+2. How many engines detect the RTF and which CVEs do its tags list? Which builder name appears in a vendor detection and in a YARA rule?
+3. On which OS and Office version did the RTF run in Joe Sandbox? What score and verdict did it get?
+4. In the Joe Sandbox process tree: which process is the parent of `rundll32.exe`, with which PID, and what is the full `rundll32` command line?
+5. Which two YARA rules matched the original RTF, and who wrote them?
+6. Which file was written to `%TEMP%`? What are its size and entropy, and why is its extension misleading?
+7. Which IP address and port did `rundll32` connect to? Which ASN does it belong to, and which country do VirusTotal and Joe Sandbox give?
+8. VirusTotal → Relations for the RTF lists other IPs and domains too. Which are they, and why don't we report them as IOCs?
+9. Which MITRE ATT&CK techniques does VirusTotal (Behavior) list under the Execution tactic for the RTF?
+10. Which malware family does VirusTotal attribute to the OneNote file? How many files does it contain, and which has the most detections?
+11. What do the TrID and Magika fields say about the OneNote file, and why do they differ?
+12. Search Joe Sandbox for the OneNote SHA-256. What do you find? Which IOC from the post leads you to a related analysis, and what is its ID?
+13. What verdict does that related analysis have, and why? How does its payload differ from the one in the post?
+14. In PE Analyzer for `main`: why is the risk score 0? At which offset is "onfu -p H", and which two bytes precede the constant?
