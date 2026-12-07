@@ -744,6 +744,13 @@ python lab07_decode.py task4 tasks\task4.py
 6. **Static analysis sees what never runs.** task1 and task3 hide data in code that does not use it, and task4 was fully analysed without executing a single line.
 7. **Dynamic analysis confirms, it does not replace.** System Informer confirmed the mutex and the false publisher within seconds, after static analysis had already shown what to look for.
 
+# Scenario: Case "FIVE/NINE", malware analysis (Mr. Robot)
+
+The Mr. Robot case from [Lab 06](../Lab%2006/MrRobot/README.md) continues here as a standalone malware-analysis scenario. You analyse the case's two executables, `fuxsocy_cfg.exe` from the "ROBOT" USB stick and `svchost32.exe` from server CS30, with Detect It Easy, pefile, UPX, 010 Editor, Cutter, Ghidra and System Informer, and answer eight exercises that link the code to the Lab 06 evidence.
+
+- Walkthrough and exercises: [MrRobot/README.md](MrRobot/README.md)
+- PDF: [Lab07_MrRobot_Malware_Analysis_EN.pdf](MrRobot/Lab07_MrRobot_Malware_Analysis_EN.pdf)
+
 # Conclusion
 
 In conclusion, we have explored the basics of malware analysis and studied how to conduct static analysis and dynamic analysis using some basic techniques. However, it is important to note that there are a ton of other tools available that could have been used, such as:

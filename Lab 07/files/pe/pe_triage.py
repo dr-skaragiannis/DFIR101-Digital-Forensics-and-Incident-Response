@@ -1,7 +1,7 @@
 """DFIR101 Lab 07: static triage of a PE file with pefile.
 
 Usage:
-    python pe_triage.py <file> [hdr] [sec] [imp] [exp] [ver] [sig] [warn]
+    python pe_triage.py <file> [hdr] [sec] [imp] [exp] [ver] [sig] [dbg] [warn]
 
 With no section names every section is printed. The script only reads the file;
 it never executes it.
@@ -9,10 +9,11 @@ it never executes it.
 import datetime
 import hashlib
 import sys
+import textwrap
 
 import pefile
 
-SECTIONS = {"hdr", "sec", "imp", "exp", "ver", "sig", "warn"}
+SECTIONS = {"hdr", "sec", "imp", "exp", "ver", "sig", "dbg", "warn"}
 
 
 def name(section):
@@ -64,8 +65,8 @@ def main():
         print("\n[imports]")
         for d in pe.DIRECTORY_ENTRY_IMPORT:
             funcs = [i.name.decode() if i.name else f"ord#{i.ordinal}" for i in d.imports]
-            more = " ..." if len(funcs) > 10 else ""
-            print(f"{d.dll.decode()} ({len(funcs)}): {', '.join(funcs[:10])}{more}")
+            print(textwrap.fill(", ".join(funcs), 104, initial_indent=f"{d.dll.decode()} ({len(funcs)}): ",
+                                subsequent_indent="    "))
         print("imphash:", pe.get_imphash())
 
     if "exp" in want and hasattr(pe, "DIRECTORY_ENTRY_EXPORT"):
@@ -97,6 +98,16 @@ def main():
         d = pe.OPTIONAL_HEADER.DATA_DIRECTORY[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_SECURITY"]]
         print(f"\n[authenticode] security directory: offset {hex(d.VirtualAddress)}, size {hex(d.Size)}"
               f" -> {'signed (embedded signature)' if d.Size else 'no embedded signature'}")
+
+    if "dbg" in want:
+        print("\n[debug directory]")
+        for d in getattr(pe, "DIRECTORY_ENTRY_DEBUG", []):
+            kind = pefile.DEBUG_TYPE.get(d.struct.Type, d.struct.Type)
+            ts = datetime.datetime.fromtimestamp(d.struct.TimeDateStamp, datetime.timezone.utc)
+            line = f"{kind:30} {ts:%Y-%m-%d %H:%M:%S} UTC"
+            if d.entry is not None and hasattr(d.entry, "PdbFileName"):
+                line += f"  PDB: {d.entry.PdbFileName.rstrip(bytes(1)).decode(errors='replace')}"
+            print(line)
 
 
 if __name__ == "__main__":
