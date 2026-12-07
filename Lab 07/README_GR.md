@@ -25,7 +25,7 @@ Malware, συντομογραφία του *malicious software* (κακόβου�
 Η στατική ανάλυση περιλαμβάνει την εξέταση του δυαδικού κώδικα (binary code), την αποσυναρμολόγηση (disassembly) του κώδικα και το reverse engineering. Ο στόχος της στατικής ανάλυσης είναι να αποκτηθεί μια υψηλού επιπέδου αφαίρεση και να καθοριστεί αν ο κώδικας είναι πιθανόν κακόβουλος. Είναι χρήσιμη για την ταυτοποίηση γνωστών οικογενειών malware, καθώς και για την ανάπτυξη υπογραφών αντιίων (antivirus signatures) και άλλων μεθόδων ανίχνευσης.
 
 > 🔤 **Εξήγηση όρων:**
-> - **Δυαδικός κώδικας (binary):** το αρχείο που προκύπτει όταν μεταγλωττίσει (compile) κάποιος πηγαίο κώδικα· περιέχει μηχανικό κώδικα κατανοητό από την επεξεργαστή, όχι από τον άνθρωπο.
+> - **Δυαδικός κώδικας (binary):** το αρχείο που προκύπτει όταν μεταγλωττίσει (compile) κάποιος πηγαίο κώδικα, περιέχει μηχανικό κώδικα κατανοητό από την επεξεργαστή, όχι από τον άνθρωπο.
 > - **Disassembly:** η μετατροπή αυτού του μηχανικού κώδικα πίσω σε οδηγίες αναγνώσιμης μορφής (π.χ. `mov`, `call`, `jmp` για την αρχιτεκτονική x86-64).
 > - **Reverse engineering:** η διαδικασία ανάστροφης μηχανικής — από το έτοιμο προϊόν (το δυαδικό αρχείο) κατανοούμε πώς λειτουργούσε το αρχικό πρόγραμμα, ακόμη κι αν δεν διαθέτουμε τον πηγαίο κώδικα.
 
@@ -216,7 +216,7 @@ chmod +x Cutter-v2.2.0-Linux-x86_64.AppImage
 
 ![cyberchef](files/images/cyberchef.png)
 
-> 📚 **Λίγα λόγια για τον κωδικό Caesar:** Κάθε γράμμα μετακινείται κατά μια σταθερή αριθμητική απόσταση στο αλφάβητο· η έκδοση με κλειδί 13 είναι γνωστή ως **ROT13**. Είναι εξαιρετικά εύκολο να σπάσει· στην πραγματική ανάλυση συναντάται ως απλή απόπειρα απόκρυψης συμβολοσειρών από εξαγωγές με `strings`.
+> 📚 **Λίγα λόγια για τον κωδικό Caesar:** Κάθε γράμμα μετακινείται κατά μια σταθερή αριθμητική απόσταση στο αλφάβητο, η έκδοση με κλειδί 13 είναι γνωστή ως **ROT13**. Είναι εξαιρετικά εύκολο να σπάσει, στην πραγματική ανάλυση συναντάται ως απλή απόπειρα απόκρυψης συμβολοσειρών από εξαγωγές με `strings`.
 
 Η συνταγή (recipe) μπορεί να βρεθεί [εδώ](https://gchq.github.io/CyberChef/#recipe=Swap_endianness('Hex',8,false)From_Hex('Auto')ROT13(true,true,false,13)&input=MHgyMDcwMmQyMDc1NjY2ZTZmCjB4NzYyZDIwNzU2NjZlNmYyNwoweDY5NzI3MTJmMjAyNjNlMjAKMHgzMjM5MzEyZjYzNzA2NzJmCjB4MzEyZTMwMmUzODM2MzEyZQoweDIwMzQzNDM0MzQyZjMxMzEKMHgzMTI2M2UzMAoweDI3).
 
@@ -289,7 +289,7 @@ bash: line 1: /dev/tcp/192.168.0.111/4444: Connection refused
 
 ![virustotal2](files/images/virustotal2.png)
 
-> 📚 **Τι μας δείχνει αυτή η σύγκριση;** Ένα γνωστό, επιθετικό malware όπως το WannaCry εντοπίζεται από δεκάδες μηχανές αμέσως, ενώ ένα ήσυχο δείγμα — όπως το δικό μας — μπορεί να μην εντοπιστεί καθόλου. Το VirusTotal είναι εργαλείο *υποστήριξης* της έρευνας, όχι απόφασης· το τελικό συμπέρασμα προκύπτει πάντα από τη δική σας ανάλυση.
+> 📚 **Τι μας δείχνει αυτή η σύγκριση;** Ένα γνωστό, επιθετικό malware όπως το WannaCry εντοπίζεται από δεκάδες μηχανές αμέσως, ενώ ένα ήσυχο δείγμα — όπως το δικό μας — μπορεί να μην εντοπιστεί καθόλου. Το VirusTotal είναι εργαλείο *υποστήριξης* της έρευνας, όχι απόφασης, το τελικό συμπέρασμα προκύπτει πάντα από τη δική σας ανάλυση.
 
 # Επέκταση: Κακόβουλα έγγραφα (Mal-Docs) με VirusTotal και Joe Sandbox
 
@@ -394,6 +394,395 @@ bash: line 1: /dev/tcp/192.168.0.111/4444: Connection refused
 
 > 📚 **VirusTotal ή Joe Sandbox;** Το VirusTotal απαντά «είναι γνωστό; πότε εμφανίστηκε; με ποια ονόματα; με τι σχετίζεται;». Το Joe Sandbox απαντά «τι **κάνει** όταν ανοίξει;» με process tree, behavior graph, dropped files και PCAP. Και οι δύο δωρεάν υπηρεσίες είναι **δημόσιες**: ποτέ δεν ανεβάζουμε εμπιστευτικά αρχεία του οργανισμού.
 
+# Επέκταση: Στατική ανάλυση αρχείων PE με pefile, Detect It Easy και 010 Editor
+
+Το δείγμα `main` του εργαστηρίου είναι αρχείο ELF για Linux. Τα περισσότερα περιστατικά σε εταιρικά δίκτυα όμως αφορούν εκτελέσιμα των Windows, δηλαδή αρχεία **PE** (Portable Executable). Η επέκταση αυτή εφαρμόζει τη μεθοδολογία στατικής ανάλυσης (SAST, Static Analysis) σε τρία αρχεία PE, τα ίδια τρία που χρησιμοποιεί ως παραδείγματα η τεκμηρίωση της βιβλιοθήκης [pefile](https://github.com/erocarrera/pefile):
+
+| Αρχείο | Ρόλος στην ανάλυση |
+|---|---|
+| `Invoice_Nov2026.exe` | Packed εκτελέσιμο. Εκπαιδευτικό δείγμα του εργαστηρίου, συμπιεσμένο με UPX, με φυτεμένους δείκτες (IOCs). |
+| `kernel32.dll` | Νόμιμο, υπογεγραμμένο αρχείο συστήματος. Χρησιμεύει ως σημείο αναφοράς για το πώς μοιάζει ένα «καθαρό» PE. |
+| `TinyPE.exe` | Το μικρότερο δυνατό PE (97 bytes), με επικαλυπτόμενα headers. Δείχνει πώς συμπεριφέρονται τα εργαλεία σε αρχεία που παραβιάζουν τις συμβάσεις της μορφής. |
+
+Στη συνέχεια, τα τέσσερα δείγματα των ασκήσεων (`tasks/`) αναλύονται με **Cutter** και **Ghidra**, εξηγείται ο κώδικας κάθε δείγματος και ανακτώνται τα flags. Η επιβεβαίωση των στατικών ευρημάτων γίνεται δυναμικά με το **System Informer**, τον διάδοχο του Process Hacker.
+
+> ⚠️ **Προσοχή:** Το `Invoice_Nov2026.exe` είναι ακίνδυνο. Τυπώνει ένα μήνυμα, δημιουργεί ένα mutex, περιμένει 120 δευτερόλεπτα και τερματίζει. Δεν επικοινωνεί με το δίκτυο και δεν γράφει στο μητρώο. Τα URL και τα κλειδιά που περιέχει είναι φυτεμένα για την άσκηση και χρησιμοποιούν το δεσμευμένο domain `.example`. Παρ' όλα αυτά, εφαρμόζουμε την ίδια πειθαρχία που θα εφαρμόζαμε σε πραγματικό malware: η δυναμική εκτέλεση γίνεται μόνο σε απομονωμένο VM με snapshot.
+
+## Προετοιμασία του σταθμού εργασίας
+
+Η ανάλυση γίνεται σε Windows 10/11 (κατά προτίμηση VM). Δημιουργήστε τον φάκελο `C:\Lab07` και κατεβάστε σε αυτόν τα αρχεία του εργαστηρίου από τον φάκελο [files/pe](files/pe) του αποθετηρίου, καθώς και τον φάκελο `tasks`. Το `kernel32.dll` το αντιγράφετε από το δικό σας σύστημα (`C:\Windows\System32\kernel32.dll`), επομένως το hash και η έκδοσή του θα διαφέρουν από αυτά των στιγμιοτύπων.
+
+| Εργαλείο | Έκδοση | Πηγή | Χρήση |
+|---|---|---|---|
+| Python 3 + pefile | 2024.8.26 | `python -m pip install pefile` | Ανάλυση headers, τμημάτων, imports, exports, version info |
+| Detect It Easy (DIE) | 4.0.0 | [github.com/horsicq/Detect-It-Easy](https://github.com/horsicq/Detect-It-Easy) (`die_win64_4.0.0.zip`) | Αναγνώριση packer, compiler, εντροπία, strings |
+| 010 Editor | 17.0.2 (δοκιμαστική) | [sweetscape.com/010editor](https://www.sweetscape.com/010editor/) (`010EditorWin64Portable.zip`) | Hex editor με binary templates (`EXE.bt`) |
+| UPX | 5.3.1 | [github.com/upx/upx](https://github.com/upx/upx/releases) | Αποσυμπίεση (unpacking) του δείγματος |
+| Cutter | 2.5.0 | [github.com/rizinorg/cutter](https://github.com/rizinorg/cutter/releases) | Disassembly, graph, decompiler |
+| Ghidra | 12.2 (απαιτεί JDK 25) | [github.com/NationalSecurityAgency/ghidra](https://github.com/NationalSecurityAgency/ghidra/releases) | Decompiler |
+| System Informer | 4.0 | [github.com/winsiderss/systeminformer](https://github.com/winsiderss/systeminformer) | Δυναμική επιβεβαίωση (διεργασίες, handles, μνήμη) |
+| IDA Free | 9.x | [hex-rays.com/ida-free](https://hex-rays.com/ida-free) (απαιτεί δωρεάν λογαριασμό) | Εναλλακτικός disassembler/decompiler |
+
+Αποσυμπιέστε το DIE στο `C:\Lab07\tools\die` και το UPX στο `C:\Lab07\tools\upx`, και προσθέστε τους δύο φακέλους στο `PATH` της τρέχουσας συνεδρίας PowerShell:
+
+```powershell
+cd C:\Lab07
+$env:PATH = "C:\Lab07\tools\upx;C:\Lab07\tools\die;" + $env:PATH
+python -m pip install pefile
+python -c "import pefile; print(pefile.__version__)"
+upx --version
+```
+
+![pe setup](files/images/pe_setup.png)
+
+Το script [pe_triage.py](files/pe/pe_triage.py) συγκεντρώνει τους βασικούς ελέγχους του pefile. Δέχεται το αρχείο και, προαιρετικά, τις ενότητες που θέλουμε να δούμε: `hdr` (headers), `sec` (τμήματα), `imp` (imports), `exp` (exports), `ver` (version info), `sig` (υπογραφή Authenticode), `warn` (προειδοποιήσεις του parser). Το script **μόνο διαβάζει** το αρχείο, δεν το εκτελεί ποτέ.
+
+> 🔤 **Εξήγηση όρων:**
+> - **Section (τμήμα):** περιοχή του PE με κοινά χαρακτηριστικά, π.χ. `.text` (κώδικας), `.rdata` (σταθερά δεδομένα), `.rsrc` (resources).
+> - **Import Address Table (IAT):** ο πίνακας με τις συναρτήσεις άλλων DLL που χρησιμοποιεί το πρόγραμμα. Αποκαλύπτει τις δυνατότητές του.
+> - **imphash:** hash της λίστας imports. Δείγματα της ίδιας οικογένειας έχουν συχνά το ίδιο imphash.
+> - **Packer:** εργαλείο που συμπιέζει ή κρυπτογραφεί το εκτελέσιμο. Ο αρχικός κώδικας επανέρχεται στη μνήμη μόνο κατά την εκτέλεση.
+
+## Σενάριο
+
+Υπάλληλος του λογιστηρίου μιας εταιρείας στην Αθήνα έλαβε email με συνημμένο «τιμολόγιο Νοεμβρίου». Το EDR του σταθμού εργασίας απομόνωσε το αρχείο `Invoice_Nov2026.exe` πριν ο χρήστης το ανοίξει. Η ομάδα αντιμετώπισης περιστατικών σας ζητά να αναλύσετε στατικά το δείγμα, να εξαγάγετε δείκτες παραβίασης για αναζήτηση στους υπόλοιπους σταθμούς και να αξιολογήσετε τις δυνατότητές του.
+
+## Μέρος 1: Το packed δείγμα
+
+### Βήμα 1: Πρώτη αναγνώριση με το Detect It Easy
+
+Ανοίξτε το `die.exe` και σύρετε το `Invoice_Nov2026.exe` στο παράθυρο (ή δώστε `die.exe C:\Lab07\Invoice_Nov2026.exe`). Ενεργοποιήστε το **Advanced** δεξιά, ώστε να εμφανιστούν τα κουμπιά ανάλυσης.
+
+![pe die packed](files/images/pe_die_packed.png)
+
+Το DIE αναφέρει **`Packer: UPX (5.31) [NRV, brute]`**: το αρχείο συμπιέστηκε με UPX 5.31, με τον αλγόριθμο NRV και τη μέγιστη συμπίεση (`--brute`). Οι γραμμές `(Heur)` είναι ευρετικές ενδείξεις και δεν βασίζονται σε υπογραφή:
+
+- `Section #0 ("UPX0") has RWX + EP in non-code section + Empty IAT data directory`: ένα τμήμα με δικαιώματα ανάγνωσης, εγγραφής και εκτέλεσης ταυτόχρονα, σημείο εισόδου έξω από το τμήμα κώδικα και άδειο IAT data directory. Ο συνδυασμός αυτός είναι τυπικός για packers.
+- `Linker: Microsoft Linker (2.46)` και `Compiler: Microsoft Visual C/C++`: είναι **λανθασμένα**. Το δείγμα μεταγλωττίστηκε με MinGW GCC. Επειδή ο packer έχει αντικαταστήσει τα headers, το DIE μαντεύει από τα πεδία που απέμειναν. Οι ευρετικές ενδείξεις χρειάζονται πάντα επιβεβαίωση.
+
+Το πεδίο **Time date stamp** δείχνει `2026-11-23 05:14:07`. Το DIE εμφανίζει τον χρόνο σε **τοπική ώρα** του σταθμού ανάλυσης (εδώ UTC+2). Στην αναφορά καταγράφουμε πάντα UTC: `2026-11-23 03:14:07 UTC`, όπως θα δείξει το pefile.
+
+### Βήμα 2: Εντροπία
+
+Πατήστε **Entropy**. Η συνολική εντροπία είναι **7.64** και το DIE χαρακτηρίζει το αρχείο **packed (95%)**. Το τμήμα `UPX1` έχει εντροπία **7.86** σε όλο του το μήκος, ενώ το `.rsrc` μένει στο 4.43.
+
+![pe die entropy](files/images/pe_die_entropy.png)
+
+Το ίδιο αποτέλεσμα δίνει η έκδοση γραμμής εντολών `diec`, χρήσιμη για αυτοματοποίηση και για αναφορές:
+
+```powershell
+diec Invoice_Nov2026.exe
+diec -e Invoice_Nov2026.exe
+```
+
+![pe diec packed](files/images/pe_diec_packed.png)
+
+> 📚 **Γιατί το `.rsrc` δεν συμπιέζεται:** Ο UPX αφήνει από προεπιλογή ασυμπίεστο το version info και το εικονίδιο, ώστε ο Explorer να τα εμφανίζει χωρίς να εκτελεστεί το πρόγραμμα. Γι' αυτό το επόμενο βήμα βρίσκει ακόμη αναγνώσιμα μεταδεδομένα μέσα σε ένα packed αρχείο.
+
+### Βήμα 3: Headers, τμήματα και imports με το pefile
+
+```powershell
+python pe_triage.py Invoice_Nov2026.exe warn hdr sec imp ver
+```
+
+![pe pefile packed](files/images/pe_pefile_packed.png)
+
+Η έξοδος συγκεντρώνει τα δομικά στοιχεία που αποδεικνύουν το packing ανεξάρτητα από υπογραφές:
+
+1. **Ονόματα τμημάτων `UPX0`, `UPX1`:** ο UPX δεν τα κρύβει, αλλά ένας επιτιθέμενος μπορεί να τα μετονομάσει. Γι' αυτό δεν αρκούν μόνα τους.
+2. **`UPX0`: RawSize 0x0, VirtSize 0xF000:** στον δίσκο δεν καταλαμβάνει τίποτα, στη μνήμη όμως δεσμεύει 60 KB. Εκεί θα αποσυμπιεστεί ο αρχικός κώδικας κατά την εκτέλεση.
+3. **Δικαιώματα `RWX`** και στα δύο τμήματα: ο κώδικας αποσυμπίεσης χρειάζεται να γράψει και μετά να εκτελέσει την ίδια περιοχή. Το pefile το επισημαίνει με προειδοποίηση.
+4. **AddressOfEntryPoint 0x14DE0 στο `UPX1`:** η εκτέλεση ξεκινά από τον stub του packer, όχι από τον κώδικα της εφαρμογής.
+5. **Μόνο 4 imports από το `KERNEL32.DLL`** (`LoadLibraryA`, `GetProcAddress`, `VirtualProtect`, `ExitProcess`): αρκούν στον stub για να ξαναχτίσει όλο τον πίνακα imports στη μνήμη. Το imphash `9aebf3da4677af9275c461261e5abde3` είναι κοινό σε πολλά αρχεία UPX και δεν χαρακτηρίζει το συγκεκριμένο δείγμα.
+6. **CheckSum 0x0:** ο UPX μηδενίζει το checksum του header. Τα αρχεία της Microsoft έχουν πάντα έγκυρο checksum, όπως θα δούμε στο kernel32.dll.
+
+![pe die sections](files/images/pe_die_sections.png)
+
+![pe die imports packed](files/images/pe_die_imports_packed.png)
+
+### Βήμα 4: Version info και μεταμφίεση (masquerading)
+
+Στο DIE, **PE → Resources → Version** (ή στην έξοδο `ver` του pe_triage):
+
+![pe die version](files/images/pe_die_version.png)
+
+| Πεδίο | Τιμή | Παρατήρηση |
+|---|---|---|
+| CompanyName | Adobe Systems Incorporated | Ισχυρισμός που ελέγχεται με την ψηφιακή υπογραφή |
+| FileDescription | Invoice Viewer | Ταιριάζει με το δόλωμα του email |
+| OriginalFilename | `syncsvc.exe` | **Δεν ταιριάζει** με το όνομα `Invoice_Nov2026.exe` |
+| InternalName / ProductName | syncsvc / InvoiceSync | Το «πραγματικό» όνομα του εργαλείου |
+
+Το `OriginalFilename` γράφεται κατά τη μεταγλώττιση. Όταν διαφέρει από το όνομα του αρχείου στον δίσκο, το αρχείο έχει μετονομαστεί, συνήθως για να ξεγελάσει τον χρήστη. Ο ισχυρισμός «Adobe» θα ελεγχθεί στο Βήμα 9.
+
+### Βήμα 5: Το packed αρχείο στο 010 Editor
+
+Το 010 Editor είναι hex editor με **binary templates**: σενάρια που περιγράφουν μια μορφή αρχείου και χρωματίζουν τα bytes ανά δομή. Ανοίξτε το αρχείο με **File → Open File**. Αν δεν εκτελεστεί αυτόματα το template, εγκαταστήστε το `EXE.bt` από **Templates → Template Repository** και εκτελέστε το με **Templates → Run Template** (F5). Από τη γραμμή εντολών:
+
+```powershell
+C:\Lab07\tools\010Editor\AppData\010Editor.exe C:\Lab07\Invoice_Nov2026.exe -template:"EXE.bt"
+```
+
+![pe 010 packed](files/images/pe_010_packed.png)
+
+Το παράθυρο **Template Results** δείχνει την ιεραρχία του αρχείου: `DosHeader`, `DosStub`, `NtHeader`, τρία `SectionHeaders`, το `Section[0]` με όνομα `UPX1` και μέγεθος 5200h bytes, τον πίνακα resources και τον πίνακα relocations. Με κλικ σε μια γραμμή επιλέγονται τα αντίστοιχα bytes στο hex. Στο offset 0x200 φαίνεται η επικεφαλίδα `5.31.UPX!` που γράφει ο packer πριν από τα συμπιεσμένα δεδομένα.
+
+> 💡 **Συμβουλή:** Η πρώτη εκκίνηση του 010 Editor εμφανίζει την άδεια χρήσης της δοκιμαστικής έκδοσης (30 ημέρες) και ένα παράθυρο καλωσορίσματος. Τα αποδέχεστε ή τα κλείνετε εσείς πριν από την ανάλυση.
+
+### Βήμα 6: Unpacking με UPX
+
+Αφού αναγνωρίσαμε τον packer με βεβαιότητα, μπορούμε να τον αφαιρέσουμε στατικά, χωρίς εκτέλεση. Δουλεύουμε πάντα σε **αντίγραφο**:
+
+```powershell
+copy Invoice_Nov2026.exe Invoice_unpacked.exe
+upx -d Invoice_unpacked.exe
+diec Invoice_unpacked.exe
+python pe_triage.py Invoice_unpacked.exe sec
+```
+
+![pe upx unpack](files/images/pe_upx_unpack.png)
+
+Το αρχείο μεγαλώνει από 24.064 σε 45.568 bytes και αποκτά δέκα κανονικά τμήματα (`.text`, `.data`, `.rdata`, `.idata`, `.rsrc` κ.λπ.) με εντροπία κάτω από 6.3. Η εντροπία του `.text` (6.22) είναι τυπική για κώδικα μηχανής.
+
+![pe die unpacked](files/images/pe_die_unpacked.png)
+
+> ⚠️ **Hashes μετά το unpacking:** Το `upx -d` ανασυνθέτει ένα λειτουργικά ισοδύναμο αρχείο, όχι το bit-προς-bit αρχικό. Το SHA-256 του `Invoice_unpacked.exe` (`c011062e…f670d609`) δεν θα βρεθεί σε καμία βάση δεδομένων. Στην αναφορά καταγράφουμε ως IOC το hash του **αρχικού** δείγματος και σημειώνουμε ότι το unpacked αρχείο είναι προϊόν της ανάλυσης.
+
+### Βήμα 7: Strings και δείκτες παραβίασης
+
+Στο unpacked αρχείο, **Strings** στο DIE. Γράψτε `invoice` στο φίλτρο της στήλης String:
+
+![pe die strings invoice](files/images/pe_die_strings_invoice.png)
+
+και μετά `INV-`:
+
+![pe die strings inv](files/images/pe_die_strings_inv.png)
+
+Εμφανίζονται οι δείκτες που ήταν αόρατοι στο packed αρχείο:
+
+| Δείκτης | Τιμή | Είδος |
+|---|---|---|
+| URL C2 | `http://cdn-invoice-update.example/api/v2/beacon.php` | Δικτύου |
+| User-Agent | `Mozilla/5.0 (Windows NT 10.0; Win64; x64) InvoiceSync/2.1` | Δικτύου |
+| Κλειδί μητρώου | `Software\Microsoft\Windows\CurrentVersion\Run`, τιμή `InvoiceSync` | Host (persistence) |
+| Διαδρομή αντιγράφου | `%APPDATA%\InvoiceSync\syncsvc.exe` | Host |
+| Mutex | `Global\INV-7731-SYNC` | Host |
+| Αναγνωριστικό | `INV-7731-ATHENS` | Ρύθμιση (πιθανό ID καμπάνιας ή θύματος) |
+
+### Βήμα 8: Imports μετά το unpacking
+
+```powershell
+python pe_triage.py Invoice_unpacked.exe imp
+```
+
+![pe pefile imports unpacked](files/images/pe_pefile_imports_unpacked.png)
+
+![pe die imports unpacked](files/images/pe_die_imports_unpacked.png)
+
+Το `KERNEL32.DLL` δίνει πλέον 18 συναρτήσεις, μεταξύ τους `CreateMutexA`, `GetComputerNameA` και `Sleep`. Το imphash αλλάζει σε `00b44403554971b8815fded4d9cae601`. Αξίζει να προσέξουμε τι **λείπει**: δεν υπάρχει καμία συνάρτηση μητρώου (`RegOpenKeyExA`, `RegSetValueExA`) ούτε δικτύου (`InternetOpenA`, `WinHttpOpen`). Τα strings του Βήματος 7 περιγράφουν επομένως μια **ρύθμιση**, όχι μια δυνατότητα που αποδεικνύεται από τα imports. Σε πραγματικό malware οι συναρτήσεις αυτές συχνά φορτώνονται δυναμικά με `GetProcAddress`, οπότε το συμπέρασμα «δεν υπάρχει δυνατότητα» απαιτεί ανάλυση του κώδικα (Cutter, Ghidra) και δεν βγαίνει μόνο από την IAT.
+
+### Βήμα 9: Δυναμική επιβεβαίωση με το System Informer
+
+Το System Informer είναι ο διάδοχος του Process Hacker από τους ίδιους δημιουργούς. Το Process Hacker 2.39 δεν συντηρείται πλέον, οι λειτουργίες που χρησιμοποιούμε όμως είναι ίδιες. Σε απομονωμένο VM εκτελέστε το δείγμα και ανοίξτε το `SystemInformer.exe` (αρκούν δικαιώματα απλού χρήστη για δικές σας διεργασίες). Γράψτε `Invoice` στο πεδίο αναζήτησης πάνω δεξιά:
+
+![pe si process](files/images/pe_si_process.png)
+
+Διπλό κλικ στη διεργασία ανοίγει τις ιδιότητές της. Η καρτέλα **General** δείχνει τον έλεγχο της υπογραφής:
+
+![pe si general](files/images/pe_si_general.png)
+
+Η ένδειξη **(UNVERIFIED) Adobe Systems Incorporated** σημαίνει ότι το αρχείο δηλώνει εκδότη την Adobe αλλά δεν φέρει έγκυρη ψηφιακή υπογραφή. Τα γνήσια προγράμματα της Adobe είναι πάντα υπογεγραμμένα. Γονική διεργασία είναι το `powershell.exe` από το οποίο το εκτελέσαμε.
+
+Στην καρτέλα **Handles**, φιλτράρισμα με `INV`:
+
+![pe si mutex](files/images/pe_si_mutex.png)
+
+Το handle τύπου **Mutant** με όνομα `\BaseNamedObjects\INV-7731-SYNC` είναι το mutex του Βήματος 7. Το πρόθεμα `Global\` του κώδικα αντιστοιχεί στον χώρο ονομάτων `\BaseNamedObjects` του kernel. Η στατική ανάλυση πρόβλεψε το mutex και η δυναμική το επιβεβαίωσε.
+
+![pe si memory](files/images/pe_si_memory.png)
+
+Η καρτέλα **Memory** δείχνει την εικόνα του `Invoice_Nov2026.exe` φορτωμένη στη διεύθυνση 0x7ff65f3b0000 με προστασία `WCX` (write-copy και εκτέλεση), συνέπεια των τμημάτων RWX. Από **Options → Strings** αναζητούνται strings στη μνήμη της διεργασίας. Στην εκτέλεση των στιγμιοτύπων το `INV-7731-ATHENS` βρέθηκε στη διεύθυνση 0x7ff65f3ba0c0, δηλαδή στο RVA 0xA0C0, μέσα στο `.rdata` του unpacked αρχείου. Στον δίσκο το string είναι συμπιεσμένο, στη μνήμη όμως ο stub το έχει ήδη αποσυμπιέσει. Γι' αυτό η ανάλυση μνήμης (Lab 08) παρακάμπτει τους packers. Λόγω ASLR, η διεύθυνση βάσης διαφέρει από σύστημα σε σύστημα και συνήθως αλλάζει σε κάθε επανεκκίνηση, ενώ το RVA μένει ίδιο.
+
+### Αποτελέσματα για το δείγμα
+
+| Ερώτημα | Απάντηση με τεκμήριο |
+|---|---|
+| Τι είναι; | PE32+ (x64) κονσόλας, MinGW, packed με UPX 5.31 (DIE, pefile) |
+| Πότε μεταγλωττίστηκε; | 2026-11-23 03:14:07 UTC (FILE_HEADER.TimeDateStamp) |
+| Πώς μεταμφιέζεται; | Όνομα «τιμολογίου», CompanyName Adobe χωρίς υπογραφή, OriginalFilename `syncsvc.exe` |
+| Δείκτες δικτύου | `cdn-invoice-update.example`, `/api/v2/beacon.php`, User-Agent `InvoiceSync/2.1` |
+| Δείκτες host | Mutex `INV-7731-SYNC`, κλειδί Run `InvoiceSync`, `%APPDATA%\InvoiceSync\syncsvc.exe` |
+| Αποδεδειγμένες δυνατότητες | Δημιουργία mutex, ανάγνωση ονόματος υπολογιστή, αναμονή (imports, System Informer) |
+| Μη αποδεδειγμένες | Persistence και επικοινωνία C2: υπάρχουν μόνο ως strings, χωρίς αντίστοιχα imports |
+
+Ένας κανόνας YARA για αναζήτηση του δείγματος σε άλλους σταθμούς πρέπει να συνδυάζει δομή και περιεχόμενο, επειδή τα strings είναι αόρατα στο packed αρχείο:
+
+```yara
+rule DFIR101_InvoiceSync_UPX
+{
+    meta:
+        description = "Training sample Invoice_Nov2026.exe (UPX-packed InvoiceSync)"
+    strings:
+        $upx  = "UPX!"
+        $ver1 = "syncsvc.exe" wide
+        $ver2 = "InvoiceSync" wide
+    condition:
+        uint16(0) == 0x5A4D and $upx and all of ($ver*)
+}
+```
+
+Ο κανόνας βασίζεται στο version info (UTF-16, γι' αυτό `wide`), που μένει ασυμπίεστο, και όχι στο URL που βρίσκεται κρυμμένο μέσα στα συμπιεσμένα δεδομένα.
+
+## Μέρος 2: kernel32.dll, ένα νόμιμο PE ως σημείο αναφοράς
+
+Για να αναγνωρίζουμε το ανώμαλο, πρέπει να γνωρίζουμε το φυσιολογικό. Το `kernel32.dll` είναι από τα σημαντικότερα DLL των Windows: εκθέτει τις συναρτήσεις που χρησιμοποιούν σχεδόν όλα τα προγράμματα, και τις οποίες βλέπουμε στα imports κάθε δείγματος.
+
+```powershell
+copy C:\Windows\System32\kernel32.dll .
+python pe_triage.py kernel32.dll hdr exp sig
+diec kernel32.dll
+```
+
+![pe pefile kernel32](files/images/pe_pefile_kernel32.png)
+
+![pe die kernel32](files/images/pe_die_kernel32.png)
+
+Σε σύγκριση με το packed δείγμα:
+
+- **Τμήματα:** επτά, με τα συνηθισμένα ονόματα, εντροπία έως 6.35, και κανένα τμήμα δεν είναι ταυτόχρονα εγγράψιμο και εκτελέσιμο.
+- **CheckSum:** η τιμή του header (`0xce524`) ταυτίζεται με την υπολογισμένη.
+- **Υπογραφή Authenticode:** το security directory έχει μέγεθος `0x41a0`. Το DIE την αναγνωρίζει ως `Sign tool: Windows Authenticode (2.0) [PKCS #7]` και τη δείχνει ως overlay `Certificate: WinAuth`.
+- **Exports:** 1671 συναρτήσεις, από τις οποίες 206 είναι **forwarded**: δεν υλοποιούνται στο kernel32, αλλά προωθούνται αλλού, κυρίως στο `NTDLL` (76) και στο `kernelbase` (50). Για παράδειγμα, η `HeapAlloc` προωθείται στην `NTDLL.RtlAllocateHeap`, ενώ οι `VirtualAlloc` και `WriteProcessMemory` έχουν δική τους διεύθυνση (RVA).
+- **TimeDateStamp στο 2091:** δεν είναι λάθος ούτε ένδειξη παραποίησης. Η Microsoft χρησιμοποιεί **reproducible builds**, και σε αυτά το πεδίο περιέχει hash του περιεχομένου αντί για ημερομηνία. Το DIE το επιβεβαιώνει με την εγγραφή debug `REPRO`. Σε τέτοια αρχεία ο χρόνος μεταγλώττισης δεν προκύπτει από το header.
+
+![pe die kernel32 exports](files/images/pe_die_kernel32_exports.png)
+
+Στο 010 Editor το `EXE.bt` αναλύει όλες τις δομές, μεταξύ τους το πράσινο **Rich header** στο offset 0x80. Είναι η «υπογραφή» της αλυσίδας εργαλείων της Microsoft και λείπει από αρχεία που μεταγλωττίστηκαν με MinGW, όπως το δείγμα μας.
+
+![pe 010 kernel32](files/images/pe_010_kernel32.png)
+
+> 📚 **Γιατί μας ενδιαφέρουν τα forwarded exports:** Όταν ένα δείγμα εισάγει την `HeapAlloc` από το kernel32, στην πραγματικότητα θα εκτελεστεί κώδικας του ntdll. Ένα hook ή breakpoint μόνο στο kernel32 δεν θα την «πιάσει». Αντίστροφα, malware που καλεί απευθείας συναρτήσεις του ntdll (π.χ. `NtAllocateVirtualMemory`) παρακάμπτει την παρακολούθηση που γίνεται στο επίπεδο του kernel32.
+
+## Μέρος 3: TinyPE, όταν τα headers επικαλύπτονται
+
+Το `TinyPE.exe` (97 bytes) προέρχεται από τη συλλογή [corkami/pocs](https://github.com/corkami/pocs/tree/master/PE) και βασίζεται στην εργασία «Tiny PE» του Alexander Sotirov, στην οποία παραπέμπει και το README του pefile. Πρόκειται για ελάχιστο PE που επιστρέφει τον κωδικό εξόδου 42. Εκτελείται μόνο σε Windows XP, αλλά η στατική του ανάλυση είναι εξαιρετική άσκηση για το πώς διαβάζουν τα εργαλεία τη μορφή PE.
+
+```powershell
+python pe_triage.py TinyPE.exe warn hdr
+diec TinyPE.exe
+```
+
+![pe pefile tinype](files/images/pe_pefile_tinype.png)
+
+Τα ευρήματα:
+
+1. **`e_lfanew = 0x4`:** το NT header αρχίζει στο offset 4, μέσα στο DOS header. Τα δύο headers επικαλύπτονται. Σε ένα κανονικό PE το `e_lfanew` δείχνει μετά το DOS stub (0x80 στο δείγμα μας, 0xE8 στο kernel32).
+2. **`NumberOfSections = 0`:** δεν υπάρχει κανένα τμήμα. Ο loader των XP φορτώνει ολόκληρο το αρχείο ως ένα ενιαίο κομμάτι.
+3. **`AddressOfEntryPoint = 0xC`, μέσα στα headers:** η εκτέλεση ξεκινά στο byte 12 του αρχείου.
+4. **`TimeDateStamp = 0xC3582A6A`:** στα offsets 0xC έως 0xF βρίσκονται τα bytes `6A 2A 58 C3`, δηλαδή ο κώδικας `push 0x2A`, `pop eax`, `ret`. Το «timestamp» του 2073 είναι στην πραγματικότητα το πρόγραμμα, που επιστρέφει 0x2A = 42.
+5. **Οι προειδοποιήσεις του pefile:** κατεστραμμένο optional header (το αρχείο τελειώνει πριν από το τέλος του) και `SizeOfHeaders is smaller than AddressOfEntryPoint: this file cannot run under Windows 8`.
+
+![pe die tinype](files/images/pe_die_tinype.png)
+
+![pe die tinype header](files/images/pe_die_tinype_header.png)
+
+Το DIE δεν βρίσκει compiler (`Unknown`) και αναφέρει τις ευρετικές ενδείξεις `Missing DOS + No IAT + Zero linker version` και `Strange overlay`. Στο FILE_HEADER φαίνεται ότι `SizeOfOptionalHeader = 0` και ότι στο hex τα bytes `6a 2a 58 c3` βρίσκονται μέσα στη δομή.
+
+Το template `EXE.bt` του 010 Editor εμφανίζει το `DosHeader` (0h–40h) και το `NtHeader` να ξεκινά στο 4h, μέσα στο `DosHeader`, και σταματά με σφάλμα ανάγνωσης (`ERROR Line 1235: Error on read file`), επειδή το αρχείο τελειώνει πριν από τις δομές που περιμένει:
+
+![pe 010 tinype](files/images/pe_010_tinype.png)
+
+> 📚 **Τι μαθαίνουμε:** Κάθε εργαλείο υλοποιεί τη δική του ερμηνεία της μορφής PE, και ο loader των Windows είναι πιο ανεκτικός από όλα. Malware εκμεταλλεύεται αυτή τη διαφορά: ένα αρχείο που «σπάει» τον parser ενός antivirus μπορεί να εκτελείται κανονικά. Όταν τα εργαλεία διαφωνούν (το pefile προειδοποιεί, το DIE μαντεύει, το template αποτυγχάνει), η διαφωνία είναι από μόνη της εύρημα που καταγράφεται.
+
+## Μέρος 4: Ανάλυση των ασκήσεων με Cutter, Ghidra και IDA
+
+Τα τρία ELF του φακέλου `tasks` είναι not stripped, οπότε τα ονόματα συναρτήσεων (`main`, `hmmm`, `do_shenanigans`) διατηρούνται. Το τέταρτο δείγμα είναι script Python.
+
+**Cutter:** `cutter.exe -A 1 C:\Lab07\tasks\task2` ανοίγει το αρχείο με αυτόματη ανάλυση (`aaa`). Από τη λίστα **Functions** επιλέγετε συνάρτηση και χρησιμοποιείτε τις καρτέλες **Disassembly**, **Graph** και **Decompiler** στο κάτω μέρος.
+
+**Ghidra:** **File → New Project**, **File → Import File**, διπλό κλικ στο αρχείο για το CodeBrowser και **Yes** στην αυτόματη ανάλυση. Στο **Symbol Tree → Functions** επιλέγετε τη συνάρτηση και ο decompiler εμφανίζεται δεξιά. Για μαζική ανάλυση χωρίς γραφικό περιβάλλον, το Ghidra παρέχει το `analyzeHeadless`. Το script [DecompileToFile.java](files/pe/ghidra_scripts/DecompileToFile.java) τυπώνει τον κώδικα C των συναρτήσεων που ζητάμε:
+
+```powershell
+$env:JAVA_HOME = "C:\Lab07\tools\jdk25\jdk-25.0.5.1+2"
+C:\Lab07\tools\ghidra_12.2_PUBLIC\support\analyzeHeadless.bat C:\Lab07\ghidra_proj Lab07 `
+    -import C:\Lab07\tasks\task2 -scriptPath C:\Lab07\ghidra_scripts `
+    -postScript DecompileToFile.java main hmmm -deleteProject
+```
+
+**IDA Free:** μετά από δωρεάν εγγραφή στο [my.hex-rays.com](https://my.hex-rays.com/), ανοίξτε το αρχείο, επιλέξτε τη συνάρτηση στο παράθυρο **Functions** και πατήστε **F5** για τον cloud decompiler. Οι έννοιες (functions, cross-references, pseudocode) είναι ίδιες με του Ghidra.
+
+### task1: το flag που δεν τυπώνεται ποτέ
+
+![re cutter task1 strings](files/images/re_cutter_task1_strings.png)
+
+Η καρτέλα **Strings** του Cutter δείχνει μόνο τα strings των τμημάτων δεδομένων (`Enter a number:`, `You entered: %d`) και **όχι** το flag. Το flag είναι stack string μέσα στον κώδικα (`.text`), όπως η εντολή του `main` στη στατική ανάλυση παραπάνω. Το εντοπίζει μόνο το `strings` ή η επιλογή **Show Raw Strings**.
+
+![re cutter task1 decompiler](files/images/re_cutter_task1_decompiler.png)
+
+![re ghidra task1](files/images/re_ghidra_task1.png)
+
+Ο decompiler του Ghidra δείχνει τον πίνακα `local_3c[8]`: το πρώτο στοιχείο δέχεται τον αριθμό του χρήστη και τα στοιχεία 1 έως 7 κρατούν τις σταθερές `0x67616c66`, `0x6d30737b`, … Σε little-endian οι σταθερές αυτές σχηματίζουν το κείμενο `flag{s0m3_susp1c10us_str1ng}`. Το πρόγραμμα όμως τυπώνει μόνο τον αριθμό. Το flag υπάρχει στη μνήμη αλλά δεν χρησιμοποιείται ποτέ: είναι το «εύκολο» rabbit hole που βρίσκει κανείς με την πρώτη ματιά στα strings.
+
+### task2: τρεις «μαγικοί» αριθμοί και XOR
+
+![re cutter task2 graph](files/images/re_cutter_task2_graph.png)
+
+Η προβολή **Graph** της `hmmm` δείχνει τρεις διαδοχικούς ελέγχους. Κάθε μπλοκ καταλήγει σε σύγκριση (`cmp eax, 0x17`, `cmp eax, 0x539`, `cmp eax, 0xfc`) και σε διακλάδωση προς το μήνυμα «Sorry, incorrect number.».
+
+![re cutter task2 main](files/images/re_cutter_task2_main.png)
+
+![re ghidra task2](files/images/re_ghidra_task2.png)
+
+Η `main` αποθηκεύει 22 κρυπτογραφημένα bytes στη στοίβα και καλεί την `hmmm`. Ο decompiler του Ghidra δίνει καθαρή λογική: οι σωστοί αριθμοί είναι **23** (0x17), **1337** (0x539) και **252** (0xFC), και ο τελευταίος χρησιμοποιείται ως κλειδί XOR για κάθε byte (`local_20[i] ^ (byte)local_24`). Δεν χρειάζεται καν να εκτελέσουμε το πρόγραμμα: XOR των bytes με 0xFC δίνει `flag{sup3r_s1mpl3_x0r}`.
+
+### task3: το flag που τυπώνεται μισό
+
+![re cutter task3 decompiler](files/images/re_cutter_task3_decompiler.png)
+
+![re ghidra task3](files/images/re_ghidra_task3.png)
+
+Ο jsdec του Cutter δίνει δυσανάγνωστη έξοδο με δεκάδες τοπικές μεταβλητές. Το Ghidra αναγνωρίζει τη δομή: `builtin_strncpy` γράφει το αλφάβητο `abcdefghijklmnopqrstuvwxyz0123456789{}_` και ο πίνακας `local_b8` περιέχει 29 δείκτες σε αυτό. Ο βρόχος όμως σταματά στο `local_bc < 0xf`, δηλαδή τυπώνει μόνο τους πρώτους **15** χαρακτήρες (`flag{r3v3rs2_2n`). Μια δυναμική εκτέλεση θα έδινε μισό flag. Μόνο η στατική ανάγνωση όλου του πίνακα δίνει το πλήρες `flag{r3v3rs2_2ng0n22r0ng_0z0}`.
+
+> 📚 **Τι μαθαίνουμε:** Το task3 δείχνει γιατί η δυναμική ανάλυση δεν αρκεί. Ο κώδικας περιέχει δεδομένα που δεν χρησιμοποιούνται σε καμία διαδρομή εκτέλεσης, και αυτά είναι συχνά τα πιο ενδιαφέροντα: ρυθμίσεις, εναλλακτικοί servers, λειτουργίες που ενεργοποιούνται υπό συνθήκες.
+
+### task4: το πραγματικό malware
+
+Το `task4.py` είναι το μόνο δείγμα με συμπεριφορά malware: εκτελεί κρυμμένο κώδικα σε πολλά στάδια. Η ανάλυση γίνεται αφαιρώντας ένα επίπεδο κάθε φορά, **χωρίς ποτέ να καλέσουμε `exec`, `eval` ή `os.system`**:
+
+1. **Στάδιο 1:** δύο hex strings (`m`, `a`) ενώνονται, μετατρέπονται σε bytes και αποσυμπιέζονται με `zlib`. Το αποτέλεσμα περνά σε `exec`.
+2. **Στάδιο 2:** τέσσερις μεταβλητές (`magic`, `love`, `god`, `destiny`). Η δεύτερη και η τέταρτη αποκωδικοποιούνται με ROT13 (`joy = 'rot13'`, γραμμένο σε `\x` escapes για να μη φαίνεται). Η ένωσή τους είναι Base64.
+3. **Στάδιο 3:** κώδικας που ζητά κωδικό, και αν είναι σωστός, αποκρυπτογραφεί με **AES-128-ECB** και κλειδί `sup3r_s3cr3t_k3y` ένα ciphertext 48 bytes και το περνά στο `os.system`.
+4. **Στάδιο 4:** η αποκρυπτογράφηση δίνει την εντολή `echo "flag{4_m3d10cr3_m4lw4r3_ch4ll3nge}"` και 7 bytes padding PKCS#7.
+
+Το script [lab07_decode.py](files/pe/lab07_decode.py) κάνει όλη την αποκωδικοποίηση στατικά και επαναλαμβάνει τους υπολογισμούς των task1 έως task3 με τις σταθερές του decompiler:
+
+```powershell
+python -m pip install pycryptodome
+python lab07_decode.py task1
+python lab07_decode.py task2
+python lab07_decode.py task3
+python lab07_decode.py task4 tasks\task4.py
+```
+
+![re decode flags](files/images/re_decode_flags.png)
+
+| Δείγμα | Τεχνική απόκρυψης | Πώς βρέθηκε | Flag |
+|---|---|---|---|
+| task1 | Stack string που δεν χρησιμοποιείται | strings, decompiler | `flag{s0m3_susp1c10us_str1ng}` |
+| task2 | XOR με κλειδί που δίνει ο χρήστης | Graph, decompiler | `flag{sup3r_s1mpl3_x0r}` |
+| task3 | Πίνακας δεικτών, βρόχος που τυπώνει μόνο 15 χαρακτήρες | Decompiler (Ghidra) | `flag{r3v3rs2_2ng0n22r0ng_0z0}` |
+| task4 | zlib, ROT13, Base64, AES-ECB, εκτέλεση με `os.system` | Στατική αφαίρεση επιπέδων | `flag{4_m3d10cr3_m4lw4r3_ch4ll3nge}` |
+
+## Συμπεράσματα της στατικής ανάλυσης
+
+1. **Δομή πριν από υπογραφές.** Το UPX αναγνωρίστηκε από υπογραφή, αλλά επιβεβαιώθηκε από έξι ανεξάρτητα δομικά χαρακτηριστικά (RawSize 0, RWX, entry point, εντροπία, ελάχιστα imports, μηδενικό checksum). Ένας τροποποιημένος packer θα ξέφευγε από την υπογραφή, όχι όμως από τη δομή.
+2. **Τα μεταδεδομένα ελέγχονται, δεν πιστεύονται.** Το «Adobe» του version info διαψεύστηκε από την έλλειψη υπογραφής, και το `OriginalFilename` αποκάλυψε τη μετονομασία.
+3. **Strings και imports απαντούν σε διαφορετικά ερωτήματα.** Τα strings δείχνουν τι *ρυθμίζει* το δείγμα, τα imports τι *μπορεί* να κάνει. Η διαφορά τους στο δείγμα μας (URL χωρίς συναρτήσεις δικτύου) είναι εύρημα που χρειάζεται ανάλυση κώδικα.
+4. **Το νόμιμο ως μέτρο σύγκρισης.** Το kernel32.dll έδειξε τι σημαίνει φυσιολογικό PE και ότι ένα «παράλογο» timestamp μπορεί να έχει νόμιμη εξήγηση (reproducible builds).
+5. **Τα εργαλεία διαφωνούν.** Το TinyPE έσπασε το template του 010 Editor, μπέρδεψε τις ευρετικές του DIE και προκάλεσε προειδοποιήσεις στο pefile. Χρησιμοποιούμε πάντα τουλάχιστον δύο εργαλεία.
+6. **Η στατική ανάλυση βλέπει ό,τι δεν εκτελείται.** Τα task1 και task3 κρύβουν δεδομένα σε κώδικα που δεν τα χρησιμοποιεί, και το task4 αναλύθηκε πλήρως χωρίς να εκτελεστεί ούτε μία γραμμή του.
+7. **Η δυναμική ανάλυση επιβεβαιώνει, δεν αντικαθιστά.** Το System Informer επιβεβαίωσε το mutex και τον ψευδή εκδότη μέσα σε δευτερόλεπτα, αφού η στατική ανάλυση είχε ήδη δείξει τι να αναζητήσουμε.
+
 # Συμπέρασμα
 
 Εν ολίγοις, εξερευνήσαμε τα βασικά της ανάλυσης malware και μελετήσαμε πώς να πραγματοποιήσουμε στατική ανάλυση και δυναμική ανάλυση χρησιμοποιώντας ορισμένες βασικές τεχνικές. Ωστόσο, είναι σημαντικό να σημειωθεί ότι υπάρχουν πολλά άλλα εργαλεία διαθέσιμα που θα μπορούσαν να χρησιμοποιηθούν, όπως:
@@ -407,11 +796,11 @@ bash: line 1: /dev/tcp/192.168.0.111/4444: Connection refused
 
 Αυτά τα εργαλεία έχουν διάφορα χαρακτηριστικά που μπορούν να βοηθήσουν στην ανάλυση malware και να παράσχουν βαθύτερες πληροφορίες για τη συμπεριφορά του κακόβουλου λογισμικού. Για παράδειγμα, το Ghidra είναι ένα ισχυρό εργαλείο reverse engineering που μπορεί να χρησιμοποιηθεί για να κάνει disassemble και decompile δυαδικά αρχεία. Το Radare2 είναι ένα πλαίσιο (framework) reverse engineering ανοιχτού κώδικα που υποστηρίζει πολλαπλές αρχιτεκτονικές και τύπους αρχείων. Το IDA είναι ένας δημοφιλής disassembler και debugger που προσφέρει προηγμένα χαρακτηριστικά όπως cross-references και υπογραφές συναρτήσεων. Το GDB είναι ένας διαδεδομένος debugger για συστήματα Linux που επιτρέπει τον χαμηλού επιπέδου (low-level) έλεγχο σε προγράμματα σε εκτέλεση. Τα Procmon και Process Hacker μπορούν να χρησιμοποιηθούν για την παρακολούθηση της δραστηριότητας του συστήματος σε πραγματικό χρόνο, καθιστώντας τα χρήσιμα για τον εντοπισμό malware που προσπαθεί να αποκρύψει τη δραστηριότητά του.
 
-> 💡 **Συμβουλή:** Για αρχάριους, ξεκινήστε με το Cutter λόγω του γραφικού του περιβάλλοντος· για βαθύτερη ανάλυση δοκιμάστε τη Ghidra ή το Radare2.
+> 💡 **Συμβουλή:** Για αρχάριους, ξεκινήστε με το Cutter λόγω του γραφικού του περιβάλλοντος, για βαθύτερη ανάλυση δοκιμάστε τη Ghidra ή το Radare2.
 
 Ενώ έχουμε μόνο "γρατζουνίσει" την επιφάνεια της ανάλυσης malware σε αυτό το εργαστήριο, υπάρχουν πολλά πιο προηγμένα εργαλεία και μεθοδολογίες που μπορείτε να εξερευνήσετε.
 
-> ⚠️ **Προσοχή — ηθική και νομιμότητα:** Η ανάλυση malware γίνεται πάντα σε απομονωμένο περιβάλλον και μόνο σε δείγματα που έχετε δικαίωμα να μελετήσετε· η κατοχή ή διάδοση κακόβουλου λογισμικού μπορεί να έχει νομικές συνέπειες.
+> ⚠️ **Προσοχή — ηθική και νομιμότητα:** Η ανάλυση malware γίνεται πάντα σε απομονωμένο περιβάλλον και μόνο σε δείγματα που έχετε δικαίωμα να μελετήσετε, η κατοχή ή διάδοση κακόβουλου λογισμικού μπορεί να έχει νομικές συνέπειες.
 
 # Ασκήσεις
 
@@ -450,3 +839,14 @@ bash: line 1: /dev/tcp/192.168.0.111/4444: Connection refused
 12. Αναζητήστε το SHA-256 του OneNote στο Joe Sandbox. Τι βρίσκετε; Ποιο IOC από την ανάρτηση σας οδηγεί σε σχετική ανάλυση, και ποιο είναι το ID της;
 13. Ποια ετυμηγορία έχει αυτή η σχετική ανάλυση και γιατί; Τι διαφέρει το payload της από το payload της ανάρτησης;
 14. Στο PE Analyzer για το `main`: γιατί το risk score είναι 0; Σε ποιο offset βρίσκεται το «onfu -p H» και ποια δύο bytes προηγούνται της σταθεράς;
+
+## Ασκήσεις επέκτασης: Ανάλυση αρχείων PE (σενάριο τιμολογίου)
+
+Συνεχίζετε την έρευνα του σεναρίου της επέκτασης PE. Χρησιμοποιήστε το `Invoice_Nov2026.exe` και το `kernel32.dll` του δικού σας συστήματος, με τα εργαλεία pefile (`pe_triage.py`), Detect It Easy, 010 Editor, UPX και System Informer. Για κάθε απάντηση δώστε την ακριβή τιμή και το εργαλείο ή τη δομή του αρχείου από την οποία προκύπτει.
+
+1. **Packer και απόδειξη.** Ποιος packer και ποια έκδοση χρησιμοποιήθηκαν; Αναφέρετε τρία δομικά χαρακτηριστικά από την έξοδο του pefile που αποδεικνύουν το packing ανεξάρτητα από την υπογραφή του DIE (τμήμα, RawSize/VirtSize, εντροπία, τμήμα του entry point, πλήθος imports). Γιατί ένας αναλυτής δεν πρέπει να βασίζεται μόνο στα ονόματα `UPX0`/`UPX1`;
+2. **Χρόνος μεταγλώττισης.** Ποια είναι η ημερομηνία και ώρα μεταγλώττισης του δείγματος σε UTC; Γιατί το DIE εμφανίζει διαφορετική ώρα; Ποια είναι η τιμή του ίδιου πεδίου στο `kernel32.dll` του συστήματός σας, και γιατί δεν μπορεί να χρησιμοποιηθεί ως ημερομηνία μεταγλώττισης;
+3. **Δείκτες δικτύου.** Μετά το unpacking, ποιο είναι το πλήρες URL του C2 και ποιο το User-Agent; Ποιο είναι το SHA-256 του αρχείου που παρήγαγε το `upx -d` στο δικό σας σύστημα, και γιατί στην αναφορά καταγράφεται ως IOC το hash του αρχικού δείγματος; Διατυπώστε ένα ερώτημα αναζήτησης για τα logs του proxy της εταιρείας.
+4. **Persistence και δυνατότητες.** Ποιο κλειδί μητρώου, ποια τιμή και ποια διαδρομή αντιγράφου περιγράφονται στα strings; Βρείτε στα imports του unpacked αρχείου αν υπάρχουν συναρτήσεις που θα υλοποιούσαν αυτό τον μηχανισμό. Με βάση το αποτέλεσμα, μπορείτε να ισχυριστείτε ότι το δείγμα εγκαθιστά persistence; Τι θα ελέγχατε στον κώδικα με το Ghidra πριν καταλήξετε;
+5. **Mutex.** Ποιο mutex δημιουργεί το δείγμα; Δώστε το όνομα όπως εμφανίζεται στο string του αρχείου και όπως εμφανίζεται στην καρτέλα Handles του System Informer, και εξηγήστε τη διαφορά. Πώς θα χρησιμοποιούσατε το mutex για να εντοπίσετε μολυσμένους σταθμούς στο δίκτυο της εταιρείας;
+6. **Μεταμφίεση.** Καταγράψτε τρία στοιχεία που δείχνουν ότι το αρχείο προσποιείται κάτι άλλο, με το τεκμήριο του καθενός (όνομα αρχείου, πεδία version info, κατάσταση υπογραφής στο System Informer). Ποιο στοιχείο του `kernel32.dll`, ορατό στο pefile, στο DIE και στο 010 Editor, αποδεικνύει την αυθεντικότητά του και λείπει από το δείγμα;

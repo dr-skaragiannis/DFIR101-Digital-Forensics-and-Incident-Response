@@ -355,6 +355,395 @@ The IP search finds one analysis. Compare its "URL" with the curl command in the
 
 > 📚 **VirusTotal or Joe Sandbox?** VirusTotal answers "is it known? when did it appear? under which names? what is it related to?". Joe Sandbox answers "what does it **do** when opened?" with a process tree, behavior graph, dropped files and PCAP. Both free services are **public**: never upload your organization's confidential files.
 
+# Extension: Static Analysis of PE Files with pefile, Detect It Easy and 010 Editor
+
+The lab sample `main` is a Linux ELF file. Most incidents in corporate networks, however, involve Windows executables, that is **PE** (Portable Executable) files. This extension applies static analysis (SAST) to three PE files, the same three that the [pefile](https://github.com/erocarrera/pefile) documentation uses as examples:
+
+| File | Role in the analysis |
+|---|---|
+| `Invoice_Nov2026.exe` | Packed executable. The lab's training sample, compressed with UPX and carrying planted indicators (IOCs). |
+| `kernel32.dll` | Legitimate, signed system file. It serves as a reference for what a clean PE looks like. |
+| `TinyPE.exe` | The smallest possible PE (97 bytes), with overlapping headers. It shows how tools behave on files that break the conventions of the format. |
+
+The four exercise samples (`tasks/`) are then analysed with **Cutter** and **Ghidra**, the code of each sample is explained and the flags are recovered. The static findings are confirmed dynamically with **System Informer**, the successor of Process Hacker.
+
+> ⚠️ **Warning:** `Invoice_Nov2026.exe` is harmless. It prints a message, creates a mutex, waits 120 seconds and exits. It does not touch the network and does not write to the registry. The URLs and keys it contains are planted for the exercise and use the reserved `.example` domain. We still apply the discipline we would apply to real malware: dynamic execution happens only in an isolated VM with a snapshot.
+
+## Preparing the workstation
+
+The analysis runs on Windows 10/11, preferably in a VM. Create the folder `C:\Lab07` and download into it the lab files from the [files/pe](files/pe) folder of the repository, together with the `tasks` folder. Copy `kernel32.dll` from your own system (`C:\Windows\System32\kernel32.dll`), so its hash and version will differ from the ones in the screenshots.
+
+| Tool | Version | Source | Use |
+|---|---|---|---|
+| Python 3 + pefile | 2024.8.26 | `python -m pip install pefile` | Headers, sections, imports, exports, version info |
+| Detect It Easy (DIE) | 4.0.0 | [github.com/horsicq/Detect-It-Easy](https://github.com/horsicq/Detect-It-Easy) (`die_win64_4.0.0.zip`) | Packer and compiler identification, entropy, strings |
+| 010 Editor | 17.0.2 (trial) | [sweetscape.com/010editor](https://www.sweetscape.com/010editor/) (`010EditorWin64Portable.zip`) | Hex editor with binary templates (`EXE.bt`) |
+| UPX | 5.3.1 | [github.com/upx/upx](https://github.com/upx/upx/releases) | Unpacking the sample |
+| Cutter | 2.5.0 | [github.com/rizinorg/cutter](https://github.com/rizinorg/cutter/releases) | Disassembly, graph, decompiler |
+| Ghidra | 12.2 (requires JDK 25) | [github.com/NationalSecurityAgency/ghidra](https://github.com/NationalSecurityAgency/ghidra/releases) | Decompiler |
+| System Informer | 4.0 | [github.com/winsiderss/systeminformer](https://github.com/winsiderss/systeminformer) | Dynamic confirmation (processes, handles, memory) |
+| IDA Free | 9.x | [hex-rays.com/ida-free](https://hex-rays.com/ida-free) (free account required) | Alternative disassembler/decompiler |
+
+Extract DIE to `C:\Lab07\tools\die` and UPX to `C:\Lab07\tools\upx`, and add both folders to the `PATH` of the current PowerShell session:
+
+```powershell
+cd C:\Lab07
+$env:PATH = "C:\Lab07\tools\upx;C:\Lab07\tools\die;" + $env:PATH
+python -m pip install pefile
+python -c "import pefile; print(pefile.__version__)"
+upx --version
+```
+
+![pe setup](files/images/pe_setup.png)
+
+The script [pe_triage.py](files/pe/pe_triage.py) groups the basic pefile checks. It takes the file and, optionally, the sections to print: `hdr` (headers), `sec` (sections), `imp` (imports), `exp` (exports), `ver` (version info), `sig` (Authenticode signature), `warn` (parser warnings). The script **only reads** the file and never executes it.
+
+> 🔤 **Terms:**
+> - **Section:** a region of the PE with common properties, e.g. `.text` (code), `.rdata` (constant data), `.rsrc` (resources).
+> - **Import Address Table (IAT):** the table of functions from other DLLs that the program uses. It reveals what the program can do.
+> - **imphash:** a hash of the import list. Samples of the same family often share an imphash.
+> - **Packer:** a tool that compresses or encrypts an executable. The original code is restored in memory only at run time.
+
+## Scenario
+
+An employee in the accounting department of a company in Athens received an email with a "November invoice" attached. The EDR on the workstation quarantined `Invoice_Nov2026.exe` before the user opened it. The incident response team asks you to analyse the sample statically, extract indicators of compromise to hunt for on the other workstations, and assess its capabilities.
+
+## Part 1: The packed sample
+
+### Step 1: First identification with Detect It Easy
+
+Open `die.exe` and drag `Invoice_Nov2026.exe` onto the window (or run `die.exe C:\Lab07\Invoice_Nov2026.exe`). Enable **Advanced** on the right so that the analysis buttons appear.
+
+![pe die packed](files/images/pe_die_packed.png)
+
+DIE reports **`Packer: UPX (5.31) [NRV, brute]`**: the file was compressed with UPX 5.31, using the NRV algorithm at maximum compression (`--brute`). The `(Heur)` lines are heuristic findings and are not based on a signature:
+
+- `Section #0 ("UPX0") has RWX + EP in non-code section + Empty IAT data directory`: a section that is readable, writable and executable at once, an entry point outside the code section and an empty IAT data directory. This combination is typical of packers.
+- `Linker: Microsoft Linker (2.46)` and `Compiler: Microsoft Visual C/C++` are **wrong**. The sample was compiled with MinGW GCC. Because the packer has replaced the headers, DIE guesses from the fields that remain. Heuristic findings always need confirmation.
+
+The **Time date stamp** field shows `2026-11-23 05:14:07`. DIE displays the time in the **local time** of the analysis workstation (here UTC+2). The report always records UTC: `2026-11-23 03:14:07 UTC`, as pefile will show.
+
+### Step 2: Entropy
+
+Click **Entropy**. The overall entropy is **7.64** and DIE marks the file **packed (95%)**. The `UPX1` section has an entropy of **7.86** along its whole length, while `.rsrc` stays at 4.43.
+
+![pe die entropy](files/images/pe_die_entropy.png)
+
+The command-line version `diec` gives the same result and is useful for automation and reports:
+
+```powershell
+diec Invoice_Nov2026.exe
+diec -e Invoice_Nov2026.exe
+```
+
+![pe diec packed](files/images/pe_diec_packed.png)
+
+> 📚 **Why `.rsrc` is not compressed:** By default UPX leaves the version info and the icon uncompressed, so that Explorer can display them without running the program. This is why the next step still finds readable metadata inside a packed file.
+
+### Step 3: Headers, sections and imports with pefile
+
+```powershell
+python pe_triage.py Invoice_Nov2026.exe warn hdr sec imp ver
+```
+
+![pe pefile packed](files/images/pe_pefile_packed.png)
+
+The output collects the structural features that prove packing independently of any signature:
+
+1. **Section names `UPX0`, `UPX1`:** UPX does not hide them, but an attacker can rename them, so they are not enough on their own.
+2. **`UPX0`: RawSize 0x0, VirtSize 0xF000:** it occupies nothing on disk but reserves 60 KB in memory. The original code is decompressed there at run time.
+3. **`RWX` permissions** on both sections: the unpacking code must write to a region and then execute it. pefile flags this with a warning.
+4. **AddressOfEntryPoint 0x14DE0 in `UPX1`:** execution starts in the packer stub, not in the application code.
+5. **Only 4 imports from `KERNEL32.DLL`** (`LoadLibraryA`, `GetProcAddress`, `VirtualProtect`, `ExitProcess`): they are enough for the stub to rebuild the whole import table in memory. The imphash `9aebf3da4677af9275c461261e5abde3` is shared by many UPX files and does not characterise this sample.
+6. **CheckSum 0x0:** UPX zeroes the header checksum. Microsoft files always carry a valid checksum, as kernel32.dll will show.
+
+![pe die sections](files/images/pe_die_sections.png)
+
+![pe die imports packed](files/images/pe_die_imports_packed.png)
+
+### Step 4: Version info and masquerading
+
+In DIE, **PE → Resources → Version** (or the `ver` output of pe_triage):
+
+![pe die version](files/images/pe_die_version.png)
+
+| Field | Value | Note |
+|---|---|---|
+| CompanyName | Adobe Systems Incorporated | A claim that is checked against the digital signature |
+| FileDescription | Invoice Viewer | Matches the email lure |
+| OriginalFilename | `syncsvc.exe` | **Does not match** the name `Invoice_Nov2026.exe` |
+| InternalName / ProductName | syncsvc / InvoiceSync | The tool's real name |
+
+`OriginalFilename` is written at compile time. When it differs from the file name on disk, the file has been renamed, usually to deceive the user. The "Adobe" claim is checked in Step 9.
+
+### Step 5: The packed file in 010 Editor
+
+010 Editor is a hex editor with **binary templates**: scripts that describe a file format and colour the bytes by structure. Open the file with **File → Open File**. If the template does not run automatically, install `EXE.bt` from **Templates → Template Repository** and run it with **Templates → Run Template** (F5). From the command line:
+
+```powershell
+C:\Lab07\tools\010Editor\AppData\010Editor.exe C:\Lab07\Invoice_Nov2026.exe -template:"EXE.bt"
+```
+
+![pe 010 packed](files/images/pe_010_packed.png)
+
+The **Template Results** pane shows the file hierarchy: `DosHeader`, `DosStub`, `NtHeader`, three `SectionHeaders`, `Section[0]` named `UPX1` with a size of 5200h bytes, the resource table and the relocation table. Clicking a row selects the matching bytes in the hex view. Offset 0x200 shows the `5.31.UPX!` marker that the packer writes before the compressed data.
+
+> 💡 **Tip:** The first start of 010 Editor shows the trial licence (30 days) and a welcome window. Accept or close them yourself before the analysis.
+
+### Step 6: Unpacking with UPX
+
+Now that the packer is identified with certainty, we can remove it statically, without executing anything. Always work on a **copy**:
+
+```powershell
+copy Invoice_Nov2026.exe Invoice_unpacked.exe
+upx -d Invoice_unpacked.exe
+diec Invoice_unpacked.exe
+python pe_triage.py Invoice_unpacked.exe sec
+```
+
+![pe upx unpack](files/images/pe_upx_unpack.png)
+
+The file grows from 24,064 to 45,568 bytes and gets ten ordinary sections (`.text`, `.data`, `.rdata`, `.idata`, `.rsrc` and so on) with entropy below 6.3. The entropy of `.text` (6.22) is typical of machine code.
+
+![pe die unpacked](files/images/pe_die_unpacked.png)
+
+> ⚠️ **Hashes after unpacking:** `upx -d` rebuilds a functionally equivalent file, not the bit-for-bit original. The SHA-256 of `Invoice_unpacked.exe` (`c011062e…f670d609`) will not be found in any database. The report records the hash of the **original** sample as the IOC and notes that the unpacked file is a product of the analysis.
+
+### Step 7: Strings and indicators of compromise
+
+On the unpacked file, click **Strings** in DIE. Type `invoice` in the filter of the String column:
+
+![pe die strings invoice](files/images/pe_die_strings_invoice.png)
+
+and then `INV-`:
+
+![pe die strings inv](files/images/pe_die_strings_inv.png)
+
+The indicators that were invisible in the packed file appear:
+
+| Indicator | Value | Type |
+|---|---|---|
+| C2 URL | `http://cdn-invoice-update.example/api/v2/beacon.php` | Network |
+| User-Agent | `Mozilla/5.0 (Windows NT 10.0; Win64; x64) InvoiceSync/2.1` | Network |
+| Registry key | `Software\Microsoft\Windows\CurrentVersion\Run`, value `InvoiceSync` | Host (persistence) |
+| Copy path | `%APPDATA%\InvoiceSync\syncsvc.exe` | Host |
+| Mutex | `Global\INV-7731-SYNC` | Host |
+| Identifier | `INV-7731-ATHENS` | Configuration (possibly a campaign or victim ID) |
+
+### Step 8: Imports after unpacking
+
+```powershell
+python pe_triage.py Invoice_unpacked.exe imp
+```
+
+![pe pefile imports unpacked](files/images/pe_pefile_imports_unpacked.png)
+
+![pe die imports unpacked](files/images/pe_die_imports_unpacked.png)
+
+`KERNEL32.DLL` now provides 18 functions, among them `CreateMutexA`, `GetComputerNameA` and `Sleep`. The imphash changes to `00b44403554971b8815fded4d9cae601`. Note what is **missing**: there is no registry function (`RegOpenKeyExA`, `RegSetValueExA`) and no network function (`InternetOpenA`, `WinHttpOpen`). The strings of Step 7 therefore describe a **configuration**, not a capability that the imports prove. Real malware often loads such functions dynamically with `GetProcAddress`, so the conclusion "the capability is absent" requires code analysis (Cutter, Ghidra) and cannot be drawn from the IAT alone.
+
+### Step 9: Dynamic confirmation with System Informer
+
+System Informer is the successor of Process Hacker, from the same authors. Process Hacker 2.39 is no longer maintained, but the features we use are the same. In an isolated VM, run the sample and open `SystemInformer.exe` (standard user rights are enough for your own processes). Type `Invoice` in the search box at the top right:
+
+![pe si process](files/images/pe_si_process.png)
+
+Double-clicking the process opens its properties. The **General** tab shows the signature check:
+
+![pe si general](files/images/pe_si_general.png)
+
+**(UNVERIFIED) Adobe Systems Incorporated** means that the file names Adobe as its publisher but carries no valid digital signature. Genuine Adobe software is always signed. The parent process is the `powershell.exe` that launched it.
+
+In the **Handles** tab, filter for `INV`:
+
+![pe si mutex](files/images/pe_si_mutex.png)
+
+The handle of type **Mutant** named `\BaseNamedObjects\INV-7731-SYNC` is the mutex from Step 7. The `Global\` prefix in the code maps to the kernel's `\BaseNamedObjects` namespace. Static analysis predicted the mutex and dynamic analysis confirmed it.
+
+![pe si memory](files/images/pe_si_memory.png)
+
+The **Memory** tab shows the image of `Invoice_Nov2026.exe` loaded at address 0x7ff65f3b0000 with `WCX` protection (write-copy and execute), a consequence of the RWX sections. **Options → Strings** searches the process memory for strings. In the run used for these screenshots, `INV-7731-ATHENS` was found at 0x7ff65f3ba0c0, that is RVA 0xA0C0, inside the `.rdata` of the unpacked file. On disk the string is compressed, but in memory the stub has already decompressed it. This is why memory analysis (Lab 08) bypasses packers. Because of ASLR the base address differs between systems and usually changes after each reboot, while the RVA stays the same.
+
+### Results for the sample
+
+| Question | Answer and evidence |
+|---|---|
+| What is it? | PE32+ (x64) console program, MinGW, packed with UPX 5.31 (DIE, pefile) |
+| When was it compiled? | 2026-11-23 03:14:07 UTC (FILE_HEADER.TimeDateStamp) |
+| How does it masquerade? | Invoice file name, Adobe CompanyName without a signature, OriginalFilename `syncsvc.exe` |
+| Network indicators | `cdn-invoice-update.example`, `/api/v2/beacon.php`, User-Agent `InvoiceSync/2.1` |
+| Host indicators | Mutex `INV-7731-SYNC`, Run value `InvoiceSync`, `%APPDATA%\InvoiceSync\syncsvc.exe` |
+| Proven capabilities | Mutex creation, reading the computer name, waiting (imports, System Informer) |
+| Unproven | Persistence and C2 communication: present only as strings, without matching imports |
+
+A YARA rule for hunting the sample on other workstations has to combine structure and content, because the strings are invisible in the packed file:
+
+```yara
+rule DFIR101_InvoiceSync_UPX
+{
+    meta:
+        description = "Training sample Invoice_Nov2026.exe (UPX-packed InvoiceSync)"
+    strings:
+        $upx  = "UPX!"
+        $ver1 = "syncsvc.exe" wide
+        $ver2 = "InvoiceSync" wide
+    condition:
+        uint16(0) == 0x5A4D and $upx and all of ($ver*)
+}
+```
+
+The rule relies on the version info (UTF-16, hence `wide`), which stays uncompressed, and not on the URL, which is hidden inside the compressed data.
+
+## Part 2: kernel32.dll, a legitimate PE as a reference
+
+To recognise the abnormal we need to know the normal. `kernel32.dll` is one of the most important DLLs in Windows: it exports the functions that almost every program uses and that we see in the imports of every sample.
+
+```powershell
+copy C:\Windows\System32\kernel32.dll .
+python pe_triage.py kernel32.dll hdr exp sig
+diec kernel32.dll
+```
+
+![pe pefile kernel32](files/images/pe_pefile_kernel32.png)
+
+![pe die kernel32](files/images/pe_die_kernel32.png)
+
+Compared with the packed sample:
+
+- **Sections:** seven, with the usual names, entropy up to 6.35, and no section is writable and executable at the same time.
+- **CheckSum:** the header value (`0xce524`) matches the computed one.
+- **Authenticode signature:** the security directory is `0x41a0` bytes. DIE identifies it as `Sign tool: Windows Authenticode (2.0) [PKCS #7]` and shows it as the overlay `Certificate: WinAuth`.
+- **Exports:** 1671 functions, of which 206 are **forwarded**: they are not implemented in kernel32 but redirected elsewhere, mainly to `NTDLL` (76) and `kernelbase` (50). For example, `HeapAlloc` is forwarded to `NTDLL.RtlAllocateHeap`, while `VirtualAlloc` and `WriteProcessMemory` have their own address (RVA).
+- **TimeDateStamp in 2091:** this is neither a mistake nor a sign of tampering. Microsoft uses **reproducible builds**, where the field holds a hash of the content instead of a date. DIE confirms it with the `REPRO` debug entry. For such files the compile time cannot be read from the header.
+
+![pe die kernel32 exports](files/images/pe_die_kernel32_exports.png)
+
+In 010 Editor, `EXE.bt` parses every structure, among them the green **Rich header** at offset 0x80. It is the fingerprint of the Microsoft toolchain and is absent from files compiled with MinGW, such as our sample.
+
+![pe 010 kernel32](files/images/pe_010_kernel32.png)
+
+> 📚 **Why forwarded exports matter:** When a sample imports `HeapAlloc` from kernel32, the code that actually runs belongs to ntdll. A hook or breakpoint placed only in kernel32 will not catch it. Conversely, malware that calls ntdll functions directly (e.g. `NtAllocateVirtualMemory`) bypasses monitoring done at the kernel32 level.
+
+## Part 3: TinyPE, when headers overlap
+
+`TinyPE.exe` (97 bytes) comes from the [corkami/pocs](https://github.com/corkami/pocs/tree/master/PE) collection and is based on Alexander Sotirov's "Tiny PE" work, which the pefile README also cites. It is a minimal PE that returns exit code 42. It runs only on Windows XP, but its static analysis is an excellent exercise in how tools read the PE format.
+
+```powershell
+python pe_triage.py TinyPE.exe warn hdr
+diec TinyPE.exe
+```
+
+![pe pefile tinype](files/images/pe_pefile_tinype.png)
+
+The findings:
+
+1. **`e_lfanew = 0x4`:** the NT header starts at offset 4, inside the DOS header. The two headers overlap. In a normal PE `e_lfanew` points past the DOS stub (0x80 in our sample, 0xE8 in kernel32).
+2. **`NumberOfSections = 0`:** there is no section at all. The XP loader maps the whole file as a single block.
+3. **`AddressOfEntryPoint = 0xC`, inside the headers:** execution starts at byte 12 of the file.
+4. **`TimeDateStamp = 0xC3582A6A`:** offsets 0xC to 0xF hold the bytes `6A 2A 58 C3`, that is the code `push 0x2A`, `pop eax`, `ret`. The "timestamp" in 2073 is actually the program, which returns 0x2A = 42.
+5. **pefile warnings:** a corrupt optional header (the file ends before the header does) and `SizeOfHeaders is smaller than AddressOfEntryPoint: this file cannot run under Windows 8`.
+
+![pe die tinype](files/images/pe_die_tinype.png)
+
+![pe die tinype header](files/images/pe_die_tinype_header.png)
+
+DIE finds no compiler (`Unknown`) and reports the heuristics `Missing DOS + No IAT + Zero linker version` and `Strange overlay`. The FILE_HEADER view shows `SizeOfOptionalHeader = 0`, and in the hex view the bytes `6a 2a 58 c3` sit inside the structure.
+
+The `EXE.bt` template of 010 Editor shows `DosHeader` (0h–40h) and `NtHeader` starting at 4h, inside `DosHeader`, and stops with a read error (`ERROR Line 1235: Error on read file`), because the file ends before the structures it expects:
+
+![pe 010 tinype](files/images/pe_010_tinype.png)
+
+> 📚 **What we learn:** Every tool implements its own reading of the PE format, and the Windows loader is more tolerant than any of them. Malware exploits this gap: a file that breaks an antivirus parser may still run normally. When tools disagree (pefile warns, DIE guesses, the template fails), the disagreement is itself a finding to record.
+
+## Part 4: Analysing the exercises with Cutter, Ghidra and IDA
+
+The three ELF files in `tasks` are not stripped, so the function names (`main`, `hmmm`, `do_shenanigans`) are preserved. The fourth sample is a Python script.
+
+**Cutter:** `cutter.exe -A 1 C:\Lab07\tasks\task2` opens the file with automatic analysis (`aaa`). Select a function in the **Functions** list and use the **Disassembly**, **Graph** and **Decompiler** tabs at the bottom.
+
+**Ghidra:** **File → New Project**, **File → Import File**, double-click the file to open the CodeBrowser and answer **Yes** to auto-analysis. Select the function under **Symbol Tree → Functions** and the decompiler appears on the right. For batch analysis without the GUI, Ghidra provides `analyzeHeadless`. The script [DecompileToFile.java](files/pe/ghidra_scripts/DecompileToFile.java) prints the C code of the requested functions:
+
+```powershell
+$env:JAVA_HOME = "C:\Lab07\tools\jdk25\jdk-25.0.5.1+2"
+C:\Lab07\tools\ghidra_12.2_PUBLIC\support\analyzeHeadless.bat C:\Lab07\ghidra_proj Lab07 `
+    -import C:\Lab07\tasks\task2 -scriptPath C:\Lab07\ghidra_scripts `
+    -postScript DecompileToFile.java main hmmm -deleteProject
+```
+
+**IDA Free:** after free registration at [my.hex-rays.com](https://my.hex-rays.com/), open the file, select the function in the **Functions** window and press **F5** for the cloud decompiler. The concepts (functions, cross-references, pseudocode) are the same as in Ghidra.
+
+### task1: the flag that is never printed
+
+![re cutter task1 strings](files/images/re_cutter_task1_strings.png)
+
+Cutter's **Strings** tab lists only the strings of the data sections (`Enter a number:`, `You entered: %d`) and **not** the flag. The flag is a stack string inside the code (`.text`), like the command in `main` in the static analysis above. Only `strings` or the **Show Raw Strings** option finds it.
+
+![re cutter task1 decompiler](files/images/re_cutter_task1_decompiler.png)
+
+![re ghidra task1](files/images/re_ghidra_task1.png)
+
+Ghidra's decompiler shows the array `local_3c[8]`: the first element receives the user's number and elements 1 to 7 hold the constants `0x67616c66`, `0x6d30737b`, … In little-endian these constants spell `flag{s0m3_susp1c10us_str1ng}`. The program, however, prints only the number. The flag sits in memory but is never used: it is the "easy" rabbit hole that a first look at the strings reveals.
+
+### task2: three magic numbers and XOR
+
+![re cutter task2 graph](files/images/re_cutter_task2_graph.png)
+
+The **Graph** view of `hmmm` shows three consecutive checks. Each block ends in a comparison (`cmp eax, 0x17`, `cmp eax, 0x539`, `cmp eax, 0xfc`) and a branch to the message "Sorry, incorrect number.".
+
+![re cutter task2 main](files/images/re_cutter_task2_main.png)
+
+![re ghidra task2](files/images/re_ghidra_task2.png)
+
+`main` stores 22 encrypted bytes on the stack and calls `hmmm`. Ghidra's decompiler makes the logic clear: the correct numbers are **23** (0x17), **1337** (0x539) and **252** (0xFC), and the last one is used as the XOR key for every byte (`local_20[i] ^ (byte)local_24`). We do not even need to run the program: XOR-ing the bytes with 0xFC gives `flag{sup3r_s1mpl3_x0r}`.
+
+### task3: the flag that is printed by half
+
+![re cutter task3 decompiler](files/images/re_cutter_task3_decompiler.png)
+
+![re ghidra task3](files/images/re_ghidra_task3.png)
+
+Cutter's jsdec produces hard-to-read output with dozens of local variables. Ghidra recognises the structure: `builtin_strncpy` writes the alphabet `abcdefghijklmnopqrstuvwxyz0123456789{}_` and the array `local_b8` holds 29 indices into it. The loop, however, stops at `local_bc < 0xf`, so it prints only the first **15** characters (`flag{r3v3rs2_2n`). A dynamic run would give half a flag. Only a static reading of the whole array gives the full `flag{r3v3rs2_2ng0n22r0ng_0z0}`.
+
+> 📚 **What we learn:** task3 shows why dynamic analysis is not enough. The code contains data that no execution path uses, and such data is often the most interesting: configuration, fallback servers, features that switch on only under certain conditions.
+
+### task4: the real malware
+
+`task4.py` is the only sample that behaves like malware: it runs hidden code in several stages. We analyse it by removing one layer at a time, **without ever calling `exec`, `eval` or `os.system`**:
+
+1. **Stage 1:** two hex strings (`m`, `a`) are joined, converted to bytes and decompressed with `zlib`. The result is passed to `exec`.
+2. **Stage 2:** four variables (`magic`, `love`, `god`, `destiny`). The second and fourth are decoded with ROT13 (`joy = 'rot13'`, written as `\x` escapes to stay hidden). Joined together they form Base64.
+3. **Stage 3:** code that asks for a password and, if it is correct, decrypts a 48-byte ciphertext with **AES-128-ECB** and the key `sup3r_s3cr3t_k3y`, then passes the result to `os.system`.
+4. **Stage 4:** the decryption yields the command `echo "flag{4_m3d10cr3_m4lw4r3_ch4ll3nge}"` and 7 bytes of PKCS#7 padding.
+
+The script [lab07_decode.py](files/pe/lab07_decode.py) performs the whole decoding statically and repeats the task1 to task3 calculations with the decompiler constants:
+
+```powershell
+python -m pip install pycryptodome
+python lab07_decode.py task1
+python lab07_decode.py task2
+python lab07_decode.py task3
+python lab07_decode.py task4 tasks\task4.py
+```
+
+![re decode flags](files/images/re_decode_flags.png)
+
+| Sample | Hiding technique | How it was found | Flag |
+|---|---|---|---|
+| task1 | Stack string that is never used | strings, decompiler | `flag{s0m3_susp1c10us_str1ng}` |
+| task2 | XOR with a key supplied by the user | Graph, decompiler | `flag{sup3r_s1mpl3_x0r}` |
+| task3 | Index array, loop that prints only 15 characters | Decompiler (Ghidra) | `flag{r3v3rs2_2ng0n22r0ng_0z0}` |
+| task4 | zlib, ROT13, Base64, AES-ECB, execution with `os.system` | Static removal of layers | `flag{4_m3d10cr3_m4lw4r3_ch4ll3nge}` |
+
+## Conclusions of the static analysis
+
+1. **Structure before signatures.** UPX was identified by a signature but confirmed by six independent structural features (RawSize 0, RWX, entry point, entropy, minimal imports, zero checksum). A modified packer would evade the signature, not the structure.
+2. **Metadata is checked, not trusted.** The "Adobe" of the version info was disproved by the missing signature, and `OriginalFilename` revealed the rename.
+3. **Strings and imports answer different questions.** Strings show what the sample *is configured* to do, imports what it *can* do. The gap between them in our sample (a URL without network functions) is a finding that needs code analysis.
+4. **The legitimate as a yardstick.** kernel32.dll showed what a normal PE looks like and that an "absurd" timestamp can have a legitimate explanation (reproducible builds).
+5. **Tools disagree.** TinyPE broke the 010 Editor template, confused the DIE heuristics and triggered pefile warnings. Always use at least two tools.
+6. **Static analysis sees what never runs.** task1 and task3 hide data in code that does not use it, and task4 was fully analysed without executing a single line.
+7. **Dynamic analysis confirms, it does not replace.** System Informer confirmed the mutex and the false publisher within seconds, after static analysis had already shown what to look for.
+
 # Conclusion
 
 In conclusion, we have explored the basics of malware analysis and studied how to conduct static analysis and dynamic analysis using some basic techniques. However, it is important to note that there are a ton of other tools available that could have been used, such as:
@@ -406,3 +795,14 @@ Answer using **only hash or IP lookups** on VirusTotal and Joe Sandbox (**Result
 12. Search Joe Sandbox for the OneNote SHA-256. What do you find? Which IOC from the post leads you to a related analysis, and what is its ID?
 13. What verdict does that related analysis have, and why? How does its payload differ from the one in the post?
 14. In PE Analyzer for `main`: why is the risk score 0? At which offset is "onfu -p H", and which two bytes precede the constant?
+
+## Extension Exercises: PE File Analysis (invoice scenario)
+
+Continue the investigation of the PE extension scenario. Use `Invoice_Nov2026.exe` and the `kernel32.dll` of your own system, with pefile (`pe_triage.py`), Detect It Easy, 010 Editor, UPX and System Informer. For each answer give the exact value and the tool or file structure it comes from.
+
+1. **Packer and proof.** Which packer and which version were used? Name three structural features from the pefile output that prove packing independently of the DIE signature (section, RawSize/VirtSize, entropy, entry-point section, number of imports). Why should an analyst not rely only on the names `UPX0`/`UPX1`?
+2. **Compile time.** What is the compile date and time of the sample in UTC? Why does DIE display a different time? What is the value of the same field in the `kernel32.dll` of your system, and why can it not be used as a compile date?
+3. **Network indicators.** After unpacking, what is the full C2 URL and what is the User-Agent? What is the SHA-256 of the file that `upx -d` produced on your system, and why does the report record the hash of the original sample as the IOC? Write a search query for the company's proxy logs.
+4. **Persistence and capabilities.** Which registry key, value and copy path do the strings describe? Check whether the imports of the unpacked file contain functions that would implement this mechanism. Based on the result, can you claim that the sample installs persistence? What would you check in the code with Ghidra before concluding?
+5. **Mutex.** Which mutex does the sample create? Give the name as it appears in the file's string and as it appears in the Handles tab of System Informer, and explain the difference. How would you use the mutex to find infected workstations on the company network?
+6. **Masquerading.** Record three elements that show the file pretends to be something else, with the evidence for each (file name, version info fields, signature status in System Informer). Which element of `kernel32.dll`, visible in pefile, DIE and 010 Editor, proves its authenticity and is missing from the sample?
