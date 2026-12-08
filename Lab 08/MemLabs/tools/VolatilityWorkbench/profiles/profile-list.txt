@@ -1,0 +1,194 @@
+# About
+
+# This file contains a list of additional Mac and Linux profiles available through the OSForensics Website/Volatility's Github Page.
+# The first column consists of profile names in the format accepted by volatility.
+# The second column consists of corresponding friendly names used in the Volatility Workbench GUI.
+# These 2 columns have been seperated by a comma (,)
+
+# Important Notes
+
+# Make sure that this file is found within the 'profiles' folder and that it has the name 'profile-list.txt'.
+# Make sure that a corresponding profile zip file exists in the 'profiles' folder for an entry made in this text file.
+# Each of the entries below has been seperated into 2 columns (separated by a comma) -> 'profileName,friendlyName'
+# Incase new entries are made to this text file make sure that they do not include commas as commas are the method used to seperate the 2 columns.
+
+# Before adding a new entry, make sure that the entry has not already been included in this file
+# When adding a new entry make sure that you are aware of the platform (Ex: Mac) and architecture (Ex: x64). 
+
+# It is important that the first column follows the proper format accepted by volatility.
+# There should be not spaces in the first column leading upto the comma (,)
+#
+# An Example:
+# 	If a new profile needs to be added for 'ElCapitan_10.11.6_15G1217.zip' which is a Mac x64 profile, create a new line on the text file.
+# 	Copy the name of the zip file excluding '.zip' -> ElCapitan_10.11.6_15G1217
+# 	For the first part/column of the entry, replace all fullstops (.) with underscore symbols (_) -> ElCapitan_10_11_6_15G1217
+# 	Since the profile Mac platform based, update the column with 'Mac' at the start of the extry -> MacElCapitan_10_11_6_15G1217
+# 	Since the architecture of this profile is known to be 'x64, add it to the end of the entry -> MacElCapitan_10_11_6_15G1217x64
+#       Follow this up with a comma (,) and a meaningful/ friendly name for the profile (This could be anything you want).
+
+# The same process is followed for Linux profiles, with the only difference being 'Linux' being used at the start of the profile name.
+# Ex: LinuxUbuntu16042x64
+
+# --------------------------------------------------------------------------------------------------------------------------------------
+MacHighSierra_10_13_5_17F66ax64,Mac High Sierra 10.13.5 64bit build 17F66a
+MacHighSierra_10_13_5_17F59bx64,Mac High Sierra 10.13.5 64bit build 17F59b
+MacHighSierra_10_13_5_17F45cx64,Mac High Sierra 10.13.5 64bit build 17F45c
+MacHighSierra_10_13_4_17E202x64,Mac High Sierra 10.13.4 64bit build 17E202
+MacHighSierra_10_13_4_17E182ax64,Mac High Sierra 10.13.4 64bit build 17E182a
+MacHighSierra_10_13_4_17E170cx64,Mac High Sierra 10.13.4 64bit build 17E170c
+MacHighSierra_10_13_4_17E160ex64,Mac High Sierra 10.13.4 64bit build 17E160e
+MacHighSierra_10_13_4_17E150gx64,Mac High Sierra 10.13.4 64bit build 17E150g
+MacHighSierra_10_13_3_17D47x64,Mac High Sierra 10.13.3 64bit build 17D47
+MacHighSierra_10_13_2_Seed_17C60cx64,Mac High Sierra 10.13.2 64bit build Seed/17C60c
+MacHighSierra_10_13_2_17C88x64,Mac High Sierra 10.13.2 64bit build 17C88
+MacHighSierra_10_13_1_17B48x64,Mac High Sierra 10.13.1 64bit build 17B48
+MacHighSierra_10_13_1_17B46a_17B42a_17B45ax64,Mac High Sierra 10.13.1 64bit build 17B46a/17B42a/17B45a
+MacHighSierra_10_13_1_17B35ax64,Mac High Sierra 10.13.1 64bit build 17B35a
+MacHighSierra_10_13_1_17B25cx64,Mac High Sierra 10.13.1 64bit build 17B25c
+MacHighSierra_10_13_17A360a_17A362ax64,Mac High Sierra 10.13 64bit build 17A360a/17A362a
+MacHighSierra_10_13_17A358ax64,Mac High Sierra 10.13 64bit build 17A358a
+MacHighSierra_10_13_17A352ax64,Mac High Sierra 10.13 64bit build 17A352a
+MacHighSierra_10.13_17A344bx64,Mac High Sierra 10.13 64bit build 17A344b
+MacHighSierra_10_13_17A315ix64,Mac High Sierra 10.13 64bit build 17A315i
+MacHighSierra_10_13_17A306fx64,Mac High Sierra 10.13 64bit build 17A306f
+MacHighSierra_10_13_17A291jx64,Mac High Sierra 10.13 64bit build 17A291j
+MacHighSierra_10_13_17A264cx64,Mac High Sierra 10.13 64bit build 17A264c
+MacSierra_10_12_6_16G29x64,Mac Sierra 10.12.6 64bit build 16G29
+MacSierra_10_12_6_16G23ax64,Mac Sierra 10.12.6 64bit build 16G23a
+MacSierra_10_12_6_16G18ax64,Mac Sierra 10.12.6 64bit build 16G18a
+MacSierra_10_12_6_16G1314x64,Mac Sierra 10.12.6 64bit build 16G1314
+MacSierra_10_12_6_16G1212x64,Mac Sierra 10.12.6 64bit build 16G1212
+MacSierra_10_12_6_16G1114x64,Mac Sierra 10.12.6 64bit build 16G1114
+MacSierra_10_12_6_16G1036x64,Mac Sierra 10.12.6 64bit build 16G1036
+MacSierra_10_12_5_16F73x64,Mac Sierra 10.12.5 64bit build 16F73
+MacSierra_10_12_4_16E195x64,Mac Sierra 10.12.4 64bit build 16E195
+MacSierra_10_12_4_16E183bx64,Mac Sierra 10.12.4 64bit build 16E183b
+MacSierra_10_12_4_16E163fx64,Mac Sierra 10.12.4 64bit build 16E163f
+MacSierra_10_12_4_16E144fx64,Mac Sierra 10.12.4 64bit build 16E144f
+MacSierra_10_12_3_16D30a_16D32x64,Mac Sierra 10.12.3 64bit build 16D30a/16D32
+MacSierra_10_12_2_16C67x64,Mac Sierra 10.12.2 64bit build 16C67
+MacSierra_10_12_2_16C63ax64,Mac Sierra 10.12.2 64bit build 16C63a
+MacSierra_10_12_2_16C48bx64,Mac Sierra 10.12.2 64bit build 16C48b
+MacSierra_10_12_1_16B2657x64,Mac Sierra 10.12.1 64bit build 16B2657
+MacSierra_10_12_1_16B2338cx64,Mac Sierra 10.12.1 64bit build 16B2338c
+MacSierra_10_12_1_16B2327ex64,Mac Sierra 10.12.1 64bit build 16B2327
+MacSierra_10_12_16A323x64,Mac Sierra 10.12 64bit build 16A323
+MacElCapitan_10_11_6_15G7ax64,Mac El Capitan 10.11.6 64bit build 15G7a
+MacElCapitan_10_11_6_15G24b_15G31x64,Mac El Capitan 10.11.6 64bit build 15G24b/15G31
+MacElCapitan_10_11_6_15G20015x64,Mac El Capitan 10.11.6 64bit build 15G20015
+MacElCapitan_10_11_6_15G19ax64,Mac El Capitan 10.11.6 64bit build 15G19a
+MacElCapitan_10_11_6_15G19009x64,Mac El Capitan 10.11.6 64bit build 15G19009
+MacElCapitan_10_11_6_15G18013x64,Mac El Capitan 10.11.6 64bit build 15G18013
+MacElCapitan_10_11_6_15G17023x64,Mac El Capitan 10.11.6 64bit build 15G17023
+MacElCapitan_10_11_6_15G1611x64,Mac El Capitan 10.11.6 64bit build 15G1611
+MacElCapitan_10_11_6_15G1510x64,Mac El Capitan 10.11.6 64bit build 15G1510
+MacElCapitan_10_11_6_15G1421x64,Mac El Capitan 10.11.6 64bit build 15G1421
+MacElCapitan_10_11_6_15G12ax64,Mac El Capitan 10.11.6 64bit build 15G12a
+MacElCapitan_10_11_6_15G1217x64,Mac El Capitan 10.11.6 64bit build 15G1217
+MacElCapitan_10_11_6_15G1212x64,Mac El Capitan 10.11.6 64bit build 15G1212
+MacElCapitan_10_11_6_15G1004_15G1108x64,Mac El Capitan 10.11.6 64bit build 15G1004/15G1108
+MacElCapitan_10_11_5_15F34x64,Mac El Capitan 10.11.5 64bit build 15F34
+MacElCapitan_10_11_5_15F18b_15F24bx64,Mac El Capitan 10.11.5 64bit build 15F18b/15F24b
+MacElCapitan_10_11_4_15E65x64,Mac El Capitan 10.11.4 64bit build 15E65
+MacElCapitan_10_11_4_15E49ax64,Mac El Capitan 10.11.4 64bit build 15E49a
+MacElCapitan_10_11_4_15E39dx64,Mac El Capitan 10.11.4 64bit build 15E39d
+MacElCapitan_10_11_4_15E27ex64,Mac El Capitan 10.11.4 64bit build 15E27e
+MacElCapitan_10_11_3_15D21_15D13bx64,Mac El Capitan 10.11.3 64bit build 15D21/15D13B
+MacElCapitan_10_11_2_15C50x64,Mac El Capitan 10.11.2 64bit build 15C50
+MacElCapitan_10_11_1_15B42x64,Mac El Capitan 10.11.1 64bit build 15B42
+MacElCapitan_10_11_15A284x64,Mac El Capitan 10.11 64bit build 15A284
+MacYosemite_10_10_5_14F27x64,Mac Yosemite 10.10.5 64bit build 14F27
+MacYosemite_10_10_5_14F2511x64,Mac Yosemite 10.10.5 64bit build 14F2511
+MacYosemite_10_10_5_14F2411x64,Mac Yosemite 10.10.5 64bit build 14F2411
+MacYosemite_10_10_5_14F2315x64,Mac Yosemite 10.10.5 64bit build 14F2315
+MacYosemite_10_10_5_14F2009_14F2109x64,Mac Yosemite 10.10.5 64bit build 142009_14F2109
+MacYosemite_10_10_5_14F1912x64,Mac Yosemite 10.10.5 64bit build 14F1912
+MacYosemite_10_10_5_14F1021_14f1509x64,Mac Yosemite 10.10.5 64bit build 14F1021/14f1509
+MacYosemite_10_10_4_14E46x64,Mac Yosemite 10.10.4 64bit build 14E46
+MacYosemite_10_10_3_14D131_14D136x64,Mac Yosemite 10.10.3 64bit build 14D131/14D136
+MacYosemite_10_10_2_14C1514x64,Mac Yosemite 10.10.2 64bit build 14C1514
+MacYosemite_10_10_1_14b25_14a389x64,Mac Yosemite 10.10.1 64bit build 14b25/14a389	
+MacMavericks_10_9_5_13f34x64,Mac Mavericks 10.9.5 64bit build 13f34
+MacMavericks_10_9_5_13F1911_AMDx64,Mac Mavericks 10.9.5 AMD 64bit build 13F1911
+MacMavericks_10_9_4_13e28x64,Mac Mavericks 10.9.4 64bit build 13e28
+MacMavericks_10_9_3_13d65x64,Mac Mavericks 10.9.3 64bit build 13d65
+MacMavericks_10_9_2_13c64x64,Mac Mavericks 10.9.2 64bit build 13c64
+MacMavericks_10_9_2_13C1021_AMDx64,Mac Mavericks 10.9.2 AMD 64bit build 13C1021
+MacMavericks_10_9_1_13b42_13a603x64,Mac Mavericks 10.9.1 64bit build 13b42/13a603
+MacMavericks_10_9_13F1077x64,Mac Mavericks 10.9 64bit build 13F1077
+MacMountainLion_10_8_5_12f45_AMDx64,Mac Mountain Lion 10.8.5 AMD 64bit build 12f45
+MacMountainLion_10_8_5_12f37_AMDx64,Mac Mountain Lion 10.8.5 AMD 64bit build 12f37
+MacMountainLion_10_8_5_12F2518_AMDx64,Mac Mountain Lion 10.8.5 AMD 64bit build 12F2518
+MacMountainLion_10_8_4_12e55_AMDx64,Mac Mountain Lion 10.8.4 AMD 64bit build 12e55
+MacMountainLion_10_8_3_AMDx64,Mac Mountain Lion 10.8.3 AMD 64bit
+MacMountainLion_10_8_2_12c54_12c60x64,Mac Mountain Lion 10.8.2 64bit build 12c54_12c60
+MacMountainLion_10_8_1_AMDx64,Mac Mountain Lion 10.8.1 AMD 64bit
+MacLion_10_7_5_Intelx86,Mac Lion 10.7.5 Intel 32bit
+MacLion_10_7_4_Intelx86,Mac Lion 10.7.4 Intel 32bit
+MacLion_10_7_3_Intelx86,Mac Lion 10.7.3 Intel 32bit
+MacLion_10_7_2_Intelx86,Mac Lion 10.7.2 Intel 32bit
+MacLion_10_7_1_Intelx86,Mac Lion 10.7.1 Intel 32bit
+MacLion_10_7_Intelx86,Mac Lion 10.7 Intel 32bit
+MacLion_10_7_5_AMDx64,Mac Lion 10.7.5 AMD 64bit
+MacLion_10_7_4_AMDx64,Mac Lion 10.7.4 AMD 64bit
+MacLion_10_7_3_AMDx64,Mac Lion 10.7.3 AMD 64bit
+MacLion_10_7_2_AMDx64,Mac Lion 10.7.2 AMD 64bit
+MacLion_10_7_1_AMDx64,Mac Lion 10.7.1 AMD 64bit
+MacLion_10_7_AMDx64,Mac Lion 10.7 AMD 64bit
+MacSnowLeopard_10_6_8_Intelx86,Mac Snow Leopard 10.6.8 Intel 32bit
+MacSnowLeopard_10_6_7_Intelx86,Mac Snow Leopard 10.6.7 Intel 32bit
+MacSnowLeopard_10_6_6_Intelx86,Mac Snow Leopard 10.6.6 Intel 32bit
+MacSnowLeopard_10_6_5_Intelx86,Mac Snow Leopard 10.6.5 Intel 32bit
+MacSnowLeopard_10_6_4_Intelx86,Mac Snow Leopard 10.6.4 Intel 32bit
+MacSnowLeopard_10_6_3_Intelx86,Mac Snow Leopard 10.6.3 Intel 32bit
+MacSnowLeopard_10_6_2_Intelx86,Mac Snow Leopard 10.6.2 Intel 32bit
+MacSnowLeopard_10_6_10_6_1_Intelx86,Mac Snow Leopard 10.6/10.6.1 Intel 32bit
+MacSnowLeopard_10_6_8_AMDx64,Mac Snow Leopard 10.6.8 AMD 64bit	
+MacSnowLeopard_10_6_7_AMDx64,Mac Snow Leopard 10.6.7 AMD 64bit
+MacSnowLeopard_10_6_6_AMDx64,Mac Snow Leopard 10.6.6 AMD 64bit
+MacSnowLeopard_10_6_5_AMDx64,Mac Snow Leopard 10.6.5 AMD 64bit
+MacSnowLeopard_10_6_4_AMDx64,Mac Snow Leopard 10.6.4 AMD 64bit
+MacSnowLeopard_10_6_2_AMDx64,Mac Snow Leopard 10.6.2 AMD 64bit
+MacSnowLeopard_10_6_10_6_1_AMDx64,Mac Snow Leopard 10.6/10.6.1 AMD 64bit
+MacLeopard_10_5_8_Intelx86,Mac Leopard 10.5.8 Intel 32bit
+MacLeopard_10_5_7_Intelx86,Mac Leopard 10.5.7 Intel 32bit
+MacLeopard_10_5_6_Intelx86,Mav Leopard 10.5.6 Intel 32bit
+MacLeopard_10_5_5_Intelx86,Mac Leopard 10.5.5 Intel 32bit
+MacLeopard_10_5_4_Intelx86,Mac Leopard 10.5.4 Intel 32bit
+MacLeopard_10_5_3_Intelx86,Mac Leopard 10.5.3 Intel 32bit
+MacLeopard_10_5_Intelx86,Mac Leopard 10.5 Intel 32bit
+LinuxUbuntu1604x64,Linux Ubuntu 16.04 64bit
+LinuxUbuntu16042x64,Linux Ubuntu 16.04.2 64bit
+LinuxUbuntu16041x64,Linux Ubuntu 16.04.1 64bit
+LinuxUbuntu1510x64,Linux Ubuntu 15.10 64bit
+LinuxUbuntu1510serverx64,Linux Ubuntu 15.10 Server 64bit
+LinuxUbuntu1404x64,Linux Ubuntu 14.04 64bit
+LinuxUbuntu14045x64,Linux Ubuntu 14.04.5 64bit
+LinuxUbuntu14043x64,Linux Ubuntu 14.04.3 64bit
+LinuxUbuntu14043server_64x64,Linux Ubuntu 14.04.3 Server 64bit
+LinuxUbuntu1310x64,Linux Ubuntu 13.10 64bit
+LinuxUbuntu1304x64,Linux Ubuntu 13.04 64bit
+LinuxRedHat67x64,Linux Red Hat 6.7 64bit
+LinuxRedHat66x64,Linux Red Hat 6.6 64bit
+LinuxRedHat65x64,Linux Red Hat 6.5 64bit
+LinuxRedHat64x64,Linux Red Hat 6.4 64bit
+LinuxRedHat63x64,Linux Red Hat 6.3 64bit
+LinuxRedHat62x64,Linux Red Hat 6.2 64bit
+LinuxRedHat61x64,Linux Red Hat 6.1 64bit
+LinuxRedHat60x64,Linux Red Hat 6.0 64bit
+LinuxOpenSUSE131x64,Linux openSUSE 13.1 64bit
+LinuxOpenSUSE123x64,Linux openSUSE 12.3 64bit
+LinuxOpenSUSE122x64,Linux openSUSE 12.2 64bit
+LinuxFedora21Workstationx64,Linux Fedora 21 Workstation 64bit
+LinuxFedora20x64,Linux Fedora 20 64bit
+LinuxFedora19x64,Linux Fedora 19 64bit
+LinuxFedora18x64,Linux Fedora 18 64bit
+LinuxDebian94x64,Linux Debian 9.4 64bit
+LinuxDebian86x64,Linux Debian 8.6 64bit
+LinuxDebian84x64,Linux Debian 8.4 64bit
+LinuxDebian83x64,Linux Debian 8.3 64bit
+LinuxDebian82x64,Linux Debian 8.2 64bit
+LinuxCentOS72x64,Linux CentOS 7.2 64bit
+LinuxCentOS68x64,Linux CentOS 6.8 64bit
+LinuxCentOS65x64,Linux CentOS 6.5 64bit
+LinuxCentOS64x64,Linux CentOS 6.4 64bit
