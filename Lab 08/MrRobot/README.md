@@ -222,6 +222,8 @@ server ξαναμπεί σε λειτουργία. Ποια από αυτά τα
 
 Η ίδια έρευνα από το γραφικό περιβάλλον **Volatility Workbench**, με τα όρια και τα σφάλματα του εργαλείου και πώς
 τα παρακάμπτουμε με user scripts: [`MrRobot_Workbench_Walkthrough_GR.pdf`](MrRobot_Workbench_Walkthrough_GR.pdf).
+Και στο **M3MX**, εργαλείο για browser πάνω στο Volatility 3, με τα όρια που έχει στο Linux:
+[`MrRobot_M3MX_Walkthrough_GR.pdf`](MrRobot_M3MX_Walkthrough_GR.pdf).
 
 ---
 

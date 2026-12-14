@@ -222,6 +222,8 @@ volatility.exe -f <dump> --profile=<profile> <plugin> [επιλογές plugin]
 
 Ολόκληρο το MemLabs λυμένο με το Workbench, μαζί με τα σφάλματα του v2.1 που δίνουν λάθος αποτελέσματα και τον τρόπο
 να τα παρακάμψετε με το Workbench v3, θα βρείτε στο [`MemLabs_Workbench_Walkthrough_GR.pdf`](MemLabs_Workbench_Walkthrough_GR.pdf).
+Τα ίδια Labs στο **M3MX**, ένα εργαλείο για browser πάνω στο Volatility 3 με εξαγωγή αρχείων, κανόνες YARA και αυτόματη
+ανάλυση, θα βρείτε στο [`MemLabs_M3MX_Walkthrough_GR.pdf`](MemLabs_M3MX_Walkthrough_GR.pdf).
 
 > 🎯 **Εργασία Β.1:** Επαναλάβετε με το Volatility Workbench τα βήματα triage του Lab 1 (`pslist`, `cmdscan`, `consoles`, `clipboard`). Συγκρίνετε την έξοδο με τις εικόνες του οδηγού. Τι κερδίζετε και τι χάνετε σε σχέση με τη γραμμή εντολών (π.χ. αναζήτηση με `Select-String`, αυτοματοποίηση, τεκμηρίωση);
 
