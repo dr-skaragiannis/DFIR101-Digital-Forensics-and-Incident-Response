@@ -120,6 +120,8 @@ python ..\scripts\megadl.py "https://mega.nz/#!6l4BhKIb!l8ATZoliB_ULlvlkESwkPiXA
 | 5 | `https://mega.nz/#!Ps5ViIqZ!UQtKmUuKUcqqtt6elP_9OJtnAbpwwMD7lVKN1iWGoec` | `9dd6cb1134c9b018020bad44f27394db` |
 | 6 | `https://mega.nz/#!C0pjUKxI!LnedePAfsJvFgD-Uaa4-f1Tu0kl5bFDzW6Mn2Ng6pnM` | `405985dc8ab7651c65cdbc04cb22961c` |
 
+> 💡 **Αντίγραφο στο GitHub:** όλα τα αρχεία του πίνακα (τα `MemLabs-Lab1.7z` έως `MemLabs-Lab6.7z` και το `Challenge.tar.xz` του Lab 0 ως `MemLabs-Lab0-Challenge.tar.xz`) υπάρχουν και στο [Release `lab08-evidence`](https://github.com/dr-skaragiannis/DFIR101-Digital-Forensics-and-Incident-Response/releases/tag/lab08-evidence) του repository, αν το MEGA ή το Google Drive δεν είναι διαθέσιμα.
+
 > 🎯 **Εργασία Α.1:** Κατεβάστε και αποσυμπιέστε όλα τα dumps. Επαληθεύστε την ακεραιότητα κάθε αρχείου με `Get-FileHash -Algorithm MD5 Lab1\MemoryDump_Lab1.raw` και συγκρίνετε με τον πίνακα.
 
 > 📚 **Έννοια: γιατί ελέγχουμε hash;** Στην ψηφιακή εγκληματολογία η **ακεραιότητα της απόδειξης** είναι το πρώτο πράγμα που τεκμηριώνουμε. Το hash (MD5, SHA-1, SHA-256) είναι το «δακτυλικό αποτύπωμα» του αρχείου: αν αλλάξει έστω ένα bit, το hash αλλάζει εντελώς. Έτσι αποδεικνύουμε ότι αναλύσαμε **ακριβώς** το αρχείο που συλλέχθηκε (chain of custody). Στο εργαστήριο, όλα τα hashes των αρχείων ταιριάζουν με τα επίσημα του MemLabs.

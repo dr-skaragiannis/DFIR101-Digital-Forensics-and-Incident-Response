@@ -1,0 +1,5 @@
+# Generated during analysis
+evidence/ecorp-ledger01.lime
+evidence/ecorp-ledger01.lime.xz
+*.dmp
+*.elf
