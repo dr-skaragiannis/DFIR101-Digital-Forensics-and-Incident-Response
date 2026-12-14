@@ -53,209 +53,310 @@ DumpIt - v1.3.2.20110401 - One click memory memory dumper
 
 > 🔤 **Τι είναι fileless malware;** Κακόβουλα προγράμματα που δεν γράφουν (ή γράφουν ελάχιστα) αρχεία στο δίσκο· εκτελούνται αποκλειστικά μέσα στη RAM, συχνά μέσω συσκευών του συστήματος όπως PowerShell, WMI ή σενάρια σε γλώσσες σεναρίων. Επειδή «δεν υπάρχει αρχείο» να σαρώσει ένα αντιίο, η εξεταστική μνήμης είναι συχνά ο **μόνος** τρόπος να τα εντοπίσετε.
 
-Παρουσιάζουμε το [Volatility](https://github.com/volatilityfoundation/volatility), το εργαλείο που θα χρησιμοποιήσουμε για την ανάλυση memory dumps. Είναι ένα απαραίτητο εργαλείο εξεταστικής μνήμης στο εξοπλισμό ψηφιακού εντοπισμού αδικημάτων, είναι ανοιχτού κώδικα, γραμμένο σε Python, αποτελεί δημοφιλή επιλογή για την ανάλυση memory dumps και χρησιμοποιείται ευρέως από εξεταστές.
+Το εργαλείο που θα χρησιμοποιήσουμε για την ανάλυση είναι το [Volatility 3](https://github.com/volatilityfoundation/volatility3). Είναι ανοιχτού κώδικα, γραμμένο σε Python, και το βασικό εργαλείο εξεταστικής μνήμης που χρησιμοποιούν οι ερευνητές.
 
-> ⚙️ **Σημείωση:** Πριν προχωρήσουμε στην εγκατάσταση, βεβαιωθείτε ότι έχετε Python 2 εγκατεστημένο στο σύστημά σας.
+> ⚠️ **Μόνο Volatility 3.** Αυτό το εργαστήριο και η [υπόθεση Mr. Robot](MrRobot/README.md) χρησιμοποιούν το **Volatility 3**. Το Volatility 2 τρέχει σε Python 2, που έπαψε να υποστηρίζεται την 1η Ιανουαρίου 2020, και δεν αναπτύσσεται πια. Μην εγκαταστήσετε ούτε Python 2 ούτε Volatility 2. Η μόνη εξαίρεση στο Lab 08 είναι ο [οδηγός του MemLabs](MemLabs/README.md), που χρησιμοποιεί το αυτόνομο εκτελέσιμο του Volatility 2.6 για Windows (χωρίς Python) και εξηγεί γιατί. Τα παραδείγματα που ακολουθούν έτρεξαν με το Volatility 3 Framework **2.28.2**.
 
-> 📚 **Σημείωση ιστορικού:** Το εν λόγω εργαστήριο χρησιμοποιεί την έκδοση Volatility 2, η οποία γράφτηκε για Python 2 — μια γλώσσα που έχει καταστεί από την 1η Ιανουαρίου 2020. Η σύγχρονη συνέχεια του έργου είναι το [Volatility 3](https://github.com/volatilityfoundation/volatility3), που υποστηρίζει Python 3 και έχει ελαφρώς διαφορετική σύνταξη εντολών (π.χ. δεν χρησιμοποιεί την επιλογή `--profile`, αλλά εντοπίζει μόνο του το σύστημα). Η γνώση και των δύο εκδόσεων είναι χρήσιμη, γιατί σε πραγματικές έρευνες θα συναντήσετε και τις δύο.
+### Εγκατάσταση του Volatility 3
 
-Για να εγκαταστήσετε το Volatility, ανοίξτε ένα τερματικό και εκτελέστε τις ακόλουθες εντολές:
+Το Volatility 3 θέλει **Python 3.8 ή νεότερη**. Οι εντολές ακολουθούν την επίσημη οδηγία εγκατάστασης ([README του Volatility 3, ενότητα "Installing"](https://github.com/volatilityfoundation/volatility3#installing)), που εγκαθιστά την έκδοση του PyPI. Η εγκατάσταση προσθέτει την εντολή `vol`.
 
-```
-git clone https://github.com/volatilityfoundation/volatility.git && cd volatility
-sudo python2 setup.py install
-sudo pip2 install pycryptodome
-```
+**Windows**
 
-Αυτές οι εντολές θα κάνουν clone το αποθετήριο του Volatility από το GitHub και θα εγκαταστήσουν το εργαλείο και τις εξαρτήσεις του.
+1. Εγκαταστήστε την Python 3 από το [python.org](https://www.python.org/downloads/windows/). Στην πρώτη οθόνη του installer τσεκάρετε το **Add python.exe to PATH**. Εναλλακτικά, από το PowerShell: `winget install Python.Python.3.12`.
+2. Ανοίξτε νέο παράθυρο PowerShell και τρέξτε:
+   ```powershell
+   python -m pip install volatility3==2.28.2
+   vol -h
+   ```
+3. Αν το PowerShell απαντήσει ότι δεν αναγνωρίζει το `vol`, ο φάκελος `Scripts` της Python δεν είναι στο PATH. Το `pip` τυπώνει τη διαδρομή του σε μια προειδοποίηση κατά την εγκατάσταση (`WARNING: The script vol.exe is installed in '...' which is not on PATH`). Προσθέστε τον για την τρέχουσα συνεδρία με `$env:Path += ";<διαδρομή>"` ή ξαναεγκαταστήστε την Python με τσεκαρισμένη την επιλογή του PATH.
 
-Για να επιβεβαιώσετε ότι το Volatility έχει εγκατασταθεί σωστά, μπορείτε να εκτελέσετε την εντολή `python2 vol.py` στο τερματικό, η οποία πρέπει να παράξει έξοδο παρόμοια με την ακόλουθη:
+**Ubuntu / Debian**
 
-```
-$ python2 vol.py 
-Volatility Foundation Volatility Framework 2.6.1
-*** Failed to import volatility.plugins.malware.apihooks (NameError: name 'distorm3' is not defined)
-*** Failed to import volatility.plugins.malware.threads (NameError: name 'distorm3' is not defined)
-*** Failed to import volatility.plugins.mac.apihooks_kernel (ImportError: No module named distorm3)
-*** Failed to import volatility.plugins.mac.check_syscall_shadow (ImportError: No module named distorm3)
-*** Failed to import volatility.plugins.ssdt (NameError: name 'distorm3' is not defined)
-*** Failed to import volatility.plugins.mac.apihooks (ImportError: No module named distorm3)
-ERROR   : volatility.debug    : You must specify something to do (try -h)
-```
+Οι πρόσφατες εκδόσεις (Ubuntu 23.04 και μετά, Debian 12 και μετά) δεν αφήνουν το `pip` να γράψει στην Python του συστήματος (σφάλμα `externally-managed-environment`). Χρησιμοποιήστε το `pipx`, που βάζει κάθε εργαλείο στο δικό του περιβάλλον:
 
-Τα παραπάνω σφάλματα εισαγωγής υποδηλώνουν ότι το πακέτο `distorm3` λείπει, αλλά μπορείτε να τα αγνοήσετε καθώς δεν χρειαζόμαστε αυτό το πακέτο για αυτό το εργαστήριο. Ωστόσο, αν θέλετε να διορθώσετε τα σφάλματα, μπορείτε να εγκαταστήσετε χειροκίνητα το πακέτο `distorm3`.
-
-> 💡 **Συμβουλή:** Αν αργότερα χρειαστείτε τα plugins που απέτυχαν (για παράδειγμα ανάλυση κλήσεων API για malware), τότε πρέπει πράγματι να εγκαταστήσετε το `distorm3` — αλλιώς εκείνα τα plugins θα αποτυγχάνουν να φορτωθούν.
-
-Αφού έχουμε εγκαταστήσει το volatility, το επόμενο βήμα πρέπει να είναι να αποκτήσουμε ένα memory dump για ανάλυση. Μπορείτε είτε να χρησιμοποιήσετε το DumpIt ή το FTK Imager για να συλλέξετε ένα, είτε, αν προτιμάτε, να κατεβάσετε το dump που έχω ήδη αποκτήσει από το [https://drive.google.com/file/d/1Gwe4jbv5qXO5WXQ-2p4N24HP6thC7l4Z/view?usp=sharing](https://drive.google.com/file/d/1Gwe4jbv5qXO5WXQ-2p4N24HP6thC7l4Z/view?usp=sharing).
-
-Για να δώσουμε το αρχείο memory dump ως είσοδο στο Volatility, μπορούμε να χρησιμοποιήσουμε την επιλογή `-f` (θυμηθείτε να δώσετε την πλήρη διαδρομή στο αρχείο dump αν δεν βρίσκεται στον τρέχοντα κατάλογο):
-
-```
-$ python2 vol.py -f /path/to/smaple.mem
+```bash
+sudo apt update
+sudo apt install -y pipx
+pipx ensurepath
+pipx install volatility3==2.28.2
 ```
 
-Για να ξεκινήσουμε την ανάλυσή μας, το πρώτο βήμα είναι να ταυτοποιήσουμε το profile του συστήματος από το οποίο λήφθηκε το dump. Αυτό μπορεί να γίνει χρησιμοποιώντας το plugin `imageinfo` στο Volatility, το οποίο θα εμφανίσει πληροφορίες για την αρχιτεκτονική του συστήματος, την έκδοση του λειτουργικού συστήματος και το επίπεδο service pack, μεταξύ άλλων λεπτομερειών:
+Κλείστε το τερματικό και ανοίξτε καινούργιο, ώστε να μπει το `~/.local/bin` στο PATH, και ελέγξτε με `vol -h`.
 
-```
-$ python2 vol.py -f sample.mem imageinfo
-Volatility Foundation Volatility Framework 2.6.1
-INFO    : volatility.debug    : Determining profile based on KDBG search...
-          Suggested Profile(s) : Win7SP1x64, Win7SP0x64, Win2008R2SP0x64, Win2008R2SP1x64_24000, Win2008R2SP1x64_23418, Win2008R2SP1x64, Win7SP1x64_24000, Win7SP1x64_23418
-                     AS Layer1 : WindowsAMD64PagedMemory (Kernel AS)
-                     AS Layer2 : FileAddressSpace (/home/w/tools/volatility/sample.mem)
-                      PAE type : No PAE
-                           DTB : 0x187000L
-                          KDBG : 0xf8000283d0a0L
-          Number of Processors : 4
-     Image Type (Service Pack) : 1
-                KPCR for CPU 0 : 0xfffff8000283ed00L
-                KPCR for CPU 1 : 0xfffff880009eb000L
-                KPCR for CPU 2 : 0xfffff88002ea9000L
-                KPCR for CPU 3 : 0xfffff88002f1f000L
-             KUSER_SHARED_DATA : 0xfffff78000000000L
-           Image date and time : 2023-04-02 15:04:02 UTC+0000
-     Image local date and time : 2023-04-02 20:04:02 +0500
+**Άλλες διανομές Linux**
+
+Εγκαταστήστε το `pipx` από τον διαχειριστή πακέτων της διανομής και συνεχίστε όπως στο Ubuntu:
+
+| Διανομή | Εντολή |
+|---|---|
+| Fedora | `sudo dnf install pipx` |
+| Arch / Manjaro | `sudo pacman -S python-pipx` |
+
+```bash
+pipx ensurepath
+pipx install volatility3==2.28.2
+vol -h
 ```
 
-Με βάση την παραπάνω έξοδο, μπορούμε να δούμε ότι υπάρχουν πολλαπλά προτεινόμενα profiles. Το πρώτο είναι συνήθως το σωστό που πρέπει να χρησιμοποιηθεί, το οποίο σε αυτή την περίπτωση είναι το `Win7SP1x64`. Θα καθορίσουμε αυτό το profile στις επόμενες εντολές μας.
+Χωρίς `pipx`, ένα virtual environment δουλεύει σε κάθε διανομή (στο Debian/Ubuntu χρειάζεται πρώτα το πακέτο `python3-venv`):
 
-> 💡 Καθορίζουμε το profile στο Volatility για να βοηθήσουμε το εργαλείο να καθορίσει την κατάλληλη διάταξη της μνήμης, το λειτουργικό σύστημα και την έκδοση service pack του συστήματος από το οποίο συλλέχθηκε η μνήμη. Αυτές οι πληροφορίες είναι απαραίτητες για το εργαλείο ώστε να αναλύσει σωστά το memory dump.
+```bash
+python3 -m venv ~/vol3
+~/vol3/bin/pip install volatility3==2.28.2
+~/vol3/bin/vol -h
+```
 
-> ⚠️ **Προσοχή:** Λάθος profile = παραπλανητικά αποτελέσματα. Αν ορίσετε λάθος έκδοση λειτουργικού συστήματος, τα plugins μπορεί να αποτύχουν ή, χειρότερα, να επιστρέψουν «δεδομένα» που δεν αντιστοιχούν στην πραγματικότητα (λανθασμένες διευθύνσεις, ασυνεπείς λίστες). Αν ένα plugin σας δίνει ακατανόητη έξοδο, δοκιμάστε πρώτα ένα άλλο profile από τη λίστα των προτεινόμενων.
-
-### Απαρίθμηση Εκτελούμενων Διεργασιών
-
-Ένα σημαντικό ζήτημα της εξεταστικής μνήμης είναι ο καθορισμός των διεργασιών που εκτελούνταν τη στιγμή που αποκτήθηκε το memory dump. Μπορούμε να χρησιμοποιήσουμε το plugin `pslist` για αυτό το σκοπό:
+**Έλεγχος.** Το `vol -h` τυπώνει πρώτα την έκδοση και μετά τις επιλογές και τα plugins:
 
 ```
-$ python2 vol.py -f sample.mem --profile Win7SP1x64 pslist
-Volatility Foundation Volatility Framework 2.6.1
-Offset(V)          Name                    PID   PPID   Thds     Hnds   Sess  Wow64 Start                          Exit                          
------------------- -------------------- ------ ------ ------ -------- ------ ------ ------------------------------ ------------------------------
-0xfffffa80003a7040 System                    4      0     99      506 ------      0 2023-04-02 14:55:52 UTC+0000                                 
-0xfffffa800159c890 smss.exe                292      4      2       32 ------      0 2023-04-02 14:55:52 UTC+0000                                 
-0xfffffa8002b74b30 csrss.exe               376    360     10      396      0      0 2023-04-02 14:55:53 UTC+0000                                 
-0xfffffa8002bcc850 wininit.exe             440    360      3       79      0      0 2023-04-02 14:55:53 UTC+0000                                 
-0xfffffa8002bd09e0 csrss.exe               448    432     10      191      1      0 2023-04-02 14:55:53 UTC+0000                                 
-0xfffffa8002c2d060 winlogon.exe            496    432      6      116      1      0 2023-04-02 14:55:53 UTC+0000                                 
-0xfffffa8002c67b30 services.exe            544    440     10      196      0      0 2023-04-02 14:55:53 UTC+0000                                 
-0xfffffa8002c7b550 lsass.exe               556    440      6      554      0      0 2023-04-02 14:55:53 UTC+0000                                 
-0xfffffa8002c7cb30 lsm.exe                 564    440     10      146      0      0 2023-04-02 14:55:53 UTC+0000                                 
-0xfffffa8002cdc2c0 svchost.exe             656    544     12      362      0      0 2023-04-02 14:55:54 UTC+0000                                 
-0xfffffa8002caf530 VBoxService.ex          724    544     14      132      0      0 2023-04-02 14:55:54 UTC+0000                                 
+$ vol -h
+Volatility 3 Framework 2.28.2
+usage: vol.exe [-h] [-c CONFIG] [--parallelism [{processes,threads,off}]]
 <SNIPPED>
 ```
 
-Η έξοδος περιλαμβάνει τη μετατόπιση (offset) όπου βρίσκεται η διεργασία μέσα στη μνήμη, το αναγνωριστικό διεργασίας (PID), το όνομα διεργασίας και άλλες λεπτομέρειες όπως το αναγνωριστικό γονικής διεργασίας (PPID), ο αριθμός των νημάτων (threads), ο αριθμός των χειριστηρίων (handles), καθώς και ο χρόνος έναρξης και εξόδου.
+> 💡 **Σύμβολα.** Το Volatility 3 χρειάζεται τον πίνακα συμβόλων του συγκεκριμένου πυρήνα που έχει το dump. Για τα Windows τον κατεβάζει μόνο του από τη Microsoft την πρώτη φορά που συναντά έναν πυρήνα και τον κρατά στην cache. Η πρώτη εκτέλεση λοιπόν θέλει σύνδεση στο Internet και αργεί (θα δείτε μηνύματα `Updating caches` και `Downloading`). Για dumps από Linux και macOS ο πίνακας συμβόλων δίνεται χωριστά, όπως στην [υπόθεση Mr. Robot](MrRobot/README.md).
 
-> 🔤 **Γιατί μετράνε τα PIDs;** Κάθε διεργασία σε Windows έχει μοναδικό PID και γνωστό γονιό. Αν μια διεργασία με όνομα κοινού προγράμματος (π.χ. `svchost.exe`) εκτελείται από λάθος γονιό ή από ύποπτη διαδρομή, αυτό είναι κλασικό σημάδι μεταμφίεσης (masquerading) — μια τεχνική όπου το malware υιοθετεί το όνομα γνωστού συστήματος για να ξεφύγει από την προσοχή.
+> 💡 **Προαιρετικά.** Τα plugins YARA (`windows.vadyarascan`, `yarascan.YaraScan`) θέλουν ένα ακόμα πακέτο: `python -m pip install yara-python` στα Windows ή `pipx inject volatility3 yara-python` στο Linux με `pipx`. Το υπόλοιπο εργαστήριο δεν το χρειάζεται.
 
-Ομοίως, μπορούμε να χρησιμοποιήσουμε το plugin `pstree` για να εμφανίσουμε το δέντρο διεργασιών των εκτελούμενων διεργασιών. Αυτό μπορεί να είναι χρήσιμο για την ταυτοποίηση της γονικής διεργασίας μιας συγκεκριμένης διεργασίας, που μπορεί να βοηθήσει στον εντοπισμό κακόβουλων διεργασιών που προσπαθούν να αποκρύψουν την παρουσία τους μεταμφιεζόμενες ως νόμιμες διεργασίες:
+### Το memory dump
+
+Μπορείτε να συλλέξετε δικό σας dump με το DumpIt ή το FTK Imager ή να κατεβάσετε αυτό που έχω ήδη πάρει από το [https://drive.google.com/file/d/1Gwe4jbv5qXO5WXQ-2p4N24HP6thC7l4Z/view?usp=sharing](https://drive.google.com/file/d/1Gwe4jbv5qXO5WXQ-2p4N24HP6thC7l4Z/view?usp=sharing). Το αρχείο λέγεται `memdump_sample.zip` και, όταν το αποσυμπιέσετε, δίνει το `sample.mem`.
+
+Κάθε εντολή του Volatility 3 έχει την ίδια μορφή: το dump με το `-f` και μετά το plugin. Τα ονόματα των plugins ξεκινούν με το λειτουργικό (`windows.`, `linux.`, `mac.`). Σε αντίθεση με το Volatility 2, δεν υπάρχει `--profile`: το Volatility 3 αναγνωρίζει μόνο του το λειτουργικό.
 
 ```
-$ python2 vol.py -f sample.mem --profile Win7SP1x64 pstree
-Volatility Foundation Volatility Framework 2.6.1
-Name                                                  Pid   PPid   Thds   Hnds Time
--------------------------------------------------- ------ ------ ------ ------ ----
- 0xfffffa8002bcc850:wininit.exe                       440    360      3     79 2023-04-02 14:55:53 UTC+0000
-. 0xfffffa8002c67b30:services.exe                     544    440     10    196 2023-04-02 14:55:53 UTC+0000
-.. 0xfffffa8002d7f830:svchost.exe                     960    544     37    963 2023-04-02 14:55:54 UTC+0000
-.. 0xfffffa8002de4b30:svchost.exe                     320    544     17    402 2023-04-02 14:55:55 UTC+0000
-.. 0xfffffa8002b12410:taskhost.exe                   1816    544     10    161 2023-04-02 15:02:01 UTC+0000
-.. 0xfffffa8002d19b30:svchost.exe                     792    544      8    257 2023-04-02 14:55:54 UTC+0000
-.. 0xfffffa8002dc4960:svchost.exe                     412    544     13    299 2023-04-02 14:55:54 UTC+0000
-.. 0xfffffa8002c36b30:SearchIndexer.                 1820    544     16    662 2023-04-02 14:58:05 UTC+0000
-... 0xfffffa8003222060:SearchProtocol                2716   1820      8    317 2023-04-02 15:02:45 UTC+0000
-... 0xfffffa8003217060:SearchFilterHo                2736   1820      7    105 2023-04-02 15:02:45 UTC+0000
-.. 0xfffffa8002d79b30:svchost.exe                     928    544     21    445 2023-04-02 14:55:54 UTC+0000
-... 0xfffffa80030d7b30:dwm.exe                       2104    928      4     92 2023-04-02 15:02:02 UTC+0000
-.. 0xfffffa8002f07b30:svchost.exe                    1348    544     16    271 2023-04-02 14:55:56 UTC+0000
-.. 0xfffffa8002caf530:VBoxService.ex                  724    544     14    132 2023-04-02 14:55:54 UTC+0000
+vol -f <memory dump> <plugin> [επιλογές του plugin]
+```
+
+### Αναγνώριση του συστήματος
+
+Το plugin `windows.info` κάνει τη δουλειά του `imageinfo` του Volatility 2. Βρίσκει τον πυρήνα των Windows μέσα στο dump και τυπώνει την έκδοσή του:
+
+```
+$ vol -f sample.mem windows.info
+Volatility 3 Framework 2.28.2
+
+Variable	Value
+
+Kernel Base	0xf80002603000
+DTB	0x187000
+Is64Bit	True
+IsPAE	False
+layer_name	0 WindowsIntel32e
+memory_layer	1 FileLayer
+KdVersionBlock	0xf800027f4068
+Major/Minor	33036.65506
+MachineType	19597
+KeNumberProcessors	0
+SystemTime	2023-04-02 15:04:02+00:00
+NtSystemRoot	C:\Windows
+NtMajorVersion	6
+NtMinorVersion	1
 <SNIPPED>
 ```
 
-> 💡 **Συμβουλή ανάγνωσης:** Το `pstree` δείχνει τη σχέση γονέα-θυγατρός με την εσοχή (`.`, `..`, `...`). Τα κανονικά Windows προγράμματα έχουν προβλέψιμους γονείς (π.χ. οι υπηρεσίες προέρχονται από `services.exe`). Αν βλέπετε μια γνωστή διεργασία να έχει ως γονιά κάτι ασυνήθιστο — ή μια διεργασία άγνωστου προγράμματος να γεννιέται από έναν θεσμικό γονιά — αυτό αξίζει περαιτέρω έρευνα.
+Τα `NtMajorVersion 6` και `NtMinorVersion 1` σημαίνουν Windows 7, 64 bit. Κάποιες τιμές όμως δεν βγάζουν νόημα: υπολογιστής με `KeNumberProcessors 0`, δηλαδή χωρίς επεξεργαστή, και `Major/Minor` ίσο με `33036.65506`. Κρατήστε το στο μυαλό σας και πάμε στις διεργασίες.
 
-### Απαρίθμηση Δικτυακών Συνδέσεων
+### Απαρίθμηση εκτελούμενων διεργασιών
 
-Για να απαριθμήσουμε τις ενεργές δικτυακές συνδέσεις τη στιγμή της απόκτησης του memory dump, μπορούμε να χρησιμοποιήσουμε το plugin `netscan`:
+Το plugin `windows.pslist` διατρέχει τη λίστα ενεργών διεργασιών του πυρήνα:
 
 ```
-$ python2 vol.py -f sample.mem --profile Win7SP1x64 netscan
-Volatility Foundation Volatility Framework 2.6.1
-Offset(P)          Proto    Local Address                  Foreign Address      State            Pid      Owner          Created
-0x9c6010           UDPv4    0.0.0.0:0                      *:*                                   320      svchost.exe    2023-04-02 14:56:00 UTC+0000
-0x9c6010           UDPv6    :::0                           *:*                                   320      svchost.exe    2023-04-02 14:56:00 UTC+0000
-0x1176b90          UDPv4    0.0.0.0:3702                   *:*                                   1348     svchost.exe    2023-04-02 14:56:06 UTC+0000
-0x1176b90          UDPv6    :::3702                        *:*                                   1348     svchost.exe    2023-04-02 14:56:06 UTC+0000
-0xa34d90           TCPv4    0.0.0.0:49154                  0.0.0.0:0            LISTENING        960      svchost.exe    
-0xa34d90           TCPv6    :::49154                       :::0                 LISTENING        960      svchost.exe    
-0xcf68a0           TCPv6    -:0                            38f8:d702:80fa:ffff:38f8:d702:80fa:ffff:0 CLOSED           3        ?)????       
-0x18595e0          UDPv4    0.0.0.0:3702                   *:*                                   1348     svchost.exe    2023-04-02 14:56:06 UTC+0000
-0x18595e0          UDPv6    :::3702                        *:*                                   1348     svchost.exe    2023-04-02 14:56:06 UTC+0000
-0x2e50650          UDPv4    0.0.0.0:5355                   *:*                                   320      svchost.exe    2023-04-02 14:56:03 UTC+0000
+$ vol -f sample.mem windows.pslist
+Volatility 3 Framework 2.28.2
+
+PID	PPID	ImageFileName	Offset(V)	Threads	Handles	SessionId	Wow64	CreateTime	ExitTime	File output
+
+```
+
+Άδειο. Σύστημα Windows χωρίς καμία διεργασία δεν υπάρχει, άρα το πρόβλημα είναι στην ανάλυση και όχι στο σύστημα. Το `windows.psscan` βρίσκει διεργασίες με άλλον τρόπο: δεν ακολουθεί τη λίστα του πυρήνα, σαρώνει όλο το dump για δομές διεργασιών:
+
+```
+$ vol -f sample.mem windows.psscan
+Volatility 3 Framework 2.28.2
+
+PID	PPID	ImageFileName	Offset(V)	Threads	Handles	SessionId	Wow64	CreateTime	ExitTime	File output
+
+556	440	lsass.exe	0x349550	6	554	0	False	2023-04-02 14:55:53.000000 UTC	N/A	Disabled
+544	440	services.exe	0x4c7b30	10	196	0	False	2023-04-02 14:55:53.000000 UTC	N/A	Disabled
+2660	2128	DumpIt.exe	0x7ec060	2	51	1	True	2023-04-02 15:03:59.000000 UTC	N/A	Disabled
 <SNIPPED>
 ```
 
-Η παραπάνω έξοδος εμφανίζει πληροφορίες για τις συνδέσεις, συμπεριλαμβανομένου του πρωτοκόλλου, των τοπικών και απομακρυσμένων διευθύνσεων και θυρών, της τρέχουσας κατάστασης, του PID, του κατόχου και του χρόνου δημιουργίας. Αυτό είναι παρόμοιο με αυτό που θα προκύπτει εκτελώντας το `netstat` σε Linux.
-
-> 📚 **Τι ψάχνουμε εδώ;** Συνδέσεις σε ύποπτες θύρες, εξερχόμενες συνδέσεις προς άγνωστες διευθύνσεις ή διεργασίες που δεν πρέπει να έχουν δικτυακή δραστηριότητα. Στο παραπάνω παράδειγμα, η εγγραφή με την περίεργη κατάσταση `CLOSED` και κατόχο `?)????` προσελκύει το βλέμμα: συχνά σημαίνει ότι η διεργασία που ανήκε δεν είναι πλέον διαθέσιμη ή ότι τα δεδομένα ήταν ελαφρώς κατεστραμμένα — μια κατάσταση που ίδια καθ' αυτή μπορεί να είναι ένδειξη κακόβουλης δραστηριότητας που προσπάθησε να σβήσει τα ίχνη της.
-
-### Απαρίθμηση Μεταβλητών Περιβάλλοντος
-
-Αν θέλουμε να δούμε μια λίστα μεταβλητών περιβάλλοντος (environment variables) τη στιγμή που αποκτήθηκε το memory dump, μπορούμε να χρησιμοποιήσουμε το plugin `envars`. Αυτό μπορεί να βοηθήσει στην ταυτοποίηση τυχόν μεταβλητών περιβάλλοντος που ενδέχεται να έχουν οριστεί από malware:
+Οι διεργασίες είναι εκεί. Το Volatility διάβασε σωστά το dump, αλλά ψάχνει τον πυρήνα σε λάθος σημείο. Το `windows.modscan` σαρώνει για τη λίστα modules του πυρήνα, όπου είναι γραμμένο πού ξεκινά κάθε driver:
 
 ```
-$ python2 vol.py -f sample.mem --profile Win7SP1x64 envars
-Volatility Foundation Volatility Framework 2.6.1
-Pid      Process              Block              Variable                       Value
--------- -------------------- ------------------ ------------------------------ -----
-     292 smss.exe             0x0000000000211320 Path                           C:\Windows\System32
-     292 smss.exe             0x0000000000211320 SystemDrive                    C:
-     292 smss.exe             0x0000000000211320 SystemRoot                     C:\Windows
-     376 csrss.exe            0x0000000000261320 ComSpec                        C:\Windows\system32\cmd.exe
-     376 csrss.exe            0x0000000000261320 FP_NO_HOST_CHECK               NO
-     376 csrss.exe            0x0000000000261320 NUMBER_OF_PROCESSORS           4
-     376 csrss.exe            0x0000000000261320 OS                             Windows_NT
-     376 csrss.exe            0x0000000000261320 Path                           C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\
-     376 csrss.exe            0x0000000000261320 PATHEXT                        .COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+$ vol -f sample.mem windows.modscan | Select-String "ntoskrnl|hal.dll"      # Linux: | grep -E "ntoskrnl|hal.dll"
+
+0xff9e0e0	0xf8000264c000	0x5ea000	ntoskrnl.exe	\SystemRoot\system32\ntoskrnl.exe	Disabled
+0xffa4940	0xf80002603000	0x49000	hal.dll	\SystemRoot\system32\hal.dll	Disabled
+```
+
+Ο πυρήνας (`ntoskrnl.exe`) ξεκινά στη `0xf8000264c000`. Η διεύθυνση που διάλεξε το Volatility, η `0xf80002603000`, είναι η αρχή του `hal.dll`, του module που είναι φορτωμένο ακριβώς πριν από τον πυρήνα (`0xf80002603000 + 0x49000 = 0xf8000264c000`). Το Volatility ψάχνει την υπογραφή αποσφαλμάτωσης του πυρήνα. Ξεκινώντας από το `hal.dll` έπεσε πάνω στον πυρήνα που ακολουθεί και κράτησε τη λάθος αρχή. Από εκεί και πέρα διάβασε κάθε δομή του πυρήνα σε λάθος θέση. Έτσι εξηγούνται οι μηδέν επεξεργαστές και η άδεια λίστα διεργασιών.
+
+> 📚 **Γιατί μας ενδιαφέρει;** Τα αυτόματα εργαλεία κάνουν υποθέσεις, και μια υπόθεση που αποτυγχάνει δεν βγάζει πάντα σφάλμα. Εδώ το Volatility δεν παραπονέθηκε: ανέφερε πυρήνα και επέστρεψε άδειο πίνακα. Ελέγχετε πάντα αν τα πρώτα αποτελέσματα στέκουν (ένα Windows έχει διεργασίες, επεξεργαστή και λογική έκδοση). Όταν κάτι δεν ταιριάζει, επιβεβαιώστε το με plugin που δουλεύει με άλλον τρόπο, όπως κάναμε με το `psscan`.
+
+Τη σωστή διεύθυνση τη δίνουμε στο Volatility με αρχείο ρυθμίσεων. Πρώτα αποθηκεύουμε τις ρυθμίσεις που έφτιαξε μόνο του:
+
+```
+vol -f sample.mem --save-config config.json windows.info
+```
+
+Το `config.json` γράφει τη διεύθυνση του πυρήνα ως δεκαδικό αριθμό, σε δύο κλειδιά (`kernel.offset` και `kernel.layer_name.kernel_virtual_offset`). Μετατρέπουμε τις δύο διευθύνσεις με την Python και αντικαθιστούμε τη λάθος με τη σωστή:
+
+```
+$ python -c "print(0xf80002603000, 0xf8000264c000)"
+272678923546624 272678923845632
+```
+
+```powershell
+# Windows (PowerShell)
+(Get-Content config.json) -replace '272678923546624', '272678923845632' | Set-Content config.json
+```
+
+```bash
+# Linux
+sed -i 's/272678923546624/272678923845632/g' config.json
+```
+
+Από εδώ και πέρα κάθε εντολή παίρνει και το `-c config.json`. Το `windows.info` δείχνει τώρα τον πυρήνα στη `0xf8000264c000`, 4 επεξεργαστές και έκδοση `15.7601` (Windows 7 SP1, build `7601.17514`), και το `windows.pslist` δουλεύει:
+
+```
+$ vol -c config.json -f sample.mem windows.pslist
+Volatility 3 Framework 2.28.2
+
+PID	PPID	ImageFileName	Offset(V)	Threads	Handles	SessionId	Wow64	CreateTime	ExitTime	File output
+
+4	0	System	0xfa80003a7040	99	506	N/A	False	2023-04-02 14:55:52.000000 UTC	N/A	Disabled
+292	4	smss.exe	0xfa800159c890	2	32	N/A	False	2023-04-02 14:55:52.000000 UTC	N/A	Disabled
+376	360	csrss.exe	0xfa8002b74b30	10	396	0	False	2023-04-02 14:55:53.000000 UTC	N/A	Disabled
+440	360	wininit.exe	0xfa8002bcc850	3	79	0	False	2023-04-02 14:55:53.000000 UTC	N/A	Disabled
+448	432	csrss.exe	0xfa8002bd09e0	10	191	1	False	2023-04-02 14:55:53.000000 UTC	N/A	Disabled
+496	432	winlogon.exe	0xfa8002c2d060	6	116	1	False	2023-04-02 14:55:53.000000 UTC	N/A	Disabled
+544	440	services.exe	0xfa8002c67b30	10	196	0	False	2023-04-02 14:55:53.000000 UTC	N/A	Disabled
+556	440	lsass.exe	0xfa8002c7b550	6	554	0	False	2023-04-02 14:55:53.000000 UTC	N/A	Disabled
+564	440	lsm.exe	0xfa8002c7cb30	10	146	0	False	2023-04-02 14:55:53.000000 UTC	N/A	Disabled
+656	544	svchost.exe	0xfa8002cdc2c0	12	362	0	False	2023-04-02 14:55:54.000000 UTC	N/A	Disabled
 <SNIPPED>
 ```
 
-> 📚 **Γιατί μετράνε οι μεταβλητές περιβάλλοντος;** Είναι μια "ήσυχη" θέση για αποθήκευση δεδομένων που όμως παραμένει μόνιμα μέσα στη διεργασία: κάθε διεργασία κληρονομεί τις μεταβλητές του περιβάλλοντός της. Μπορεί να βρείτε εδώ κλειδιά, διευθύνσεις ή μη συνηθισμένες τιμές που άφησε πίσω του κάποιο κακόβουλο πρόγραμμα ή που χρησιμοποίησε κάποιος χρήστης για να κρύψει πληροφορίες.
+Για κάθε διεργασία βλέπουμε το αναγνωριστικό της (PID), το αναγνωριστικό της γονικής (PPID), το όνομα, τη θέση της δομής της στη μνήμη, τον αριθμό νημάτων (threads) και χειριστηρίων (handles) και τις ώρες έναρξης και τερματισμού.
 
-### Άλλα Plugins
+> 🔤 **Γιατί μετράνε τα PIDs;** Κάθε διεργασία στα Windows έχει μοναδικό PID και γνωστό γονιό. Αν μια διεργασία με όνομα κοινού προγράμματος (π.χ. `svchost.exe`) έχει λάθος γονιό ή τρέχει από ύποπτη διαδρομή, έχουμε κλασικό σημάδι μεταμφίεσης (masquerading): το malware δανείζεται το όνομα ενός γνωστού προγράμματος για να μην τραβήξει την προσοχή.
 
-Επιπλέον των plugins που αναφέρθηκαν παραπάνω, το Volatility έχει μια ευρεία γκάμα άλλων plugins που μπορούν να χρησιμοποιηθούν για την ανάλυση memory dumps. Μπορείτε να απαριθμήσετε τα διαθέσιμα plugins χρησιμοποιώντας την επιλογή `-h`:
+Το `windows.pstree` δείχνει τις ίδιες διεργασίες ως δέντρο. Κάθε `*` σημαίνει ένα επίπεδο κάτω από τον γονιό. Έτσι βλέπουμε αμέσως ποιος ξεκίνησε ποιον και εντοπίζουμε διεργασίες που μεταμφιέζονται σε νόμιμες:
 
 ```
-$ python2 vol.py -f sample.mem --profile Win7SP1x64 -h
-<SNIPPED>
-Supported Plugin Commands:
+$ vol -c config.json -f sample.mem windows.pstree
+Volatility 3 Framework 2.28.2
 
-		amcache        	Print AmCache information
-		atoms          	Print session and window station atom tables
-		atomscan       	Pool scanner for atom tables
-		auditpol       	Prints out the Audit Policies from HKLM\SECURITY\Policy\PolAdtEv
-		bigpools       	Dump the big page pools using BigPagePoolScanner
-		bioskbd        	Reads the keyboard buffer from Real Mode memory
-		cachedump      	Dumps cached domain hashes from memory
-		callbacks      	Print system-wide notification routines
-		clipboard      	Extract the contents of the windows clipboard
-		cmdline        	Display process command-line arguments
-		cmdscan        	Extract command history by scanning for _COMMAND_HISTORY
-		consoles       	Extract command history by scanning for _CONSOLE_INFORMATION
-		crashinfo      	Dump crash-dump information
-		deskscan       	Poolscaner for tagDESKTOP (desktops)
-		devicetree     	Show device tree
-		dlldump        	Dump DLLs from a process address space
+PID	PPID	ImageFileName	Offset(V)	Threads	Handles	SessionId	Wow64	CreateTime	ExitTime	Audit	Cmd	Path
+
+4	0	System	0xfa80003a7040	99	506	N/A	False	2023-04-02 14:55:52.000000 UTC	N/A	-	-	-
+* 292	4	smss.exe	0xfa800159c890	2	32	N/A	False	2023-04-02 14:55:52.000000 UTC	N/A	\Device\HarddiskVolume2\Windows\System32\smss.exe	<SNIPPED>
+440	360	wininit.exe	0xfa8002bcc850	3	79	0	False	2023-04-02 14:55:53.000000 UTC	N/A	\Device\HarddiskVolume2\Windows\System32\wininit.exe	<SNIPPED>
+* 544	440	services.exe	0xfa8002c67b30	10	196	0	False	2023-04-02 14:55:53.000000 UTC	N/A	\Device\HarddiskVolume2\Windows\System32\services.exe	<SNIPPED>
+** 928	544	svchost.exe	0xfa8002d79b30	21	445	0	False	2023-04-02 14:55:54.000000 UTC	N/A	\Device\HarddiskVolume2\Windows\System32\svchost.exe	<SNIPPED>
+*** 2104	928	dwm.exe	0xfa80030d7b30	4	92	1	False	2023-04-02 15:02:02.000000 UTC	N/A	\Device\HarddiskVolume2\Windows\System32\dwm.exe	<SNIPPED>
+** 1820	544	SearchIndexer.	0xfa8002c36b30	16	662	0	False	2023-04-02 14:58:05.000000 UTC	N/A	\Device\HarddiskVolume2\Windows\System32\SearchIndexer.exe	<SNIPPED>
+*** 2736	1820	SearchFilterHo	0xfa8003217060	7	105	0	False	2023-04-02 15:02:45.000000 UTC	N/A	\Device\HarddiskVolume2\Windows\System32\SearchFilterHost.exe	<SNIPPED>
 <SNIPPED>
 ```
 
-Μπορείτε να εξερευνήσετε την πλήρη γκάμα των διαθέσιμων plugins και τις λειτουργίες τους στο wiki αναφοράς εντολών του Volatility, το οποίο είναι διαθέσιμο στο [https://github.com/volatilityfoundation/volatility/wiki/Command-Reference](https://github.com/volatilityfoundation/volatility/wiki/Command-Reference).
+> 💡 **Συμβουλή ανάγνωσης:** Τα κανονικά προγράμματα των Windows έχουν προβλέψιμους γονείς, π.χ. οι υπηρεσίες ξεκινούν από το `services.exe`. Μια γνωστή διεργασία με ασυνήθιστο γονιό, ή ένα άγνωστο πρόγραμμα κάτω από διεργασία του συστήματος, θέλει διερεύνηση.
 
-> 💡 **Συμβουλή:** Μερικά ιδιαίτερα χρήσιμα plugins για αρχάριους, εκτός από τα παραπάνω, είναι το `cmdline` (τι εντολές δόθηκαν σε κάθε διεργασία), το `clipboard` (περιεχόμενο προχείρου), το `cmdscan`/`consoles` (ιστορικό εντολών του command prompt) και το `dlllist` (βιβλιοθήκες που φορτώνονται από κάθε διεργασία). Ξεκινήστε πάντα από τις βασικές λίστες (`pslist`, `netscan`, `cmdline`) πριν προχωρήσετε σε πιο εξειδικευμένα plugins.
+> 💡 Για μεγάλους πίνακες βοηθούν δύο πράγματα. Το `vol -r csv ... > out.csv` γράφει την έξοδο σε CSV, που ανοίγει σε λογιστικό φύλλο. Το `| Select-String "όνομα"` (PowerShell) ή `| grep "όνομα"` (Linux) κρατά μόνο τις γραμμές που σας ενδιαφέρουν.
+
+### Απαρίθμηση δικτυακών συνδέσεων
+
+Τις συνδέσεις και τις θύρες σε αναμονή τη στιγμή του dump τις δίνει το `windows.netscan`:
+
+```
+$ vol -c config.json -f sample.mem windows.netscan
+Volatility 3 Framework 2.28.2
+
+Offset	Proto	LocalAddr	LocalPort	ForeignAddr	ForeignPort	State	PID	Owner	Created
+
+0x9c6010	UDPv4	0.0.0.0	0	*	0		320	svchost.exe	2023-04-02 14:56:00.000000 UTC
+0x9c6010	UDPv6	::	0	*	0		320	svchost.exe	2023-04-02 14:56:00.000000 UTC
+0xa24ecf0	TCPv4	-	49158	204.79.197.203	443	CLOSED	472	dllhost.exe	-
+0xa34d90	TCPv4	0.0.0.0	49154	0.0.0.0	0	LISTENING	960	svchost.exe	-
+0xa34d90	TCPv6	::	49154	::	0	LISTENING	960	svchost.exe	-
+0x1176b90	UDPv4	0.0.0.0	3702	*	0		1348	svchost.exe	2023-04-02 14:56:06.000000 UTC
+0x2e19540	TCPv4	0.0.0.0	49152	0.0.0.0	0	LISTENING	440	wininit.exe	-
+<SNIPPED>
+```
+
+Βλέπουμε πρωτόκολλο, τοπική και απομακρυσμένη διεύθυνση και θύρα, κατάσταση, διεργασία-ιδιοκτήτη και ώρα δημιουργίας, κάτι σαν το `netstat` σε ζωντανό σύστημα. Το `netscan` σαρώνει όπως το `psscan`, γι' αυτό βρίσκει και συνδέσεις που έχουν κλείσει. Η σύνδεση `CLOSED` προς το `204.79.197.203:443` ανήκει στο `dllhost.exe` με PID 472. Στο `windows.pslist` η διεργασία αυτή έχει ώρα τερματισμού 15:04:04: τελείωσε ενώ το DumpIt (ξεκίνησε στις 15:03:59) έγραφε ακόμα το dump, αλλά τα ίχνη της έμεναν στη μνήμη.
+
+> 📚 **Τι ψάχνουμε εδώ;** Συνδέσεις σε ύποπτες θύρες, εξερχόμενες συνδέσεις προς άγνωστες διευθύνσεις και διεργασίες που δεν έχουν λόγο να μιλούν στο δίκτυο.
+
+### Απαρίθμηση μεταβλητών περιβάλλοντος
+
+Τις μεταβλητές περιβάλλοντος κάθε διεργασίας τις δίνει το `windows.envars`. Εκεί μπορεί να φανούν μεταβλητές που όρισε κάποιο malware:
+
+```
+$ vol -c config.json -f sample.mem windows.envars
+Volatility 3 Framework 2.28.2
+
+PID	Process	Block	Variable	Value
+
+292	smss.exe	0x211430	Path	C:\Windows\System32
+292	smss.exe	0x211430	SystemDrive	C:
+292	smss.exe	0x211430	SystemRoot	C:\Windows
+376	csrss.exe	0x2618f0	ComSpec	C:\Windows\system32\cmd.exe
+376	csrss.exe	0x2618f0	FP_NO_HOST_CHECK	NO
+376	csrss.exe	0x2618f0	NUMBER_OF_PROCESSORS	4
+376	csrss.exe	0x2618f0	OS	Windows_NT
+376	csrss.exe	0x2618f0	Path	C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\
+376	csrss.exe	0x2618f0	PATHEXT	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+<SNIPPED>
+```
+
+Με `--pid <PID>` βλέπετε τις μεταβλητές μίας μόνο διεργασίας.
+
+> 📚 **Γιατί μετράνε οι μεταβλητές περιβάλλοντος;** Κάθε διεργασία κληρονομεί το περιβάλλον του γονιού της και το κρατά όσο τρέχει. Εκεί μπορεί να βρείτε κλειδιά, διευθύνσεις ή ασυνήθιστες τιμές που άφησε ένα κακόβουλο πρόγραμμα ή που έβαλε ένας χρήστης για να κρύψει πληροφορίες.
+
+### Άλλα plugins
+
+Το `vol -h` δείχνει όλα τα plugins και το `vol <plugin> -h` τις επιλογές ενός plugin:
+
+```
+$ vol -h
+<SNIPPED>
+    windows.cmdline.CmdLine
+                        Lists process command line arguments.
+    windows.dlllist.DllList
+                        Lists the loaded DLLs in a particular windows memory
+                        image.
+    windows.dumpfiles.DumpFiles
+                        Dumps cached file contents from Windows memory
+                        samples.
+    windows.filescan.FileScan
+                        Scans for file objects present in a particular windows
+                        memory image.
+    windows.memmap.Memmap
+                        Prints the memory map
+<SNIPPED>
+```
+
+Ολόκληρη η λίστα, με περιγραφή για κάθε plugin, βρίσκεται στην [τεκμηρίωση του Volatility 3](https://volatility3.readthedocs.io/en/latest/). Αν διαβάσετε παλιότερους οδηγούς γραμμένους για το Volatility 2, ο πίνακας δείχνει την αντιστοιχία:
+
+| Volatility 2 | Volatility 3 |
+|---|---|
+| `imageinfo`, `kdbgscan` | `windows.info` |
+| `pslist`, `psscan`, `pstree` | `windows.pslist`, `windows.psscan`, `windows.pstree` |
+| `cmdline`, `envars`, `dlllist` | `windows.cmdline`, `windows.envars`, `windows.dlllist` |
+| `netscan` | `windows.netscan` |
+| `filescan`, `dumpfiles` | `windows.filescan`, `windows.dumpfiles` |
+| `memdump` | `windows.memmap --dump` |
+| `cmdscan`, `consoles` | `windows.cmdscan`, `windows.consoles` (μόνο σε νεότερα Windows, στα Windows 7 αποτυγχάνουν) |
+| `hashdump` | `windows.hashdump` |
+| `clipboard`, `iehistory` | Δεν υπάρχουν. Ψάχνουμε το κείμενο στη μνήμη της διεργασίας ή σε όλο το dump (δείτε τις υποδείξεις των ασκήσεων) |
+
+> 💡 **Από πού να ξεκινήσετε:** `windows.pslist` και `windows.pstree` (τι έτρεχε), `windows.cmdline` (πώς ξεκίνησε κάθε πρόγραμμα), `windows.netscan` (ποιος μιλούσε με ποιον) και `windows.dlllist` (ποιες βιβλιοθήκες φόρτωσε κάθε διεργασία). Περάστε σε πιο εξειδικευμένα plugins αφού δείτε αυτές τις λίστες.
 
 ## Συμπέρασμα
 
@@ -277,6 +378,12 @@ Supported Plugin Commands:
 
 Οι μυστικές πληροφορίες που αναζητάτε έχουν τη μορφή μιας flag με μορφή `flag{xxxx}`, όπου το `xxxx` αντιπροσωπεύει ένα σύνολο αλφαριθμητικών χαρακτήρων που αποτελούν τη flag. Υπάρχουν συνολικά 5 flags που πρέπει να βρείτε. Καλή επιτυχία!
 
-> 💡 **Συμβουλή προσέγγισης:** Αντιστοιχίστε κάθε από τις 5 υποθέσεις με το κατάλληλο plugin που δείξαμε παραπάνω (π.χ. πρόχειρο → `clipboard`, εντολές → `cmdline` ή `cmdscan`, μεταβλητές περιβάλλοντος → `envars`). Για την αναζήτηση στο Internet και το MSPaint, θα χρειαστείτε plugins που δεν δείξαμε στο συγκεκριμένο εργαστήριο — ρίξτε μια ματιά στην αναφορά εντολών του Volatility παραπάνω.
+> 💡 **Υποδείξεις για το Volatility 3.** Το dump της άσκησης έχει το ίδιο πρόβλημα με το `sample.mem`: το `windows.pslist` μένει άδειο μέχρι να δώσετε στο Volatility τη σωστή διεύθυνση του πυρήνα. Βρείτε τη με το `windows.modscan` και διορθώστε το `config.json` όπως παραπάνω (σε αυτό το dump οι αριθμοί είναι άλλοι). Κάθε υπόθεση θέλει διαφορετική προσέγγιση:
+>
+> - Μεταβλητή περιβάλλοντος: `windows.envars`.
+> - Εντολή: το `windows.cmdline` δείχνει πώς ξεκίνησε κάθε πρόγραμμα, όχι τι πληκτρολογήθηκε μέσα στο `cmd.exe`. Τα `windows.consoles` και `windows.cmdscan` δεν υποστηρίζουν Windows 7, οπότε ψάξτε τη μνήμη της διεργασίας `cmd.exe` με `windows.vadregexscan --pid <PID> --pattern <regex>`. Η κονσόλα κρατά το κείμενο σε UTF-16, όπου κάθε χαρακτήρα ακολουθεί ένα μηδενικό byte: π.χ. το `--pattern "e\x00c\x00h\x00o\x00"` βρίσκει το `echo`.
+> - Αναζήτηση στο Internet: το Volatility 3 δεν έχει plugin για το ιστορικό του browser. Ψάξτε τη μνήμη των διεργασιών του Internet Explorer με το `windows.vadregexscan`.
+> - MSPaint: εξαγάγετε τη μνήμη του `mspaint.exe` με `windows.memmap --pid <PID> --dump` και ανοίξτε το `.dmp` στο GIMP ως *Raw image data*. Αλλάζετε πλάτος και offset μέχρι να φανεί η ζωγραφιά.
+> - Πρόχειρο: το Volatility 3 δεν έχει plugin για το clipboard. Το περιεχόμενό του βρίσκεται στη μνήμη του πυρήνα, έξω από κάθε διεργασία, οπότε ψάξτε κείμενο σε όλο το dump: `strings` στο Linux (`strings -el` για UTF-16) ή το [Strings](https://learn.microsoft.com/sysinternals/downloads/strings) της Sysinternals στα Windows.
 
 Το memory dump μπορεί να ληφθεί από το [https://drive.google.com/file/d/1Gm7huRq0aa1is1dv0LqJcABcRYlS-Sqn/view?usp=sharing](https://drive.google.com/file/d/1Gm7huRq0aa1is1dv0LqJcABcRYlS-Sqn/view?usp=sharing).

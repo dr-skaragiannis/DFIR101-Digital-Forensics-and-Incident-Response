@@ -45,193 +45,302 @@ As a result, the memory dump file will be saved in the same directory where the 
 
 Analyzing memory dumps can provide valuable information about the state of a system at the time of memory dump acquisition, such as running processes, network connections, user credentials, browser history, encryption keys, any anything else that might have been present in the memory at the time of its acquisition, including any artifacts that may have been left by malware. This is especially useful in case of file-less malware that tend to reside inside the memory.
 
-Enter [Volatility](https://github.com/volatilityfoundation/volatility), the tool we'll be using to analyze memory dumps. It is a must-have memory forensics tool in your digital forensics toolkit, is open-source, written in Python, is a popular choice for analyzing memory dumps and widely used by forensic investigators.
+Enter [Volatility 3](https://github.com/volatilityfoundation/volatility3), the tool we'll be using to analyze memory dumps. It is open-source, written in Python, and the standard memory forensics framework used by investigators.
 
-> Note: Before we proceed with the installation, make sure that you have Python 2 installed on your system.
+> ⚠️ **Volatility 3 only.** This lab and the [Mr. Robot case](MrRobot/README.md) use **Volatility 3**. Volatility 2 runs on Python 2, which reached end of life on 1 January 2020, and it is no longer developed. Do not install Python 2 or Volatility 2. The only exception in Lab 08 is the [MemLabs walkthrough](MemLabs/README.md), which uses the standalone Volatility 2.6 executable for Windows (no Python needed) and explains why. The examples below were run with Volatility 3 Framework **2.28.2**.
 
-To install Volatility, open a terminal and run the following commands:
+### Installing Volatility 3
 
-```
-git clone https://github.com/volatilityfoundation/volatility.git && cd volatility
-sudo python2 setup.py install
-sudo pip2 install pycryptodome
-```
+Volatility 3 needs **Python 3.8 or newer**. The commands below follow the official installation instructions ([Volatility 3 README, "Installing"](https://github.com/volatilityfoundation/volatility3#installing)), which install the release published on PyPI. The installer adds a command called `vol`.
 
-These commands will clone the Volatility repository from GitHub, and install the tool and its dependencies. 
+**Windows**
 
-To verify that Volatility is installed correctly, you can run the command `python2 vol.py` in the terminal, which should produce output similar to the following:
+1. Install Python 3 from [python.org](https://www.python.org/downloads/windows/). In the first screen of the installer, tick **Add python.exe to PATH**. You can also install it from PowerShell with `winget install Python.Python.3.12`.
+2. Open a new PowerShell window and run:
+   ```powershell
+   python -m pip install volatility3==2.28.2
+   vol -h
+   ```
+3. If PowerShell says that `vol` is not recognized, the Python `Scripts` folder is not on your PATH. `pip` prints that folder in a warning during the installation (`WARNING: The script vol.exe is installed in '...' which is not on PATH`). Add it for the current session with `$env:Path += ";<that folder>"`, or reinstall Python with the PATH option ticked.
 
-```
-$ python2 vol.py 
-Volatility Foundation Volatility Framework 2.6.1
-*** Failed to import volatility.plugins.malware.apihooks (NameError: name 'distorm3' is not defined)
-*** Failed to import volatility.plugins.malware.threads (NameError: name 'distorm3' is not defined)
-*** Failed to import volatility.plugins.mac.apihooks_kernel (ImportError: No module named distorm3)
-*** Failed to import volatility.plugins.mac.check_syscall_shadow (ImportError: No module named distorm3)
-*** Failed to import volatility.plugins.ssdt (NameError: name 'distorm3' is not defined)
-*** Failed to import volatility.plugins.mac.apihooks (ImportError: No module named distorm3)
-ERROR   : volatility.debug    : You must specify something to do (try -h)
-```
+**Ubuntu / Debian**
 
-The import errors above indicate that the `distorm3` package is missing, but you can ignore them as we don't need that package for this lab. However, if you want to fix the errors, you can manually install the `distorm3` package.
+Recent Ubuntu (23.04 and later) and Debian (12 and later) do not let `pip` install into the system Python (error `externally-managed-environment`). Use `pipx`, which puts each tool in its own environment:
 
-Now that we have installed volatility, the next step should be to get a memory dump to analyze. You can either use DumpIt or FTK Imager to collect one, or if you prefer, you can download the dump I've already acquired from [https://drive.google.com/file/d/1Gwe4jbv5qXO5WXQ-2p4N24HP6thC7l4Z/view?usp=sharing](https://drive.google.com/file/d/1Gwe4jbv5qXO5WXQ-2p4N24HP6thC7l4Z/view?usp=sharing).
-
-To provide our memory dump file as input to Volatility, we can use the `-f` option (remember to provide the full path to the dump file if it's not in the current directory):
-
-```
-$ python2 vol.py -f /path/to/smaple.mem
+```bash
+sudo apt update
+sudo apt install -y pipx
+pipx ensurepath
+pipx install volatility3==2.28.2
 ```
 
-To begin our analysis, the first step is to identify the profile of the system that the dump was taken from. This can be done using the `imageinfo` plugin in Volatility, which will display information about the system's architecture, operating system version, and service pack level, among other details:
+Close the terminal and open a new one, so that `~/.local/bin` is on your PATH, then check with `vol -h`.
 
-```
-$ python2 vol.py -f sample.mem imageinfo
-Volatility Foundation Volatility Framework 2.6.1
-INFO    : volatility.debug    : Determining profile based on KDBG search...
-          Suggested Profile(s) : Win7SP1x64, Win7SP0x64, Win2008R2SP0x64, Win2008R2SP1x64_24000, Win2008R2SP1x64_23418, Win2008R2SP1x64, Win7SP1x64_24000, Win7SP1x64_23418
-                     AS Layer1 : WindowsAMD64PagedMemory (Kernel AS)
-                     AS Layer2 : FileAddressSpace (/home/w/tools/volatility/sample.mem)
-                      PAE type : No PAE
-                           DTB : 0x187000L
-                          KDBG : 0xf8000283d0a0L
-          Number of Processors : 4
-     Image Type (Service Pack) : 1
-                KPCR for CPU 0 : 0xfffff8000283ed00L
-                KPCR for CPU 1 : 0xfffff880009eb000L
-                KPCR for CPU 2 : 0xfffff88002ea9000L
-                KPCR for CPU 3 : 0xfffff88002f1f000L
-             KUSER_SHARED_DATA : 0xfffff78000000000L
-           Image date and time : 2023-04-02 15:04:02 UTC+0000
-     Image local date and time : 2023-04-02 20:04:02 +0500
+**Other Linux distributions**
+
+Install `pipx` with your package manager and continue as on Ubuntu:
+
+| Distribution | Command |
+|---|---|
+| Fedora | `sudo dnf install pipx` |
+| Arch / Manjaro | `sudo pacman -S python-pipx` |
+
+```bash
+pipx ensurepath
+pipx install volatility3==2.28.2
+vol -h
 ```
 
-Based on the output above, we can see that there are multiple suggested profiles. The first one is usually the correct one to use, which in this case is `Win7SP1x64`. We'll be specifying this profile in our next commands.
+Without `pipx`, a virtual environment works on any distribution (on Debian/Ubuntu install `python3-venv` first):
 
-> 💡 We specify the profile in Volatility to help the tool determine the proper memory layout, the operating system and service pack version on the system where the memory was captured from. This information is necessary for the tool to properly analyze the memory dump.
+```bash
+python3 -m venv ~/vol3
+~/vol3/bin/pip install volatility3==2.28.2
+~/vol3/bin/vol -h
+```
+
+**Check the installation.** `vol -h` should start with the version line and list the plugins:
+
+```
+$ vol -h
+Volatility 3 Framework 2.28.2
+usage: vol.exe [-h] [-c CONFIG] [--parallelism [{processes,threads,off}]]
+<SNIPPED>
+```
+
+> 💡 **Symbols.** Volatility 3 needs the symbol table of the exact kernel in the dump. For Windows it downloads the symbols from Microsoft automatically the first time it meets a new kernel, and caches them. So the first run needs an Internet connection and takes longer (you will see `Updating caches` and `Downloading` progress messages). For Linux and macOS dumps the symbol table must be provided separately, as in the [Mr. Robot case](MrRobot/README.md).
+
+> 💡 **Optional.** The YARA plugins (`windows.vadyarascan`, `yarascan.YaraScan`) need one more package: `python -m pip install yara-python` (Windows) or `pipx inject volatility3 yara-python` (Linux with `pipx`). The rest of this lab does not need it.
+
+### Getting the Memory Dump
+
+You can either use DumpIt or FTK Imager to collect a memory dump, or download the dump I've already acquired from [https://drive.google.com/file/d/1Gwe4jbv5qXO5WXQ-2p4N24HP6thC7l4Z/view?usp=sharing](https://drive.google.com/file/d/1Gwe4jbv5qXO5WXQ-2p4N24HP6thC7l4Z/view?usp=sharing). The download is `memdump_sample.zip`; extract it to get `sample.mem`.
+
+Every Volatility 3 command has the same shape: the dump with `-f`, then the plugin. Plugin names start with the operating system (`windows.`, `linux.`, `mac.`). Unlike Volatility 2, there is no `--profile`: Volatility 3 identifies the operating system on its own.
+
+```
+vol -f <memory dump> <plugin> [plugin options]
+```
+
+### Identifying the System
+
+The `windows.info` plugin replaces Volatility 2's `imageinfo`. It finds the Windows kernel in the dump and prints its version:
+
+```
+$ vol -f sample.mem windows.info
+Volatility 3 Framework 2.28.2
+
+Variable	Value
+
+Kernel Base	0xf80002603000
+DTB	0x187000
+Is64Bit	True
+IsPAE	False
+layer_name	0 WindowsIntel32e
+memory_layer	1 FileLayer
+KdVersionBlock	0xf800027f4068
+Major/Minor	33036.65506
+MachineType	19597
+KeNumberProcessors	0
+SystemTime	2023-04-02 15:04:02+00:00
+NtSystemRoot	C:\Windows
+NtMajorVersion	6
+NtMinorVersion	1
+<SNIPPED>
+```
+
+`NtMajorVersion 6` and `NtMinorVersion 1` mean Windows 7, 64-bit. Some values, however, make no sense: a machine with `KeNumberProcessors 0`, and a `Major/Minor` of `33036.65506`. Keep that in mind and list the processes.
 
 ### Listing Running Processes
 
-One important aspect of memory forensics is to determine what processes were running at the time when the memory dump was acquired. We can use the `pslist` plugin for this purpose:
+The `windows.pslist` plugin walks the kernel's list of active processes:
 
 ```
-$ python2 vol.py -f sample.mem --profile Win7SP1x64 pslist
-Volatility Foundation Volatility Framework 2.6.1
-Offset(V)          Name                    PID   PPID   Thds     Hnds   Sess  Wow64 Start                          Exit                          
------------------- -------------------- ------ ------ ------ -------- ------ ------ ------------------------------ ------------------------------
-0xfffffa80003a7040 System                    4      0     99      506 ------      0 2023-04-02 14:55:52 UTC+0000                                 
-0xfffffa800159c890 smss.exe                292      4      2       32 ------      0 2023-04-02 14:55:52 UTC+0000                                 
-0xfffffa8002b74b30 csrss.exe               376    360     10      396      0      0 2023-04-02 14:55:53 UTC+0000                                 
-0xfffffa8002bcc850 wininit.exe             440    360      3       79      0      0 2023-04-02 14:55:53 UTC+0000                                 
-0xfffffa8002bd09e0 csrss.exe               448    432     10      191      1      0 2023-04-02 14:55:53 UTC+0000                                 
-0xfffffa8002c2d060 winlogon.exe            496    432      6      116      1      0 2023-04-02 14:55:53 UTC+0000                                 
-0xfffffa8002c67b30 services.exe            544    440     10      196      0      0 2023-04-02 14:55:53 UTC+0000                                 
-0xfffffa8002c7b550 lsass.exe               556    440      6      554      0      0 2023-04-02 14:55:53 UTC+0000                                 
-0xfffffa8002c7cb30 lsm.exe                 564    440     10      146      0      0 2023-04-02 14:55:53 UTC+0000                                 
-0xfffffa8002cdc2c0 svchost.exe             656    544     12      362      0      0 2023-04-02 14:55:54 UTC+0000                                 
-0xfffffa8002caf530 VBoxService.ex          724    544     14      132      0      0 2023-04-02 14:55:54 UTC+0000                                 
+$ vol -f sample.mem windows.pslist
+Volatility 3 Framework 2.28.2
+
+PID	PPID	ImageFileName	Offset(V)	Threads	Handles	SessionId	Wow64	CreateTime	ExitTime	File output
+
+```
+
+Empty. A Windows system without a single process is impossible, so the problem is in the analysis, not in the system. `windows.psscan` finds processes in a different way: it does not follow the kernel's list, it scans the whole dump for process structures:
+
+```
+$ vol -f sample.mem windows.psscan
+Volatility 3 Framework 2.28.2
+
+PID	PPID	ImageFileName	Offset(V)	Threads	Handles	SessionId	Wow64	CreateTime	ExitTime	File output
+
+556	440	lsass.exe	0x349550	6	554	0	False	2023-04-02 14:55:53.000000 UTC	N/A	Disabled
+544	440	services.exe	0x4c7b30	10	196	0	False	2023-04-02 14:55:53.000000 UTC	N/A	Disabled
+2660	2128	DumpIt.exe	0x7ec060	2	51	1	True	2023-04-02 15:03:59.000000 UTC	N/A	Disabled
 <SNIPPED>
 ```
 
-The output includes the offset where the process is residing within the memory, the process ID (PID), process name, and other details such as the parent process ID (PPID), number of threads, number of handles, as well as the start and exit time.
-
-Similarly, we can use the `pstree` plugin to display the process tree of the running processes. This can be useful in identifying the parent process of a specific process, which can help to detect malicious processes attempting to hide their presence by masquerading as legitimate processes:
+The processes are there. So Volatility found the dump fine but is reading the kernel from the wrong place. `windows.modscan` scans for the kernel's list of loaded modules, which records where each driver starts:
 
 ```
-$ python2 vol.py -f sample.mem --profile Win7SP1x64 pstree
-Volatility Foundation Volatility Framework 2.6.1
-Name                                                  Pid   PPid   Thds   Hnds Time
--------------------------------------------------- ------ ------ ------ ------ ----
- 0xfffffa8002bcc850:wininit.exe                       440    360      3     79 2023-04-02 14:55:53 UTC+0000
-. 0xfffffa8002c67b30:services.exe                     544    440     10    196 2023-04-02 14:55:53 UTC+0000
-.. 0xfffffa8002d7f830:svchost.exe                     960    544     37    963 2023-04-02 14:55:54 UTC+0000
-.. 0xfffffa8002de4b30:svchost.exe                     320    544     17    402 2023-04-02 14:55:55 UTC+0000
-.. 0xfffffa8002b12410:taskhost.exe                   1816    544     10    161 2023-04-02 15:02:01 UTC+0000
-.. 0xfffffa8002d19b30:svchost.exe                     792    544      8    257 2023-04-02 14:55:54 UTC+0000
-.. 0xfffffa8002dc4960:svchost.exe                     412    544     13    299 2023-04-02 14:55:54 UTC+0000
-.. 0xfffffa8002c36b30:SearchIndexer.                 1820    544     16    662 2023-04-02 14:58:05 UTC+0000
-... 0xfffffa8003222060:SearchProtocol                2716   1820      8    317 2023-04-02 15:02:45 UTC+0000
-... 0xfffffa8003217060:SearchFilterHo                2736   1820      7    105 2023-04-02 15:02:45 UTC+0000
-.. 0xfffffa8002d79b30:svchost.exe                     928    544     21    445 2023-04-02 14:55:54 UTC+0000
-... 0xfffffa80030d7b30:dwm.exe                       2104    928      4     92 2023-04-02 15:02:02 UTC+0000
-.. 0xfffffa8002f07b30:svchost.exe                    1348    544     16    271 2023-04-02 14:55:56 UTC+0000
-.. 0xfffffa8002caf530:VBoxService.ex                  724    544     14    132 2023-04-02 14:55:54 UTC+0000
+$ vol -f sample.mem windows.modscan | Select-String "ntoskrnl|hal.dll"      # Linux: | grep -E "ntoskrnl|hal.dll"
+
+0xff9e0e0	0xf8000264c000	0x5ea000	ntoskrnl.exe	\SystemRoot\system32\ntoskrnl.exe	Disabled
+0xffa4940	0xf80002603000	0x49000	hal.dll	\SystemRoot\system32\hal.dll	Disabled
+```
+
+The kernel (`ntoskrnl.exe`) starts at `0xf8000264c000`. The address Volatility chose, `0xf80002603000`, is the start of `hal.dll`, the module loaded right before the kernel (`0xf80002603000 + 0x49000 = 0xf8000264c000`). Volatility searches for the kernel's debug signature and, starting from `hal.dll`, ran into the kernel that follows it. It then read every kernel structure at the wrong offset, which explains the zero processors and the empty process list.
+
+> 📚 **Why does this matter?** Automatic tools make assumptions, and an assumption that goes wrong does not always produce an error. Here Volatility did not complain: it reported a kernel and returned an empty table. Always sanity-check the first results (a Windows machine has processes, a CPU, a sensible version) and, when something is off, confirm it with a plugin that works in a different way, as `psscan` did here.
+
+We tell Volatility the right address through a configuration file. First we save the configuration Volatility built on its own:
+
+```
+vol -f sample.mem --save-config config.json windows.info
+```
+
+`config.json` stores the kernel address as a decimal number, in two keys (`kernel.offset` and `kernel.layer_name.kernel_virtual_offset`). Convert the two addresses with Python and replace the wrong number with the right one:
+
+```
+$ python -c "print(0xf80002603000, 0xf8000264c000)"
+272678923546624 272678923845632
+```
+
+```powershell
+# Windows (PowerShell)
+(Get-Content config.json) -replace '272678923546624', '272678923845632' | Set-Content config.json
+```
+
+```bash
+# Linux
+sed -i 's/272678923546624/272678923845632/g' config.json
+```
+
+From now on, add `-c config.json` to every command. `windows.info` now shows the kernel at `0xf8000264c000`, 4 processors and version `15.7601` (Windows 7 SP1, build `7601.17514`), and `windows.pslist` works:
+
+```
+$ vol -c config.json -f sample.mem windows.pslist
+Volatility 3 Framework 2.28.2
+
+PID	PPID	ImageFileName	Offset(V)	Threads	Handles	SessionId	Wow64	CreateTime	ExitTime	File output
+
+4	0	System	0xfa80003a7040	99	506	N/A	False	2023-04-02 14:55:52.000000 UTC	N/A	Disabled
+292	4	smss.exe	0xfa800159c890	2	32	N/A	False	2023-04-02 14:55:52.000000 UTC	N/A	Disabled
+376	360	csrss.exe	0xfa8002b74b30	10	396	0	False	2023-04-02 14:55:53.000000 UTC	N/A	Disabled
+440	360	wininit.exe	0xfa8002bcc850	3	79	0	False	2023-04-02 14:55:53.000000 UTC	N/A	Disabled
+448	432	csrss.exe	0xfa8002bd09e0	10	191	1	False	2023-04-02 14:55:53.000000 UTC	N/A	Disabled
+496	432	winlogon.exe	0xfa8002c2d060	6	116	1	False	2023-04-02 14:55:53.000000 UTC	N/A	Disabled
+544	440	services.exe	0xfa8002c67b30	10	196	0	False	2023-04-02 14:55:53.000000 UTC	N/A	Disabled
+556	440	lsass.exe	0xfa8002c7b550	6	554	0	False	2023-04-02 14:55:53.000000 UTC	N/A	Disabled
+564	440	lsm.exe	0xfa8002c7cb30	10	146	0	False	2023-04-02 14:55:53.000000 UTC	N/A	Disabled
+656	544	svchost.exe	0xfa8002cdc2c0	12	362	0	False	2023-04-02 14:55:54.000000 UTC	N/A	Disabled
 <SNIPPED>
 ```
+
+The output includes the process ID (PID), the parent process ID (PPID), the process name, the offset of the process structure in memory, the number of threads and handles, and the creation and exit times.
+
+Similarly, we can use the `windows.pstree` plugin to display the processes as a tree. Each `*` marks one level below the parent. This helps identify the parent of a specific process, which can reveal malicious processes that try to hide by masquerading as legitimate ones:
+
+```
+$ vol -c config.json -f sample.mem windows.pstree
+Volatility 3 Framework 2.28.2
+
+PID	PPID	ImageFileName	Offset(V)	Threads	Handles	SessionId	Wow64	CreateTime	ExitTime	Audit	Cmd	Path
+
+4	0	System	0xfa80003a7040	99	506	N/A	False	2023-04-02 14:55:52.000000 UTC	N/A	-	-	-
+* 292	4	smss.exe	0xfa800159c890	2	32	N/A	False	2023-04-02 14:55:52.000000 UTC	N/A	\Device\HarddiskVolume2\Windows\System32\smss.exe	<SNIPPED>
+440	360	wininit.exe	0xfa8002bcc850	3	79	0	False	2023-04-02 14:55:53.000000 UTC	N/A	\Device\HarddiskVolume2\Windows\System32\wininit.exe	<SNIPPED>
+* 544	440	services.exe	0xfa8002c67b30	10	196	0	False	2023-04-02 14:55:53.000000 UTC	N/A	\Device\HarddiskVolume2\Windows\System32\services.exe	<SNIPPED>
+** 928	544	svchost.exe	0xfa8002d79b30	21	445	0	False	2023-04-02 14:55:54.000000 UTC	N/A	\Device\HarddiskVolume2\Windows\System32\svchost.exe	<SNIPPED>
+*** 2104	928	dwm.exe	0xfa80030d7b30	4	92	1	False	2023-04-02 15:02:02.000000 UTC	N/A	\Device\HarddiskVolume2\Windows\System32\dwm.exe	<SNIPPED>
+** 1820	544	SearchIndexer.	0xfa8002c36b30	16	662	0	False	2023-04-02 14:58:05.000000 UTC	N/A	\Device\HarddiskVolume2\Windows\System32\SearchIndexer.exe	<SNIPPED>
+*** 2736	1820	SearchFilterHo	0xfa8003217060	7	105	0	False	2023-04-02 15:02:45.000000 UTC	N/A	\Device\HarddiskVolume2\Windows\System32\SearchFilterHost.exe	<SNIPPED>
+<SNIPPED>
+```
+
+> 💡 Two command lines are handy for long tables. `vol -r csv ... > out.csv` writes the output as CSV, which opens in a spreadsheet. `| Select-String "name"` (PowerShell) or `| grep "name"` (Linux) keeps only the lines you care about.
 
 ### Listing Network Connections
 
-To list the active network connections at the time of memory dump acquisition, we can use the `netscan` plugin:
+To list the network connections and listening sockets at the time of the dump, we can use the `windows.netscan` plugin:
 
 ```
-$ python2 vol.py -f sample.mem --profile Win7SP1x64 netscan
-Volatility Foundation Volatility Framework 2.6.1
-Offset(P)          Proto    Local Address                  Foreign Address      State            Pid      Owner          Created
-0x9c6010           UDPv4    0.0.0.0:0                      *:*                                   320      svchost.exe    2023-04-02 14:56:00 UTC+0000
-0x9c6010           UDPv6    :::0                           *:*                                   320      svchost.exe    2023-04-02 14:56:00 UTC+0000
-0x1176b90          UDPv4    0.0.0.0:3702                   *:*                                   1348     svchost.exe    2023-04-02 14:56:06 UTC+0000
-0x1176b90          UDPv6    :::3702                        *:*                                   1348     svchost.exe    2023-04-02 14:56:06 UTC+0000
-0xa34d90           TCPv4    0.0.0.0:49154                  0.0.0.0:0            LISTENING        960      svchost.exe    
-0xa34d90           TCPv6    :::49154                       :::0                 LISTENING        960      svchost.exe    
-0xcf68a0           TCPv6    -:0                            38f8:d702:80fa:ffff:38f8:d702:80fa:ffff:0 CLOSED           3        ?)????       
-0x18595e0          UDPv4    0.0.0.0:3702                   *:*                                   1348     svchost.exe    2023-04-02 14:56:06 UTC+0000
-0x18595e0          UDPv6    :::3702                        *:*                                   1348     svchost.exe    2023-04-02 14:56:06 UTC+0000
-0x2e50650          UDPv4    0.0.0.0:5355                   *:*                                   320      svchost.exe    2023-04-02 14:56:03 UTC+0000
+$ vol -c config.json -f sample.mem windows.netscan
+Volatility 3 Framework 2.28.2
+
+Offset	Proto	LocalAddr	LocalPort	ForeignAddr	ForeignPort	State	PID	Owner	Created
+
+0x9c6010	UDPv4	0.0.0.0	0	*	0		320	svchost.exe	2023-04-02 14:56:00.000000 UTC
+0x9c6010	UDPv6	::	0	*	0		320	svchost.exe	2023-04-02 14:56:00.000000 UTC
+0xa24ecf0	TCPv4	-	49158	204.79.197.203	443	CLOSED	472	dllhost.exe	-
+0xa34d90	TCPv4	0.0.0.0	49154	0.0.0.0	0	LISTENING	960	svchost.exe	-
+0xa34d90	TCPv6	::	49154	::	0	LISTENING	960	svchost.exe	-
+0x1176b90	UDPv4	0.0.0.0	3702	*	0		1348	svchost.exe	2023-04-02 14:56:06.000000 UTC
+0x2e19540	TCPv4	0.0.0.0	49152	0.0.0.0	0	LISTENING	440	wininit.exe	-
 <SNIPPED>
 ```
 
-The output above displays information about the connections, including the protocol, local and foreign addresses and ports, current state, PID, owner, and the creation time. This is similar to what you would get when running `netstat` on Linux.
+The output shows the protocol, local and remote addresses and ports, the state, the owning process and the creation time, similar to what `netstat` shows on a live system. `netscan` is a scanner like `psscan`, so it also finds closed connections. The `CLOSED` connection to `204.79.197.203:443` belongs to `dllhost.exe` with PID 472. In `windows.pslist` this process has an exit time of 15:04:04: it ended while DumpIt (started at 15:03:59) was still writing the dump, but its traces were still in memory.
 
 ### Listing Environment Variables
 
-If we want to see a list of environment variables at the time when the memory dump was acquired, we can use the `envars` plugin. This can be helpful in identifying any environment variables that may have been set by malware:
+To list the environment variables of each process, we can use the `windows.envars` plugin. This can help identify variables set by malware:
 
 ```
-$ python2 vol.py -f sample.mem --profile Win7SP1x64 envars
-Volatility Foundation Volatility Framework 2.6.1
-Pid      Process              Block              Variable                       Value
--------- -------------------- ------------------ ------------------------------ -----
-     292 smss.exe             0x0000000000211320 Path                           C:\Windows\System32
-     292 smss.exe             0x0000000000211320 SystemDrive                    C:
-     292 smss.exe             0x0000000000211320 SystemRoot                     C:\Windows
-     376 csrss.exe            0x0000000000261320 ComSpec                        C:\Windows\system32\cmd.exe
-     376 csrss.exe            0x0000000000261320 FP_NO_HOST_CHECK               NO
-     376 csrss.exe            0x0000000000261320 NUMBER_OF_PROCESSORS           4
-     376 csrss.exe            0x0000000000261320 OS                             Windows_NT
-     376 csrss.exe            0x0000000000261320 Path                           C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\
-     376 csrss.exe            0x0000000000261320 PATHEXT                        .COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+$ vol -c config.json -f sample.mem windows.envars
+Volatility 3 Framework 2.28.2
+
+PID	Process	Block	Variable	Value
+
+292	smss.exe	0x211430	Path	C:\Windows\System32
+292	smss.exe	0x211430	SystemDrive	C:
+292	smss.exe	0x211430	SystemRoot	C:\Windows
+376	csrss.exe	0x2618f0	ComSpec	C:\Windows\system32\cmd.exe
+376	csrss.exe	0x2618f0	FP_NO_HOST_CHECK	NO
+376	csrss.exe	0x2618f0	NUMBER_OF_PROCESSORS	4
+376	csrss.exe	0x2618f0	OS	Windows_NT
+376	csrss.exe	0x2618f0	Path	C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\
+376	csrss.exe	0x2618f0	PATHEXT	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
 <SNIPPED>
 ```
+
+Add `--pid <PID>` to see the variables of one process only.
 
 ### Other Plugins
 
-In addition to the plugins mentioned above, Volatility has a wide range of other plugins that can be used for analyzing memory dumps. You can list the available plugins using the `-h` option:
+`vol -h` lists every plugin, and `vol <plugin> -h` shows the options of one plugin:
 
 ```
-$ python2 vol.py -f sample.mem --profile Win7SP1x64 -h
+$ vol -h
 <SNIPPED>
-Supported Plugin Commands:
-
-		amcache        	Print AmCache information
-		atoms          	Print session and window station atom tables
-		atomscan       	Pool scanner for atom tables
-		auditpol       	Prints out the Audit Policies from HKLM\SECURITY\Policy\PolAdtEv
-		bigpools       	Dump the big page pools using BigPagePoolScanner
-		bioskbd        	Reads the keyboard buffer from Real Mode memory
-		cachedump      	Dumps cached domain hashes from memory
-		callbacks      	Print system-wide notification routines
-		clipboard      	Extract the contents of the windows clipboard
-		cmdline        	Display process command-line arguments
-		cmdscan        	Extract command history by scanning for _COMMAND_HISTORY
-		consoles       	Extract command history by scanning for _CONSOLE_INFORMATION
-		crashinfo      	Dump crash-dump information
-		deskscan       	Poolscaner for tagDESKTOP (desktops)
-		devicetree     	Show device tree
-		dlldump        	Dump DLLs from a process address space
+    windows.cmdline.CmdLine
+                        Lists process command line arguments.
+    windows.dlllist.DllList
+                        Lists the loaded DLLs in a particular windows memory
+                        image.
+    windows.dumpfiles.DumpFiles
+                        Dumps cached file contents from Windows memory
+                        samples.
+    windows.filescan.FileScan
+                        Scans for file objects present in a particular windows
+                        memory image.
+    windows.memmap.Memmap
+                        Prints the memory map
 <SNIPPED>
 ```
 
-You can explore the full range of available plugins and their functionalities in the Volatility command reference wiki available at [https://github.com/volatilityfoundation/volatility/wiki/Command-Reference](https://github.com/volatilityfoundation/volatility/wiki/Command-Reference).
+The full list, with a description of each plugin, is in the [Volatility 3 documentation](https://volatility3.readthedocs.io/en/latest/). If you read older guides written for Volatility 2, the table below maps the commands:
+
+| Volatility 2 | Volatility 3 |
+|---|---|
+| `imageinfo`, `kdbgscan` | `windows.info` |
+| `pslist`, `psscan`, `pstree` | `windows.pslist`, `windows.psscan`, `windows.pstree` |
+| `cmdline`, `envars`, `dlllist` | `windows.cmdline`, `windows.envars`, `windows.dlllist` |
+| `netscan` | `windows.netscan` |
+| `filescan`, `dumpfiles` | `windows.filescan`, `windows.dumpfiles` |
+| `memdump` | `windows.memmap --dump` |
+| `cmdscan`, `consoles` | `windows.cmdscan`, `windows.consoles` (newer Windows only, they fail on Windows 7) |
+| `hashdump` | `windows.hashdump` |
+| `clipboard`, `iehistory` | No equivalent. Search the memory of the process, or the whole dump, for the text (see the exercise hints) |
+
+> 💡 **Good starting points:** `windows.pslist` and `windows.pstree` (what was running), `windows.cmdline` (how each program was started), `windows.netscan` (who was talking to whom) and `windows.dlllist` (which libraries each process loaded). Start from these lists before moving on to specialised plugins.
 
 ## Conclusion
 
@@ -252,5 +361,13 @@ It is suspected that the leader was using Windows 7 at the time, and had been hi
 - It may have been drawn using MSPaint.
 
 The secret information you are looking for is in the form of a flag with the format `flag{xxxx}`, where `xxxx` represents a set of alphanumeric characters that make up the flag. There are a total of 5 flags that you need to find. Good luck!
+
+> 💡 **Hints for Volatility 3.** The challenge dump has the same problem as `sample.mem`: `windows.pslist` stays empty until you give Volatility the right kernel address. Find it with `windows.modscan` and fix `config.json` as shown above (the numbers are different for this dump). Each place on the list needs a different approach:
+>
+> - Environment variable: `windows.envars`.
+> - Command: `windows.cmdline` shows how each program was started, not what was typed inside `cmd.exe`. `windows.consoles` and `windows.cmdscan` do not support Windows 7, so search the memory of the `cmd.exe` process with `windows.vadregexscan --pid <PID> --pattern <regex>`. The console keeps its text in UTF-16, where every character is followed by a zero byte: for example, `--pattern "e\x00c\x00h\x00o\x00"` finds `echo`.
+> - Internet search: Volatility 3 has no browser history plugin. Search the memory of the Internet Explorer processes with `windows.vadregexscan`.
+> - MSPaint: dump the memory of `mspaint.exe` with `windows.memmap --pid <PID> --dump` and open the `.dmp` file in GIMP as *Raw image data*. Change the width and offset until the drawing appears.
+> - Clipboard: Volatility 3 has no clipboard plugin. The clipboard lives in kernel memory, outside any process, so search the whole dump for text: `strings` on Linux (`strings -el` for UTF-16) or Sysinternals [Strings](https://learn.microsoft.com/sysinternals/downloads/strings) on Windows.
 
 The memory dump can be downloaded from [https://drive.google.com/file/d/1Gm7huRq0aa1is1dv0LqJcABcRYlS-Sqn/view?usp=sharing](https://drive.google.com/file/d/1Gm7huRq0aa1is1dv0LqJcABcRYlS-Sqn/view?usp=sharing).

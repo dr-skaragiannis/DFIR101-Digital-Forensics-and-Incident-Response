@@ -8,6 +8,16 @@
 **αποκλειστικά με εξεταστική μνήμης**: δεν υπάρχει εικόνα δίσκου, logs από SIEM ή καταγραφή κίνησης δικτύου. Ό,τι
 χρειάζεστε βρίσκεται στη μνήμη.
 
+> ⚠️ **Πρώτα απ' όλα, τρέξτε το `restore.py`.** Στον φάκελο `evidence/` η εικόνα μνήμης είναι συμπιεσμένη και
+> χωρισμένη σε δύο μέρη (`ecorp-ledger01.lime.xz.001` και `.002`), που δεν τα ανοίγει κανένα εργαλείο. Το
+> `python restore.py` τα ενώνει, ελέγχει τα hashes και γράφει το `ecorp-ledger01.lime` (Ενότητα 3, βήμα 2). Αυτό το
+> αρχείο, και μόνο αυτό, ανοίγει στο Volatility, στο Volatility Workbench και στο M3MX.
+
+> ⚠️ **Μόνο Volatility 3.** Η εικόνα είναι από Debian 13 με πυρήνα 6.12. Το Volatility 2, και το Volatility Workbench
+> 2.1 που βασίζεται σε αυτό, δεν την ανοίγουν, γιατί δεν έχουν profile για αυτόν τον πυρήνα. Χρειάζεστε Volatility 3
+> (ο οδηγός δοκιμάστηκε με την έκδοση 2.28.2) και το αρχείο συμβόλων του `evidence/symbols/` (Ενότητα 3.1). Δεν
+> χρειάζεται Python 2.
+
 ---
 
 ## 1. Η ιστορία
@@ -83,23 +93,39 @@ Action ........ G. Goddard: capture volatile memory BEFORE containment.
 
 ## 3. Προετοιμασία
 
-1. Εγκαταστήστε Python 3.10 ή νεότερη και το Volatility 3. Ο οδηγός δοκιμάστηκε με την έκδοση 2.28.2:
+1. Εγκαταστήστε το Volatility 3 (θέλει Python 3.8 ή νεότερη). Αναλυτικές οδηγίες για Windows, Ubuntu/Debian και άλλες
+   διανομές Linux θα βρείτε στην ενότητα [Εγκατάσταση του Volatility 3](../README_GR.md#εγκατάσταση-του-volatility-3)
+   του README του Lab 08. Σύντομα:
    ```powershell
+   # Windows (PowerShell)
    python -m pip install volatility3==2.28.2
    vol -h | Select-String "linux.pslist"
+   ```
+   ```bash
+   # Ubuntu / Debian (μετά το ensurepath ανοίξτε νέο τερματικό)
+   sudo apt install -y pipx
+   pipx ensurepath
+   pipx install volatility3==2.28.2
+   vol -h | grep linux.pslist
    ```
    Αν το PowerShell απαντήσει ότι το `vol` δεν αναγνωρίζεται, ο φάκελος `Scripts` της Python δεν βρίσκεται στο PATH.
    Το `pip` τυπώνει τη διαδρομή του σε μια προειδοποίηση κατά την εγκατάσταση (`WARNING: The script vol.exe is
    installed in '...' which is not on PATH`). Προσθέστε τον για την τρέχουσα συνεδρία με `$env:Path += ";<διαδρομή>"`.
    Νεότερες εκδόσεις θα πρέπει να δουλεύουν, αλλά τα ονόματα κάποιων plugins έχουν αλλάξει στο παρελθόν (π.χ. τα
    `linux.malware.*`).
-2. Επαναφέρετε την εικόνα και ελέγξτε την ακεραιότητά της:
+2. **Επαναφέρετε την εικόνα με το `restore.py`.** Χωρίς αυτό το βήμα δεν υπάρχει εικόνα να αναλύσετε:
    ```powershell
+   # Windows (PowerShell)
    cd "Lab 08\MrRobot\evidence"
    python restore.py
    ```
-   Το script πρέπει να τυπώσει `Integrity verified.`. Το αποσυμπιεσμένο αρχείο πιάνει περίπου 1,6 GB. Το Volatility 3
-   διαβάζει απευθείας τη μορφή του LiME, οπότε δεν χρειάζεται μετατροπή σε raw.
+   ```bash
+   # Linux
+   cd "Lab 08/MrRobot/evidence"
+   python3 restore.py
+   ```
+   Το script πρέπει να τυπώσει `Integrity verified.`. Θέλει περίπου 1,6 GB ελεύθερο χώρο και τελειώνει σε λίγα
+   δευτερόλεπτα. Το Volatility 3 διαβάζει απευθείας τη μορφή του LiME, οπότε δεν χρειάζεται μετατροπή σε raw.
 3. Ελέγξτε ότι το Volatility βρίσκει τα σύμβολα του πυρήνα (Ενότητα 3.1):
    ```powershell
    vol -s symbols -f ecorp-ledger01.lime linux.pslist.PsList
