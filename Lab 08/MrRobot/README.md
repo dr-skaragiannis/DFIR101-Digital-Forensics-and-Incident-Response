@@ -83,25 +83,83 @@ Action ........ G. Goddard: capture volatile memory BEFORE containment.
 
 ## 3. Προετοιμασία
 
-1. Εγκαταστήστε Python 3.10 ή νεότερη και το Volatility 3:
+1. Εγκαταστήστε Python 3.10 ή νεότερη και το Volatility 3. Ο οδηγός δοκιμάστηκε με την έκδοση 2.28.2:
    ```powershell
-   pip install volatility3
+   python -m pip install volatility3==2.28.2
    vol -h | Select-String "linux.pslist"
    ```
+   Αν το PowerShell απαντήσει ότι το `vol` δεν αναγνωρίζεται, ο φάκελος `Scripts` της Python δεν βρίσκεται στο PATH.
+   Το `pip` τυπώνει τη διαδρομή του σε μια προειδοποίηση κατά την εγκατάσταση (`WARNING: The script vol.exe is
+   installed in '...' which is not on PATH`). Προσθέστε τον για την τρέχουσα συνεδρία με `$env:Path += ";<διαδρομή>"`.
+   Νεότερες εκδόσεις θα πρέπει να δουλεύουν, αλλά τα ονόματα κάποιων plugins έχουν αλλάξει στο παρελθόν (π.χ. τα
+   `linux.malware.*`).
 2. Επαναφέρετε την εικόνα και ελέγξτε την ακεραιότητά της:
    ```powershell
    cd "Lab 08\MrRobot\evidence"
    python restore.py
    ```
-   Το script πρέπει να τυπώσει `Integrity verified.`. Το αποσυμπιεσμένο αρχείο πιάνει περίπου 1,6 GB.
-3. Δοκιμάστε ότι το Volatility βρίσκει τα σύμβολα. Η παράμετρος `-s symbols` δείχνει τον φάκελο με το ISF:
+   Το script πρέπει να τυπώσει `Integrity verified.`. Το αποσυμπιεσμένο αρχείο πιάνει περίπου 1,6 GB. Το Volatility 3
+   διαβάζει απευθείας τη μορφή του LiME, οπότε δεν χρειάζεται μετατροπή σε raw.
+3. Ελέγξτε ότι το Volatility βρίσκει τα σύμβολα του πυρήνα (Ενότητα 3.1):
    ```powershell
    vol -s symbols -f ecorp-ledger01.lime linux.pslist.PsList
    ```
 
-> Σε αντίθεση με τα Windows, το Volatility 3 δεν έχει έτοιμα σύμβολα για κάθε πυρήνα Linux. Το ISF του φακέλου
-> `symbols/` φτιάχτηκε με το `dwarf2json` από το πακέτο `linux-image-6.12.121+deb13-amd64-dbg` του Debian και
-> ταιριάζει ακριβώς με τον πυρήνα του server. Χωρίς αυτό, κανένα plugin `linux.*` δεν λειτουργεί.
+### 3.1 Τα σύμβολα του πυρήνα (ISF)
+
+Σε αντίθεση με τα Windows, το Volatility 3 δεν έχει έτοιμα σύμβολα για κάθε πυρήνα Linux. Κάθε έκδοση πυρήνα, και
+κάθε διανομή, έχει διαφορετική διάταξη στις δομές του (`task_struct`, `mm_struct`, `module` κ.λπ.). Το Volatility
+χρειάζεται ένα αρχείο ISF (Intermediate Symbol Format, JSON) που περιγράφει ακριβώς αυτή τη διάταξη. Το ISF του
+φακέλου `symbols/linux/` φτιάχτηκε με το `dwarf2json` από το πακέτο `linux-image-6.12.121+deb13-amd64-dbg` του Debian
+και ταιριάζει ακριβώς με τον πυρήνα του server. Χωρίς αυτό, κανένα plugin `linux.*` δεν λειτουργεί.
+
+Με το `-s symbols` λέμε στο Volatility να ψάξει σύμβολα και στον φάκελο `symbols`. Ψάχνει και στους υποφακέλους,
+οπότε βρίσκει μόνο του το `symbols\linux\debian-6.12.121+deb13-amd64.json.xz`, χωρίς να το αποσυμπιέσουμε. Η διαδρομή
+είναι σχετική με τον τρέχοντα φάκελο, γι' αυτό τρέχουμε όλες τις εντολές μέσα από το `evidence`. Από οπουδήποτε
+αλλού δίνουμε πλήρη διαδρομή, π.χ. `-s "C:\...\MrRobot\evidence\symbols"`.
+
+Το όνομα του αρχείου δεν παίζει κανέναν ρόλο. Το Volatility διαλέγει ISF με βάση το **banner**: το ISF κουβαλά το
+αλφαριθμητικό `Linux version ...` του πυρήνα από τον οποίο φτιάχτηκε, και το Volatility το ψάχνει μέσα στην εικόνα.
+Αν δεν ταιριάζει χαρακτήρα προς χαρακτήρα, το ISF απορρίπτεται, ακόμα κι αν προέρχεται από διπλανή έκδοση του ίδιου
+πυρήνα. Στην πρώτη εκτέλεση το Volatility φτιάχνει ένα ευρετήριο (cache) με τα σύμβολα που βρήκε, γι' αυτό αργεί
+λίγο. Από εκεί και πέρα το διαβάζει έτοιμο.
+
+**Πώς ελέγχουμε ότι ταιριάζει.** Βάζουμε δίπλα δίπλα το banner της εικόνας και το banner του ISF:
+
+```powershell
+vol -f ecorp-ledger01.lime banners.Banners
+vol -s symbols isfinfo.IsfInfo
+```
+
+Το `banners` δεν χρειάζεται σύμβολα και δείχνει το `Linux version 6.12.121+deb13-amd64 (debian-kernel@...) ...` της
+εικόνας. Το `isfinfo` δείχνει για κάθε ISF που βρήκε αν είναι έγκυρο (`Valid`) και το banner του (στήλη `Identifying
+information`). Τα δύο αλφαριθμητικά πρέπει να είναι ίδια.
+
+**Όταν δεν βρίσκεται ISF.** Αν το Volatility δεν βρει κατάλληλο ISF, κάθε plugin `linux.*` σταματά με:
+
+```text
+Unsatisfied requirement plugins.PsList.kernel.layer_name:
+Unsatisfied requirement plugins.PsList.kernel.symbol_table_name:
+
+A symbol table requirement was not fulfilled.  Please verify that:
+        The associated translation layer requirement was fulfilled
+        You have the correct symbol file for the requirement
+        ...
+```
+
+Οι συνηθισμένες αιτίες είναι τρεις: ξεχάσατε το `-s symbols`, τρέχετε την εντολή από άλλον φάκελο, ή το ISF δεν
+αντιστοιχεί στον πυρήνα της εικόνας (σε άλλο εργαστήριο). Αν αλλάξετε αρχεία στον φάκελο των συμβόλων και το
+Volatility συνεχίζει να «βλέπει» τα παλιά, προσθέστε μία φορά την παράμετρο `--clear-cache`.
+
+> 📚 **Για άλλη εικόνα Linux.** Αν αναλύσετε μνήμη από άλλον server, το ISF φτιάχνεται από τα debug symbols του
+> πυρήνα του (σε Debian/Ubuntu το πακέτο `linux-image-<έκδοση>-dbg` ή `-dbgsym`) με το
+> [dwarf2json](https://github.com/volatilityfoundation/dwarf2json):
+> `dwarf2json linux --elf /usr/lib/debug/boot/vmlinux-<έκδοση> | xz > symbols/linux/<έκδοση>.json.xz`.
+> Χρειάζεται ακριβώς η ίδια έκδοση και το ίδιο build του πυρήνα.
+
+**Πού γράφονται τα αρχεία που εξάγουμε.** Τα plugins με `--dump` και το `module_extract` γράφουν τα αρχεία τους στον
+τρέχοντα φάκελο. Ο οδηγός δουλεύει μέσα στο `evidence` για απλότητα. Στην πράξη, για να μένει ο φάκελος των
+τεκμηρίων ανέγγιχτος, ορίστε άλλον φάκελο εξόδου με `-o`, π.χ. `vol -s symbols -o ..\analysis -f ...`.
 
 ## 4. Σημαίες
 
@@ -161,6 +219,9 @@ server ξαναμπεί σε λειτουργία. Ποια από αυτά τα
 
 Η πλήρης λύση, με την ανάλυση βήμα προς βήμα και τα screenshots, βρίσκεται στο
 [`MrRobot_Walkthrough_GR.pdf`](MrRobot_Walkthrough_GR.pdf). Δοκιμάστε πρώτα μόνοι σας.
+
+Η ίδια έρευνα από το γραφικό περιβάλλον **Volatility Workbench**, με τα όρια και τα σφάλματα του εργαλείου και πώς
+τα παρακάμπτουμε με user scripts: [`MrRobot_Workbench_Walkthrough_GR.pdf`](MrRobot_Workbench_Walkthrough_GR.pdf).
 
 ---
 

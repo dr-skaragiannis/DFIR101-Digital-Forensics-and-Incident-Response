@@ -215,9 +215,13 @@ volatility.exe -f <dump> --profile=<profile> <plugin> [επιλογές plugin]
 
 1. Ανοίξτε το `tools\VolatilityWorkbench\VolatilityWorkbench.exe`.
 2. Στο *Image file* επιλέξτε το dump, π.χ. `dumps\Lab1\MemoryDump_Lab1.raw`.
-3. Πατήστε *Get Process List*: το εργαλείο τρέχει το `imageinfo`, προτείνει profile και εμφανίζει τη λίστα διεργασιών.
+3. Επιλέξτε *Profile* (π.χ. *Windows 7 64bit service pack 1* για το `Win7SP1x64`). Το v2.1 δεν έχει `imageinfo`, οπότε
+   το profile το βρίσκετε από τη γραμμή εντολών. Πατήστε *Get Process List* για τη λίστα διεργασιών.
 4. Από τη λίστα *Command* επιλέξτε plugin (π.χ. `consoles`) και πατήστε *Run*.
-5. Με *Save Text* αποθηκεύετε την έξοδο σε αρχείο για τεκμηρίωση.
+5. Με *Save to file* αποθηκεύετε την έξοδο σε αρχείο για τεκμηρίωση.
+
+Ολόκληρο το MemLabs λυμένο με το Workbench, μαζί με τα σφάλματα του v2.1 που δίνουν λάθος αποτελέσματα και τον τρόπο
+να τα παρακάμψετε με το Workbench v3, θα βρείτε στο [`MemLabs_Workbench_Walkthrough_GR.pdf`](MemLabs_Workbench_Walkthrough_GR.pdf).
 
 > 🎯 **Εργασία Β.1:** Επαναλάβετε με το Volatility Workbench τα βήματα triage του Lab 1 (`pslist`, `cmdscan`, `consoles`, `clipboard`). Συγκρίνετε την έξοδο με τις εικόνες του οδηγού. Τι κερδίζετε και τι χάνετε σε σχέση με τη γραμμή εντολών (π.χ. αναζήτηση με `Select-String`, αυτοματοποίηση, τεκμηρίωση);
 
